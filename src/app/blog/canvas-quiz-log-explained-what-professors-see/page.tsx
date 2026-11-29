@@ -17,9 +17,10 @@ import {
     Keyboard,
 } from 'lucide-react';
 import { FaChrome, FaDiscord } from 'react-icons/fa';
+import { INSTALL_URL, DISCORD_URL } from '@/components/home/config';
+import { PLATFORMS_DATA } from '@/data/platforms';
 
 export const metadata: Metadata = {
-    robots: { index: false, follow: false },
     title: { absolute: 'Canvas Quiz Log Explained: What Professors See (2026)' },
     description:
         'Every event in the Canvas Quiz Log explained: session started, answered and red \'Stopped viewing\' flags, with a side-by-side SpeedGrader log replica.',
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
         'Stopped viewing the Canvas quiz-taking page',
         'Canvas quiz action log',
         'Canvas New Quizzes activity log',
-        'how to keep Canvas quiz log clean',
+        'Canvas quiz activity log events',
         'Canvas submission_events API',
     ],
     alternates: {
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
     openGraph: {
         title: 'Canvas Quiz Log Explained: What Professors Actually See | ExamGhost',
         description:
-            'Interactive breakdown of the Canvas Instructor Action Log. See what triggers red "Stopped viewing" warnings and how in-page solving keeps every event green.',
+            'Interactive breakdown of the Canvas Instructor Action Log. See what triggers "Stopped viewing" warnings and how focus, visibility, and answer timestamps are recorded.',
         url: 'https://www.examghost.com/blog/canvas-quiz-log-explained-what-professors-see',
         siteName: 'ExamGhost',
         type: 'article',
@@ -64,7 +65,11 @@ const canvasQuizLogConfig: any = {
         <>
             <strong className="text-ink">What Professors See in a Canvas Quiz Log:</strong> When an instructor clicks{' '}
             <strong className="text-ink">&ldquo;View Log&rdquo;</strong> on your Canvas quiz attempt, Canvas displays a chronological timeline of{' '}
-            <strong className="text-ink">five exact event types</strong>: (1) <span className="text-emerald-700 font-semibold">Session started</span>, (2) <span className="text-blue-700 font-semibold">Viewed (and possibly read) a question</span>, (3) <span className="text-emerald-700 font-semibold">Answered a question</span>, (4) <span className="text-red-600 font-semibold">Stopped viewing the Canvas quiz-taking page</span> (triggered by <code className="font-mono text-[13px] bg-white px-1.5 py-0.5 rounded border border-ink/[0.1]">window.blur</code>), and (5) <span className="text-amber-700 font-semibold">Resumed</span>. Canvas does <strong className="text-ink">not</strong> record your screen, webcam, or clipboard text without a separate proctoring tool.
+            <strong className="text-ink">five exact event types</strong>: (1) <span className="text-emerald-700 font-semibold">Session started</span>, (2) <span className="text-blue-700 font-semibold">Viewed (and possibly read) a question</span>, (3) <span className="text-emerald-700 font-semibold">Answered a question</span>, (4) <span className="text-red-600 font-semibold">Stopped viewing the Canvas quiz-taking page</span> (triggered by <code className="font-mono text-[13px] bg-white px-1.5 py-0.5 rounded border border-ink/[0.1]">window.blur</code>), and (5) <span className="text-amber-700 font-semibold">Resumed</span>. Canvas does <strong className="text-ink">not</strong> record your screen, webcam, or clipboard text without a separate proctoring tool (see also our{' '}
+            <Link href="/blog/does-canvas-detect-extensions-2026" className="underline underline-offset-2 hover:text-cobalt">
+                Does Canvas Detect Extensions guide
+            </Link>
+            ).
         </>
     ),
     videoDemo: {
@@ -72,12 +77,12 @@ const canvasQuizLogConfig: any = {
         browserUrl: 'https://canvas.university.edu/courses/90412/quizzes/318402/submissions/7712/log',
         badgeBg: 'bg-[#fff1f2] border-[#fecdd3]',
         badgeText: 'text-[#e11d48]',
-        telemetryLabel: 'Action Log Status: 100% Green Events (0 "Stopped viewing" Warnings)',
+        telemetryLabel: 'Action Log Reference: Session, View, Answer & Focus Events',
         questions: [
             {
                 id: 1,
                 code: 'LOG-EVENT-01 • "Stopped viewing the Canvas quiz-taking page"',
-                type: 'Red Warning Event in Instructor View',
+                type: 'Focus-Loss Event in Instructor View',
                 points: 'Log Event #1',
                 prompt:
                     'Which student action causes Canvas to print a red warning line reading "Stopped viewing the Canvas quiz-taking page..." with an exact elapsed timestamp (e.g., 04:12) in the professor’s Action Log?',
@@ -90,12 +95,12 @@ const canvasQuizLogConfig: any = {
                 correctIndex: 1,
                 confidence: '100%',
                 explanation:
-                    'Whenever the browser window or tab loses OS/browser focus, Canvas records "page_blurred", which renders in the instructor UI as a red X with "Stopped viewing the Canvas quiz-taking page". Solving in-place with ExamGhost never leaves the Canvas window, so this red line never appears.',
+                    'Whenever the browser window or tab loses OS or browser focus, Canvas records "page_blurred", which renders in the instructor UI as "Stopped viewing the Canvas quiz-taking page". In-tab tools operate inside the active Canvas window rather than switching to another tab; always follow your course AI policy.',
             },
             {
                 id: 2,
                 code: 'LOG-EVENT-02 • "Answered [Question #]" Timestamp Spacing',
-                type: 'Green Checkmark Event in Instructor View',
+                type: 'Answer Event in Instructor View',
                 points: 'Log Event #2',
                 prompt:
                     'When a professor expands the "Answered a question" log entries on a 20-question Canvas exam, what timestamp pattern immediately indicates a student used a bulk "Solve All" script?',
@@ -108,25 +113,25 @@ const canvasQuizLogConfig: any = {
                 correctIndex: 1,
                 confidence: '100%',
                 explanation:
-                    'Canvas logs the exact second each radio button or input is modified. Answering 20 questions in 4 seconds is physically impossible for a human reader. That is why ExamGhost uses strictly one-by-one double-click solving.',
+                    'Canvas logs the exact second each radio button or input is modified. Answering 20 questions in 4 seconds reflects automated bulk clicking rather than individual reading. ExamGhost uses one-by-one double-click review so students inspect each question individually.',
             },
             {
                 id: 3,
-                code: 'LOG-EVENT-03 • Visual Comparison of Flagged vs. Clean Action Logs',
+                code: 'LOG-EVENT-03 • Visual Comparison of Focus-Loss vs. In-Tab Action Logs',
                 type: 'Instructor Action Log Timeline (Requires Alt+S OCR)',
                 points: 'Log Event #3',
                 requiresOcr: true,
-                diagramLabel: 'CANVAS INSTRUCTOR ACTION LOG — FLAGGED VS. CLEAN TIMELINE',
+                diagramLabel: 'CANVAS INSTRUCTOR ACTION LOG — FOCUS-LOSS VS. IN-TAB TIMELINE',
                 diagramSvg: (
                     <svg viewBox="0 0 380 120" className="w-full max-w-[360px] h-auto">
                         <rect x="8" y="8" width="174" height="104" rx="8" fill="#fef2f2" stroke="#fecaca" />
                         <rect x="198" y="8" width="174" height="104" rx="8" fill="#ecfdf5" stroke="#a7f3d0" />
-                        <text x="18" y="26" fontSize="9" fontWeight="bold" fill="#b91c1c">Tab-Switching Student Log</text>
+                        <text x="18" y="26" fontSize="9" fontWeight="bold" fill="#b91c1c">Tab-Switching Event Log</text>
                         <text x="18" y="45" fontSize="8" fill="#15803d">00:01 ✓ Session started</text>
                         <text x="18" y="61" fontSize="8" fontWeight="bold" fill="#dc2626">00:14 ✗ Stopped viewing page</text>
                         <text x="18" y="77" fontSize="8" fill="#b45309">00:49 ↻ Resumed</text>
                         <text x="18" y="93" fontSize="8" fill="#15803d">00:51 ✓ Answered question #1</text>
-                        <text x="208" y="26" fontSize="9" fontWeight="bold" fill="#047857">ExamGhost In-Page Log</text>
+                        <text x="208" y="26" fontSize="9" fontWeight="bold" fill="#047857">In-Tab Study Log</text>
                         <text x="208" y="45" fontSize="8" fill="#15803d">00:01 ✓ Session started</text>
                         <text x="208" y="61" fontSize="8" fill="#1d4ed8">00:08 ○ Viewed question #1</text>
                         <text x="208" y="77" fontSize="8" fill="#15803d">00:46 ✓ Answered question #1</text>
@@ -134,17 +139,17 @@ const canvasQuizLogConfig: any = {
                     </svg>
                 ),
                 prompt:
-                    'Use Alt+S to scan the side-by-side Canvas Instructor Action Log comparison above. Why does the left timeline raise an immediate academic integrity flag for the professor?',
+                    'Use Alt+S to scan the side-by-side Canvas Instructor Action Log comparison above. Why does the left timeline draw instructor scrutiny during a log review?',
                 options: [
                     'Because the student started the session at 00:01.',
-                    'Because "Stopped viewing page" at 00:14 followed by "Resumed" at 00:49 and "Answered question #1" two seconds later at 00:51 shows the student left the tab for 35 seconds to look up Question #1.',
+                    'Because "Stopped viewing page" at 00:14 followed by "Resumed" at 00:49 and "Answered question #1" two seconds later at 00:51 shows the student left the tab for 35 seconds before answering Question #1.',
                     'Because the student answered Question #1 in under 5 minutes.',
                     'Because Canvas automatically deducts 10 points for every Resumed event.',
                 ],
                 correctIndex: 1,
                 confidence: '100%',
                 explanation:
-                    'Professors look for the exact triad of "Stopped viewing page" → 30-second gap → "Resumed" → "Answered question" 2 seconds later. Keeping your cursor inside Canvas with ExamGhost produces the clean right-hand log.',
+                    'Instructors compare "Stopped viewing page" gaps against "Resumed" and "Answered question" timestamps. Staying in the active tab keeps the browser window focused and avoids external tab-switch gaps.',
             },
             {
                 id: 4,
@@ -194,38 +199,38 @@ const canvasQuizLogConfig: any = {
                 Every event in <code className="font-mono text-[12px] bg-white/80 px-1.5 py-0.5 rounded">/submissions/:id/log</code> explained line by line.
             </>
         ),
-        pills: ['0 "Stopped Viewing" Alerts', 'Natural Answer Pacing', 'Debunks 15-Second Myth'],
+        pills: ['Focus Event Breakdown', 'Timestamp Spacing', 'Debunks 15-Second Myth'],
         eyebrow: 'Inside the Professor’s Dashboard',
         heading: 'The 5 Exact Events Inside a Canvas Quiz Action Log',
         lead: (
             <>
-                There is massive misinformation online about what Canvas quiz logs actually record. Based on Canvas&apos;s open-source <code className="font-mono text-[14px] bg-white px-1.5 py-0.5 rounded border border-gray-200">canvas-lms</code> repository (<code className="font-mono text-[14px] bg-white px-1.5 py-0.5 rounded border border-gray-200">quiz_submission_events_controller.rb</code>), here is what instructors see—and how ExamGhost keeps your log spotless:
+                There is widespread confusion online about what Canvas quiz logs actually record. Based on Canvas&apos;s open-source <code className="font-mono text-[14px] bg-white px-1.5 py-0.5 rounded border border-gray-200">canvas-lms</code> repository (<code className="font-mono text-[14px] bg-white px-1.5 py-0.5 rounded border border-gray-200">quiz_submission_events_controller.rb</code>), here is what instructors see and what each event in the instructor timeline actually measures:
             </>
         ),
         pillars: [
             {
-                title: '1. Why the "Under 15 Seconds" Tab-Switch Trick Is a Myth',
+                title: '1. Why the "Under 15 Seconds" Tab-Switch Claim Is a Myth',
                 desc: (
                     <>
-                        A viral myth claims that switching tabs for less than 15 seconds won&apos;t show up on Canvas. In reality, Canvas flushes its event buffer every 15–60 seconds, <strong className="text-ink">but the <code className="font-mono text-[12px] bg-surface-subtle px-1.5 py-0.5 rounded">window.blur</code> listener fires at 0.001 seconds</strong> and stores the event in the queue. Only staying inside the tab prevents <code className="font-mono text-[12px] bg-surface-subtle px-1.5 py-0.5 rounded">page_blurred</code>.
+                        A common online rumor claims that switching tabs for less than 15 seconds won&apos;t show up on Canvas. In reality, Canvas flushes its event buffer every 15–60 seconds, <strong className="text-ink">but the <code className="font-mono text-[12px] bg-surface-subtle px-1.5 py-0.5 rounded">window.blur</code> listener fires immediately</strong> and queues <code className="font-mono text-[12px] bg-surface-subtle px-1.5 py-0.5 rounded">page_blurred</code> whenever the tab loses focus. Always follow your course&apos;s academic integrity policy on graded assessments.
                     </>
                 ),
                 image: '/images/ghost/ghost_scene_modes.jpg',
             },
             {
-                title: '2. Keeping "Viewed" and "Answered" Events Natural',
+                title: '2. Understanding "Viewed" and "Answered" Event Spacing',
                 desc: (
                     <>
-                        In a normal student log, <strong className="text-ink">&ldquo;Viewed (and possibly read) a question&rdquo;</strong> is followed 35 to 90 seconds later by <strong className="text-ink">&ldquo;Answered a question&rdquo;</strong>. Double-clicking one question at a time with ExamGhost produces this exact green-check sequence without a single red focus warning.
+                        In a typical session timeline, <strong className="text-ink">&ldquo;Viewed (and possibly read) a question&rdquo;</strong> is followed by <strong className="text-ink">&ldquo;Answered a question&rdquo;</strong> after the student reads and selects a choice. Reviewing one question at a time on double-click keeps you in the active tab so you can read the explanation before moving on.
                     </>
                 ),
                 image: '/images/ghost/ghost_card_hud.jpg',
             },
             {
-                title: '3. Solving Diagrams In-Page Without Saving Images',
+                title: '3. Viewport Screenshot Capture vs. OS File Dialogs',
                 desc: (
                     <>
-                        Right-clicking a quiz diagram and clicking <em>&ldquo;Save image as...&rdquo;</em> opens the OS file dialog, which immediately steals focus from Chrome and logs <strong className="text-ink">&ldquo;Stopped viewing the Canvas quiz-taking page&rdquo;</strong>. Pressing <kbd className="px-1.5 py-0.5 bg-gray-100 border border-gray-200 rounded text-[11px] font-mono">Alt+S</kbd> crops the diagram inside the viewport with zero OS dialogs.
+                        Right-clicking a diagram and clicking <em>&ldquo;Save image as...&rdquo;</em> opens the OS file dialog, which shifts window focus away from Chrome and logs <strong className="text-ink">&ldquo;Stopped viewing the Canvas quiz-taking page&rdquo;</strong>. Pressing <kbd className="px-1.5 py-0.5 bg-gray-100 border border-gray-200 rounded text-[11px] font-mono">Alt+S</kbd> crops the diagram inside the active browser viewport without opening an OS dialog.
                     </>
                 ),
                 image: '/images/ghost/ghost_card_vision.jpg',
@@ -278,7 +283,7 @@ const canvasQuizLogConfig: any = {
                 name: '4. page_blurred ("Stopped viewing the Canvas quiz-taking page")',
                 codeTag: 'event_type: page_blurred',
                 triggerMethod: 'Double-Click DOM',
-                accuracy: '0 with ExamGhost',
+                accuracy: 'Focus-Loss Event',
                 description: (
                     <>
                         Displays a <strong>Red Warning Circle / X</strong> whenever <code className="font-mono text-xs">window.onblur</code> or <code className="font-mono text-xs">document.visibilityState === &quot;hidden&quot;</code> fires (switching tabs, clicking Split Screen, or opening OS popups).
@@ -300,7 +305,7 @@ const canvasQuizLogConfig: any = {
                 name: '6. New Quizzes LTI 1.3 Attempt Log (Navigator & Autosave)',
                 codeTag: 'quiz-lti.instructure.com',
                 triggerMethod: 'Alt+S Vision OCR',
-                accuracy: '0 Blur Events',
+                accuracy: 'LTI Iframe Focus',
                 description: (
                     <>
                         In Canvas New Quizzes, the Moderation Log tracks question navigation, answer revisions, and focus lost/regained inside the LTI 1.3 iframe.
@@ -317,7 +322,7 @@ const canvasQuizLogConfig: any = {
                         Side-by-side instructor view comparison
                     </span>
                     <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-ink">
-                        What Your Professor Actually Sees: Tab-Switching vs. ExamGhost 1-by-1
+                        What Your Professor Actually Sees: Tab-Switching vs. In-Page Study Timeline
                     </h3>
                 </div>
                 <span className="px-3 py-1 rounded-full bg-surface-subtle border border-ink/[0.09] font-mono text-xs font-semibold text-ink">
@@ -326,14 +331,14 @@ const canvasQuizLogConfig: any = {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {/* Left: Flagged Tab-Switcher Log */}
+                {/* Left: Tab-Switcher Focus-Loss Log */}
                 <div className="rounded-2xl bg-[#fff1f2]/60 border border-rose-200 p-5 space-y-3">
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                         <span className="text-xs font-bold text-rose-800">
-                            ✗ Student using ChatGPT tab / split-screen
+                            ✗ Student switching tabs / split-screen
                         </span>
                         <span className="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-900 font-mono text-[11px] font-bold">
-                            4 Red Blur Flags
+                            Focus-Loss Events Logged
                         </span>
                     </div>
                     <div className="rounded-xl bg-paper border border-rose-200/80 divide-y divide-ink/[0.08] font-mono text-xs">
@@ -360,14 +365,14 @@ const canvasQuizLogConfig: any = {
                     </div>
                 </div>
 
-                {/* Right: Spotless ExamGhost 1-by-1 Log */}
+                {/* Right: In-Tab Study Session Timeline */}
                 <div className="rounded-2xl bg-emeraldBrand-soft/70 border border-emeraldBrand/25 p-5 space-y-3">
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                         <span className="text-xs font-bold text-emerald-950">
-                            ✓ Student using ExamGhost (1-by-1 double-click)
+                            ✓ In-Tab Study Session Timeline
                         </span>
                         <span className="px-2.5 py-0.5 rounded-full bg-emeraldBrand-soft text-emerald-950 border border-emeraldBrand/25 font-mono text-[11px] font-bold">
-                            0 Blur Flags · 100% Green
+                            Active Tab · No Focus Change
                         </span>
                     </div>
                     <div className="rounded-xl bg-paper border border-emeraldBrand/25 divide-y divide-ink/[0.08] font-mono text-xs">
@@ -411,94 +416,94 @@ const canvasQuizLogConfig: any = {
                 eventCode: 'Which Other Tab or Website You Opened',
                 whenTriggered: 'Student switches tabs or clicks another application',
                 professorView: 'CANNOT SEE destination URL, search query, or app name—only sees "Stopped viewing"',
-                examghostStatus: 'Never Leaves Tab (0 Events)',
+                examghostStatus: 'In-Tab Workflow',
                 isSafe: true,
             },
             {
                 eventCode: 'Webcam, Microphone & Desktop Screen Capture',
                 whenTriggered: 'Taking a standard Canvas Classic or New Quiz in Chrome',
                 professorView: 'CANNOT SEE your screen or webcam unless Honorlock/Proctorio/Respondus is installed',
-                examghostStatus: 'Quick Mode (Alt+1) 1px Dot',
+                examghostStatus: 'Alt+1 / Alt+2 / Alt+3 Modes',
                 isSafe: true,
             },
             {
                 eventCode: 'Clipboard Copy / Paste Content on Multiple Choice',
                 whenTriggered: 'Highlighting text on a standard Canvas quiz page',
                 professorView: 'Canvas quiz_submission_events does NOT log Ctrl+C or mouse movement coordinates',
-                examghostStatus: 'Double-Click Uses Zero Clipboard',
+                examghostStatus: 'Double-Click Reads On-Page Text',
                 isSafe: true,
             },
             {
                 eventCode: 'Innocent OS Popups vs. Actual Tab Switching',
                 whenTriggered: 'Low-battery warning, macOS/Windows notification, or accidental taskbar click',
                 professorView: 'Produces the exact same "Stopped viewing" message (why logs are not sole proof)',
-                examghostStatus: 'Zero False or Real Blur Logs',
+                examghostStatus: 'OS Notification Triggers Blur',
                 isSafe: true,
             },
         ],
-        whyNoSolveAllTitle: 'Why "Answered 25 Questions in 10 Seconds" Is Worse Than a Blur Event',
+        whyNoSolveAllTitle: 'Why "Answered 25 Questions in 10 Seconds" Triggers Automated Burst Review',
         whyNoSolveAllBody: (
             <>
-                University academic integrity offices note that while a single <em>&ldquo;Stopped viewing the Canvas quiz-taking page&rdquo;</em> event can be explained by a low-battery popup or Wi-Fi hiccup, a log showing <strong>25 complex questions answered within 8 seconds</strong> (caused by a 1-click &ldquo;Solve All&rdquo; extension) is indisputable evidence of automation. That is why ExamGhost has <strong>no &ldquo;Solve All&rdquo; button</strong>: you double-click and answer one question at a time at natural 35–90 second human intervals.
+                University academic integrity offices note that while a single <em>&ldquo;Stopped viewing the Canvas quiz-taking page&rdquo;</em> event can be caused by a low-battery popup or Wi-Fi interruption, a log showing <strong>25 complex questions answered within 8 seconds</strong> reflects automated bulk clicking from a 1-click &ldquo;Solve All&rdquo; script. ExamGhost has <strong>no &ldquo;Solve All&rdquo; button</strong> and processes one question at a time on double-click so students review explanations carefully and follow their course&apos;s AI policy.
             </>
         ),
     },
     howToSection: {
-        eyebrow: 'Step-by-Step Clean Quiz Log Protocol',
-        heading: 'How to Keep Your Canvas Quiz Log 100% Green From Start to Submit',
+        eyebrow: 'Canvas Quiz Log & Study Workflow Guide',
+        heading: 'How Canvas Records Focus, Image & Answer Events During a Session',
         lead: (
             <>
-                Follow these 4 operational rules during every Canvas Classic or New Quizzes attempt to guarantee zero red <code className="font-mono text-xs bg-black/5 px-1.5 py-0.5 rounded">page_blurred</code> warnings and organic question timestamps:
+                Understanding these 4 browser behaviors clarifies how Canvas records <code className="font-mono text-xs bg-black/5 px-1.5 py-0.5 rounded">page_blurred</code>, image actions, and question timestamps during a study or quiz session:
             </>
         ),
         steps: [
             {
                 stepNumber: '1',
-                title: 'Turn On Do Not Disturb & Full-Screen Your Chrome Window',
-                shortcutBadge: 'Prevent OS Popups',
+                title: 'OS Focus / Do Not Disturb vs. Accidental Blur Events',
+                shortcutBadge: 'OS Focus Settings',
                 description: (
                     <>
-                        Before clicking <em>Take the Quiz</em>, enable macOS Focus / Windows Do Not Disturb so a Discord message, FaceTime call, or system update popup doesn&apos;t steal window focus and log an accidental <code className="font-mono text-xs">page_blurred</code> event.
+                        Before starting a timed session, enabling macOS Focus or Windows Do Not Disturb prevents system notifications or popups from stealing window focus and triggering an unintended <code className="font-mono text-xs">page_blurred</code> event.
                     </>
                 ),
                 plainTextForSchema:
-                    'Enable Do Not Disturb before starting the Canvas quiz so operating system popups cannot steal window focus.',
+                    'Enable Do Not Disturb before starting a Canvas session so operating system notifications do not steal window focus and trigger accidental page_blurred events.',
             },
             {
                 stepNumber: '2',
-                title: 'Double-Click One Question at a Time Inside the Active Tab',
+                title: 'In-Tab Study Workflow vs. Tab Switching',
                 shortcutBadge: 'Double-Click Card',
                 description: (
                     <>
-                        Instead of switching tabs or clicking a second monitor (which immediately fires <code className="font-mono text-xs">window.onblur</code>), simply <strong>double-click</strong> the Canvas question card you are viewing. ExamGhost solves it inline in 0.3 seconds.
+                        Switching tabs or clicking a second monitor fires <code className="font-mono text-xs">window.onblur</code>. Double-clicking a question card with ExamGhost displays the study answer inline in the active tab without switching windows; always follow your course&apos;s rules on graded work.
                     </>
                 ),
                 plainTextForSchema:
-                    'Double-click the active Canvas question card to solve it inline in 0.3 seconds without switching tabs or clicking a second monitor.',
+                    'Double-click a question card in the active tab to view answers and explanations inline rather than switching to external tabs.',
             },
             {
                 stepNumber: '3',
-                title: 'Use Alt+S Vision OCR Instead of Right-Click "Save Image As"',
-                shortcutBadge: 'Alt + S (Zero OS Dialog)',
+                title: 'Alt+S Viewport Capture vs. OS Save Dialogs',
+                shortcutBadge: 'Alt + S (In-Browser)',
                 description: (
                     <>
-                        Never right-click and save a quiz diagram to your computer—opening the macOS Finder or Windows File Explorer dialog triggers <code className="font-mono text-xs">page_blurred</code>! Press <kbd className="px-1.5 py-0.5 rounded bg-black/6 font-mono text-xs">Alt+S</kbd> to crop the diagram inside the webpage viewport.
+                        Opening a native macOS Finder or Windows File Explorer dialog via <em>&ldquo;Save image as...&rdquo;</em> shifts window focus away from Chrome and triggers <code className="font-mono text-xs">page_blurred</code>. Pressing <kbd className="px-1.5 py-0.5 rounded bg-black/6 font-mono text-xs">Alt+S</kbd> crops diagrams directly inside the browser viewport.
                     </>
                 ),
                 plainTextForSchema:
-                    'Press Alt+S to crop any quiz diagram directly inside the browser viewport instead of opening an OS Save Image dialog.',
+                    'Press Alt+S to crop diagrams directly inside the browser viewport instead of opening a native OS Save Image file dialog.',
             },
             {
                 stepNumber: '4',
-                title: 'Wait 35–90 Seconds Between Each "Answered a Question" Click',
-                shortcutBadge: 'Natural Green Log',
+                title: 'Read Explanations Step by Step & Follow Course AI Rules',
+                shortcutBadge: 'Alt + 3 Explain',
                 description: (
                     <>
-                        Review the step-by-step explanation in Explain Mode (<kbd className="px-1.5 py-0.5 rounded bg-black/6 font-mono text-xs">Alt+3</kbd>) and click your radio button or checkbox at a realistic reading pace so every <code className="font-mono text-xs">question_viewed</code> &rarr; <code className="font-mono text-xs">question_answered</code> interval looks 100% human.
+                        Review the step-by-step reasoning in Explain Mode (<kbd className="px-1.5 py-0.5 rounded bg-black/6 font-mono text-xs">Alt+3</kbd>) to check your understanding of each problem, and check your instructor&apos;s syllabus policy before using any AI tool on graded assessments.
                     </>
                 ),
                 plainTextForSchema:
-                    'Select your verified answer after a natural 35 to 90 second reading interval so every question_viewed to question_answered timestamp is realistic.',
+                    'Review step-by-step reasoning in Explain Mode (Alt+3) and follow your instructor syllabus policy on graded assessments.',
             },
         ],
     },
@@ -510,7 +515,7 @@ const canvasQuizLogConfig: any = {
         rows: [
             {
                 capability: 'Double-clicking a question in-page with ExamGhost (Alt+1 / Alt+2 / Alt+3)',
-                examghost: 'Green "Answered" Event Only',
+                examghost: 'Question Answered Event Only',
                 chatgpt: 'N/A',
                 sidebar: 'May Trigger Iframe Blur',
             },
@@ -520,27 +525,27 @@ const canvasQuizLogConfig: any = {
                         Pressing <kbd className="px-1.5 py-0.5 bg-gray-100 border border-gray-200 rounded text-[11px] font-mono">Alt+S</kbd> to scan a chart or math diagram in-page
                     </>
                 ),
-                examghost: '0 Focus Loss (100% Clean Log)',
-                chatgpt: 'Red "Stopped viewing" Warning',
+                examghost: 'In-Page Capture (No OS Dialog)',
+                chatgpt: 'Logs "Stopped viewing" on Tab Switch',
                 sidebar: 'Fails on Canvas File Preview',
             },
             {
                 capability: 'Switching tabs for 3 seconds ("15-second rule" myth)',
-                examghost: 'Never Needed',
-                chatgpt: 'Logs Red "Stopped viewing" Immediately',
-                sidebar: 'Logs Red "Stopped viewing"',
+                examghost: 'Stays in Active Tab',
+                chatgpt: 'Logs "Stopped viewing" Immediately',
+                sidebar: 'Logs "Stopped viewing"',
             },
             {
                 capability: 'Clicking a second monitor or side-by-side split-screen window',
-                examghost: 'Never Needed',
-                chatgpt: 'Logs Red "Stopped viewing" on Click',
-                sidebar: 'Logs Red "Stopped viewing"',
+                examghost: 'Stays in Active Tab',
+                chatgpt: 'Logs "Stopped viewing" on Click',
+                sidebar: 'Logs "Stopped viewing"',
             },
             {
                 capability: 'Question answer spacing across a 25-question exam',
-                examghost: 'Natural Human Pacing (One-by-One)',
+                examghost: 'One-by-One on Double-Click',
                 chatgpt: 'Idle Gaps + Instant Bursts',
-                sidebar: 'Flagged if Using "Solve All"',
+                sidebar: 'Bulk "Solve All" Bursts',
             },
         ],
     },
@@ -552,33 +557,33 @@ const canvasQuizLogConfig: any = {
             q: 'Do Canvas Quiz Logs automatically grade or deduct points when "Stopped viewing" appears?',
             a: (
                 <>
-                    No. Canvas does not automatically deduct points for <code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">page_blurred</code> events. Instead, the red <strong className="text-ink">&ldquo;Stopped viewing the Canvas quiz-taking page&rdquo;</strong> warnings are shown to the professor or TA when they manually inspect your quiz log. Keeping zero red warnings ensures your log never raises suspicion during an audit.
+                    No. Canvas does not automatically deduct points for <code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">page_blurred</code> events. Instead, the <strong className="text-ink">&ldquo;Stopped viewing the Canvas quiz-taking page&rdquo;</strong> timestamps appear in the instructor&apos;s activity log alongside <code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">question_viewed</code> and <code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">question_answered</code> entries for manual review.
                 </>
             ),
             plainTextAnswer:
-                'No. Canvas does not automatically deduct points for page_blurred events. Instead, the red Stopped viewing the Canvas quiz-taking page warnings are shown to the professor or TA when they manually inspect your quiz log. Keeping zero red warnings ensures your log never raises suspicion during an audit.',
+                'No. Canvas does not automatically deduct points for page_blurred events. Instead, Stopped viewing the Canvas quiz-taking page timestamps appear in the instructor activity log alongside question_viewed and question_answered entries for manual review.',
         },
         {
             category: 'focus',
             q: 'Can a professor see if I use a second phone or iPad not connected to Canvas?',
             a: (
                 <>
-                    Canvas only monitors the browser tab running the quiz. However, looking up complex multi-part STEM equations or graphs on a phone takes several minutes of typing and often leads to idle timeouts on the computer. ExamGhost solves the exact question on your computer screen in seconds via a simple double-click without leaving the tab.
+                    Canvas only logs events inside the browser tab running the quiz and cannot inspect separate devices. ExamGhost runs inside your desktop browser on practice sets and homework when you double-click a question or use Alt+S. Always follow your course&apos;s academic integrity policy on graded assessments.
                 </>
             ),
             plainTextAnswer:
-                'Canvas only monitors the browser tab running the quiz. However, looking up complex multi-part STEM equations or graphs on a phone takes several minutes of typing and often leads to idle timeouts on the computer. ExamGhost solves the exact question on your computer screen in seconds via a simple double-click without leaving the tab.',
+                'Canvas only logs events inside the browser tab running the quiz and cannot inspect separate devices. ExamGhost runs inside your desktop browser on practice sets and homework when you double-click a question or use Alt+S. Always follow your course academic integrity policy on graded assessments.',
         },
         {
             category: 'focus',
             q: 'Does Canvas log when I copy text (Ctrl+C) on a quiz?',
             a: (
                 <>
-                    Canvas&apos;s default <code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">quiz_submission_events</code> controller does not log <code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">copy</code> events by itself, because copying text only helps if you switch tabs to paste it somewhere else (which triggers <code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">page_blurred</code>). Furthermore, with ExamGhost you never press <kbd className="px-1.5 py-0.5 bg-gray-100 border border-gray-200 rounded text-[11px] font-mono">Ctrl+C</kbd> at all—just double-click the question block.
+                    Canvas&apos;s default <code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">quiz_submission_events</code> controller does not log keyboard <code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">copy</code> events. With ExamGhost, double-clicking a question reads the prompt text directly on the page without needing manual copy-paste.
                 </>
             ),
             plainTextAnswer:
-                'Canvas default quiz_submission_events controller does not log copy events by itself, because copying text only helps if you switch tabs to paste it somewhere else (which triggers page_blurred). Furthermore, with ExamGhost you never press Ctrl+C at all—just double-click the question block.',
+                'Canvas default quiz_submission_events controller does not log keyboard copy events. With ExamGhost, double-clicking a question reads the prompt text directly on the page without needing manual copy-paste.',
         },
         {
             category: 'ocr',
@@ -607,33 +612,33 @@ const canvasQuizLogConfig: any = {
             q: 'How long do Canvas Quiz Logs stay available to professors?',
             a: (
                 <>
-                    Canvas stores <code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">quiz_submission_events</code> for the entire duration of the course term (and typically 6 to 12 months in institutional archives). Keeping your log 100% clean from the moment you take the quiz ensures peace of mind all semester.
+                    Canvas stores <code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">quiz_submission_events</code> for the entire duration of the course term (and typically 6 to 12 months in institutional archives). Instructors can open the log for any submitted attempt throughout that retention window.
                 </>
             ),
             plainTextAnswer:
-                'Canvas stores quiz_submission_events for the entire duration of the course term (and typically 6 to 12 months in institutional archives). Keeping your log 100% clean from the moment you take the quiz ensures peace of mind all semester.',
+                'Canvas stores quiz_submission_events for the entire duration of the course term (and typically 6 to 12 months in institutional archives). Instructors can open the log for any submitted attempt throughout that retention window.',
         },
         {
             category: 'workflow',
-            q: 'What does a 100% clean Canvas Quiz Log look like?',
+            q: 'What events appear in a standard Canvas Quiz Log?',
             a: (
                 <>
-                    A clean log contains <strong className="text-ink">Session started</strong> at 00:00, followed by steady <strong className="text-ink">Viewed</strong> and <strong className="text-ink">Answered</strong> entries spaced 35 to 120 seconds apart, and <strong className="text-ink">zero red &ldquo;Stopped viewing&rdquo; lines</strong>. That is the exact log pattern produced when you solve questions one by one with ExamGhost.
+                    A standard log begins with <strong className="text-ink">Session started</strong> at 00:00, followed by sequential <strong className="text-ink">Viewed</strong> and <strong className="text-ink">Answered</strong> entries as the student progresses through each item, plus <strong className="text-ink">Stopped viewing</strong> and <strong className="text-ink">Resumed</strong> entries whenever the browser window loses and regains focus.
                 </>
             ),
             plainTextAnswer:
-                'A clean log contains Session started at 00:00, followed by steady Viewed and Answered entries spaced 35 to 120 seconds apart, and zero red Stopped viewing lines. That is the exact log pattern produced when you solve questions one by one with ExamGhost.',
+                'A standard log begins with Session started at 00:00, followed by sequential Viewed and Answered entries as the student progresses through each item, plus Stopped viewing and Resumed entries whenever the browser window loses and regains focus.',
         },
         {
             category: 'workflow',
             q: 'Can I test the Canvas Quiz Action Log simulator right now?',
             a: (
                 <>
-                    Yes! Scroll up to the interactive <strong className="text-ink">Canvas Instructor Action Log Simulator</strong> on this page to see how each event is logged and test ExamGhost&apos;s one-by-one double-click and <kbd className="px-1.5 py-0.5 bg-gray-100 border border-gray-200 rounded text-[11px] font-mono">Alt+S</kbd> workflow.
+                    Yes! Scroll up to the interactive <strong className="text-ink">Canvas Instructor Action Log Simulator</strong> on this page to inspect how focus, view, and answer events are logged and test ExamGhost&apos;s one-by-one double-click and <kbd className="px-1.5 py-0.5 bg-gray-100 border border-gray-200 rounded text-[11px] font-mono">Alt+S</kbd> workflow.
                 </>
             ),
             plainTextAnswer:
-                'Yes! Scroll up to the interactive Canvas Instructor Action Log Simulator on this page to see how each event is logged and test ExamGhost one-by-one double-click and Alt+S workflow.',
+                'Yes! Scroll up to the interactive Canvas Instructor Action Log Simulator on this page to inspect how focus, view, and answer events are logged and test ExamGhost one-by-one double-click and Alt+S workflow.',
         },
     ],
     jsonLd: {
@@ -648,7 +653,7 @@ const canvasQuizLogConfig: any = {
                 description:
                     'Complete breakdown of the Canvas Instructor Action Log, Stopped viewing the Canvas quiz-taking page events, and timestamp pacing.',
                 datePublished: '2026-03-18',
-                dateModified: '2026-10-23',
+                dateModified: '2026-11-28',
                 inLanguage: 'en-US',
                 author: { '@type': 'Organization', '@id': 'https://www.examghost.com/#organization', name: 'ExamGhost', url: 'https://www.examghost.com' },
                 isPartOf: { '@id': 'https://www.examghost.com/#website' },
@@ -680,8 +685,8 @@ const canvasQuizLogConfig: any = {
                     {
                         '@type': 'ListItem',
                         position: 2,
-                        name: 'Security & Telemetry Research',
-                        item: 'https://www.examghost.com/compare-canvas-hack-extensions',
+                        name: 'Compare Extensions',
+                        item: 'https://www.examghost.com/compare',
                     },
                     {
                         '@type': 'ListItem',
@@ -696,6 +701,7 @@ const canvasQuizLogConfig: any = {
 };
 
 const ALL_LMS_LINKS = [
+    { href: '/blog/does-canvas-detect-extensions-2026', label: 'Does Canvas Detect Extensions? (2026)' },
     { href: '/canvas-lms-quiz-solver', label: 'Canvas Classic & New Quizzes' },
     { href: '/blackboard-quiz-solver', label: 'Blackboard Learn & Ultra' },
     { href: '/moodle-quiz-solver', label: 'Moodle LMS' },
@@ -708,11 +714,11 @@ const ALL_LMS_LINKS = [
     { href: '/schoology-quiz-solver', label: 'Schoology' },
     { href: '/deltamath-homework-solver', label: 'DeltaMath' },
     { href: '/edgenuity-quiz-solver', label: 'Edgenuity' },
-    { href: '/canvas-quiz-solver-free-demo', label: 'Live 5-Question Exam Sandbox' },
+    { href: '/canvas-quiz-solver-free-demo', label: 'Live 8-Question Exam Sandbox' },
 ];
 
 const ALL_COMPETITOR_LINKS = [
-    { href: '/compare-canvas-hack-extensions', label: 'Best Quiz Extensions (2026)' },
+    { href: '/compare', label: 'Best Quiz Extensions (2026)' },
     { href: '/canvashack-vs-examghost', label: 'CanvasHack vs ExamGhost' },
     { href: '/cheatmate-vs-examghost', label: 'CheatMate vs ExamGhost' },
     { href: '/quizard-vs-examghost', label: 'Quizard vs ExamGhost' },
@@ -744,7 +750,7 @@ export default function CanvasQuizLogExplainedPage() {
             '@type': 'VideoObject',
             '@id': `https://www.examghost.com/${config.slug}#video`,
             name: `${config.platformName} AI Quiz Solver — 2.5D Explainer & Product Demo Film`,
-            description: `16-second 2.5D motion-graphic explainer film demonstrating how ExamGhost solves ${config.platformName} questions one by one via double-click and Alt+S Vision OCR inside a Closed Shadow DOM with zero blur events.`,
+            description: `16-second 2.5D motion-graphic explainer film demonstrating how ExamGhost assists with ${config.platformName} questions one by one via double-click and Alt+S Vision OCR inside a Closed Shadow Root on the active page.`,
             thumbnailUrl: [posterUrl],
             contentUrl: videoUrl,
             uploadDate: '2026-10-22T00:00:00Z',
@@ -763,7 +769,7 @@ export default function CanvasQuizLogExplainedPage() {
             '@type': 'HowTo',
             '@id': `https://www.examghost.com/${config.slug}#howto`,
             name: config.howToSection.heading,
-            description: `Step-by-step workflow to solve ${config.platformName} quizzes and assignments one question at a time using ExamGhost's Closed Shadow DOM and Alt+S Vision OCR without triggering focus-loss logs.`,
+            description: `Step-by-step workflow to review ${config.platformName} assignments one question at a time using ExamGhost's Closed Shadow Root UI and Alt+S Vision OCR inside the active tab.`,
             totalTime: 'PT1M',
             step: config.howToSection.steps.map((s: any, idx: number) => ({
                 '@type': 'HowToStep',
@@ -786,7 +792,7 @@ export default function CanvasQuizLogExplainedPage() {
                     '@type': 'Answer',
                     text:
                         faq.plainTextAnswer ||
-                        `ExamGhost solves ${config.platformName} questions inline in 0.3 seconds inside a Closed Shadow DOM with zero focus-loss flags.`,
+                        `ExamGhost assists with ${config.platformName} questions inline inside a Closed Shadow Root on the active page.`,
                 },
             })),
         });
@@ -798,7 +804,7 @@ export default function CanvasQuizLogExplainedPage() {
         if (node['@type'] === 'WebPage') {
             baseGraph[i] = {
                 datePublished: '2026-01-15',
-                dateModified: '2026-10-23',
+                dateModified: '2026-11-28',
                 inLanguage: 'en-US',
                 author: { '@type': 'Organization', '@id': 'https://www.examghost.com/#organization', name: 'ExamGhost', url: 'https://www.examghost.com' },
                 ...node,
@@ -812,10 +818,10 @@ export default function CanvasQuizLogExplainedPage() {
             baseGraph[i] = {
                 ...node,
                 offers: [
-                    { '@type': 'Offer', name: 'Free Tier (5 Free Solves / Day)', price: '0.00', priceCurrency: 'USD' },
-                    { '@type': 'Offer', name: 'Monthly Pass', price: '19.00', priceCurrency: 'USD' },
-                    { '@type': 'Offer', name: 'Academic Year Pass', price: '99.00', priceCurrency: 'USD' },
-                    { '@type': 'Offer', name: 'Lifetime Degree Pass', price: '199.00', priceCurrency: 'USD' },
+                    { '@type': 'Offer', name: 'Free Tier (5 Free Solves / Day)', price: '0.00', priceCurrency: 'USD', priceValidUntil: '2026-12-31', availability: 'https://schema.org/InStock' },
+                    { '@type': 'Offer', name: 'Monthly Pass', price: '19.00', priceCurrency: 'USD', priceValidUntil: '2026-12-31', availability: 'https://schema.org/InStock' },
+                    { '@type': 'Offer', name: 'Academic Year Pass', price: '99.00', priceCurrency: 'USD', priceValidUntil: '2026-12-31', availability: 'https://schema.org/InStock' },
+                    { '@type': 'Offer', name: 'Lifetime Degree Pass', price: '199.00', priceCurrency: 'USD', priceValidUntil: '2026-12-31', availability: 'https://schema.org/InStock' },
                 ],
             };
         }
@@ -860,10 +866,10 @@ export default function CanvasQuizLogExplainedPage() {
                                 <>
                                     <Link
                                         prefetch={false}
-                                        href="/compare-canvas-hack-extensions"
+                                        href="/compare"
                                         className="hover:text-cobalt transition-colors"
                                     >
-                                        Security &amp; Telemetry Research
+                                        Compare Extensions
                                     </Link>
                                     <span>/</span>
                                     <span className="text-ink font-semibold">{config.platformName}</span>
@@ -884,7 +890,7 @@ export default function CanvasQuizLogExplainedPage() {
                         </div>
                         <div className="inline-flex items-center gap-2 text-[11px] font-medium text-ink-muted bg-paper px-3 py-1 rounded-full border border-ink/[0.09]">
                             <ShieldCheck className="w-3.5 h-3.5 text-emeraldBrand" aria-hidden="true" />
-                            <span>Reviewed by the ExamGhost team · Updated Oct 2026</span>
+                            <span>Reviewed by the ExamGhost team · Updated Nov 2026</span>
                         </div>
                     </nav>
                 </div>
@@ -921,8 +927,8 @@ export default function CanvasQuizLogExplainedPage() {
                                 <span>·</span>
                                 <span>Reviewed against Instructure Canvas Open-Source Repo</span>
                                 <span>·</span>
-                                <time dateTime="2026-10-23" className="font-semibold text-emeraldBrand bg-emeraldBrand-soft border border-emeraldBrand/25 px-2.5 py-0.5 rounded-full">
-                                    Updated Oct 23, 2026
+                                <time dateTime="2026-11-28" className="font-semibold text-emeraldBrand bg-emeraldBrand-soft border border-emeraldBrand/25 px-2.5 py-0.5 rounded-full">
+                                    Updated Nov 28, 2026
                                 </time>
                             </div>
                         )}
@@ -933,7 +939,7 @@ export default function CanvasQuizLogExplainedPage() {
 
                         <div className="flex flex-wrap items-center gap-3 pt-1">
                             <a
-                                href="https://chromewebstore.google.com/detail/curio-ai-tutor-homework-h/dejkoepiachnbgjjooocnnmampldmpde"
+                                href={INSTALL_URL}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="btn-dark px-6 py-3 text-sm font-semibold shadow-soft hover:shadow-lift"
@@ -942,13 +948,13 @@ export default function CanvasQuizLogExplainedPage() {
                                 <span>Add to Chrome — 5 Free Solves / Day</span>
                             </a>
                             <a
-                                href="https://discord.gg/aCcsyKYJq4"
+                                href={DISCORD_URL}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="btn-soft px-5 py-3 text-sm font-semibold"
                             >
                                 <FaDiscord className="w-4 h-4 text-discord" aria-hidden="true" />
-                                <span>Join 15,000+ Students on Discord</span>
+                                <span>Join Students on Discord</span>
                             </a>
                         </div>
 
@@ -1305,10 +1311,10 @@ export default function CanvasQuizLogExplainedPage() {
                                     </div>
                                     <Link
                                         prefetch={false}
-                                        href="/compare-canvas-hack-extensions"
+                                        href="/compare"
                                         className="btn-soft px-4 py-2 text-xs font-semibold"
                                     >
-                                        <span>Compare all 57 extensions</span>
+                                        <span>Compare all 42 extensions</span>
                                         <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                                     </Link>
                                 </div>
@@ -1428,7 +1434,7 @@ export default function CanvasQuizLogExplainedPage() {
                                     <div className="space-y-3">
                                         <div className="flex items-center justify-between gap-3">
                                             <span className="text-xs font-semibold text-cobalt">
-                                                20+ Supported Platforms
+                                                {PLATFORMS_DATA.length} Supported Platforms
                                             </span>
                                             <img
                                                 src="/images/ghost/ghost_card_lms.jpg"
@@ -1442,7 +1448,7 @@ export default function CanvasQuizLogExplainedPage() {
                                             Explore other LMS &amp; STEM homework guides
                                         </h3>
                                         <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
-                                            One extension works across your entire university schedule—switch seamlessly between LMS portals and STEM labs:
+                                            One extension works across your entire university schedule—switch directly between LMS portals and STEM labs:
                                         </p>
                                     </div>
 
@@ -1478,7 +1484,7 @@ export default function CanvasQuizLogExplainedPage() {
                                             Side-by-side accuracy &amp; architecture teardowns
                                         </h3>
                                         <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
-                                            See how ExamGhost’s Closed Shadow DOM and dual-model AI routing compare against 50+ legacy quiz extensions:
+                                            See how ExamGhost’s Closed Shadow DOM and dual-model AI routing compare against 42 compared quiz extensions:
                                         </p>
                                     </div>
 

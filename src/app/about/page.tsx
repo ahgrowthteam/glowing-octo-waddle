@@ -4,6 +4,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FinalCta from "@/components/home/FinalCta";
+import { PLATFORMS_DATA } from "@/data/platforms";
 
 const URL = "https://www.examghost.com/about";
 const TITLE = "About ExamGhost — Who Builds It & How It Works";
@@ -22,6 +23,12 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "About ExamGhost" }],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/og-image.jpg"],
+  },
 };
 
 const jsonLd = {
@@ -34,10 +41,11 @@ const jsonLd = {
       name: TITLE,
       description: DESCRIPTION,
       inLanguage: "en-US",
-      dateModified: "2026-11-18",
+      dateModified: "2026-11-28",
       isPartOf: { "@id": "https://www.examghost.com/#website" },
       about: { "@id": "https://www.examghost.com/#organization" },
       breadcrumb: { "@id": `${URL}#breadcrumb` },
+      speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", ".aeo-summary"] },
     },
     {
       "@type": "Organization",
@@ -57,8 +65,6 @@ const jsonLd = {
       },
       sameAs: [
         "https://discord.gg/aCcsyKYJq4",
-        "https://x.com/examghost",
-        "https://github.com/examghost",
         "https://www.youtube.com/@examghost",
       ],
     },
@@ -101,20 +107,21 @@ export default function AboutPage() {
                 Built to help you study faster.
               </h1>
             </div>
-            <div className="self-start shrink-0 rounded-2xl bg-paper p-1.5 border border-ink/[0.09] shadow-card">
+            <div className="self-start shrink-0 rounded-2xl bg-[#0B1312] p-2 border border-ink/15 shadow-card">
               <Image
-                src="/images/ghost/ghost_mascot_hero.jpg"
+                src="/images/logo.webp"
                 alt="ExamGhost mascot"
                 width={96}
                 height={96}
-                className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover"
+                className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-contain"
               />
             </div>
           </div>
-          <p className="text-lg sm:text-xl text-ink-secondary max-w-[64ch] leading-relaxed">
-            ExamGhost is a Chrome extension that answers quiz and homework questions right on the page, with a
-            step-by-step explanation when you want one. It is built and run by FoundryOne LLC in Albuquerque,
-            New Mexico.
+          <p className="aeo-summary text-lg sm:text-xl text-ink-secondary max-w-[64ch] leading-relaxed">
+            ExamGhost is a Google Chrome extension by FoundryOne LLC in Albuquerque, New Mexico, that answers quiz
+            and homework questions directly on the page across {PLATFORMS_DATA.length} platforms and 13 academic
+            subjects. It offers 5 free solves daily with no credit card, paid plans from $19/month, Alt+1/2/3 modes,
+            and Alt+S screenshot solving.
           </p>
         </div>
       </section>
@@ -153,7 +160,7 @@ export default function AboutPage() {
               <strong className="text-ink">Snap-It (<kbd className="kbd-key">Alt+S</kbd>).</strong> Draw a box around a graph, diagram or image and solve that.
             </li>
             <li className="px-5 py-4">
-              <strong className="text-ink">Works on 20+ platforms,</strong> including Canvas, Blackboard, Moodle, D2L Brightspace and Google Forms.
+              <strong className="text-ink">Works on {PLATFORMS_DATA.length} platforms,</strong> including Canvas, Blackboard, Moodle, D2L Brightspace and Google Forms.
             </li>
           </ul>
           <p className="text-ink-secondary leading-relaxed mt-6">

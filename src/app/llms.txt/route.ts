@@ -1,5 +1,7 @@
 import { allFacts, isIndexable } from "@/data/competitor-facts";
 import { PLATFORMS_DATA } from "@/data/platforms";
+import { allPlatformFacts } from "@/data/platform-facts";
+import { AP_EXAMS, TOOLS, TOOLS_HUB_INFO } from "@/data/tools";
 
 // Generated so the page lists can't go stale: platform pages come from src/data/platforms.ts and the
 // comparison pages from the indexable verified dataset.
@@ -9,13 +11,27 @@ const BASE = "https://www.examghost.com";
 
 export function GET() {
     const indexable = allFacts().filter((f) => isIndexable(f));
-    const lastChecked = indexable.reduce((m, f) => (f.lastChecked > m ? f.lastChecked : m), "2026-01-01");
+    const compareLastChecked = indexable.reduce((m, f) => (f.lastChecked > m ? f.lastChecked : m), "2026-01-01");
+    const lastChecked = allPlatformFacts().reduce(
+        (m, f) => (f.lastChecked > m ? f.lastChecked : m),
+        compareLastChecked
+    );
 
+    const primaryPlatformCount = PLATFORMS_DATA.filter((p) => p.indexable).length;
     const platformLines = PLATFORMS_DATA.map((p) => `- [${p.name}](${BASE}/${p.slug}): ${p.kind}`).join("\n");
 
     const compareLines = indexable
         .map((f) => `- [${f.name} vs ExamGhost](${BASE}/${f.slug})`)
         .join("\n");
+
+    const shippedToolLines = [
+        `- [${TOOLS_HUB_INFO.shortTitle}](${BASE}${TOOLS_HUB_INFO.href}): ${TOOLS_HUB_INFO.tagline}`,
+        ...TOOLS.filter((t) => t.shipped).map((t) => `- [${t.name}](${BASE}${t.href}): ${t.tagline}`),
+        ...AP_EXAMS.filter((e) => e.shipped).map(
+            (e) =>
+                `- [${e.name}](${BASE}/tools/ap-score-calculator/${e.slug}): Estimate your 1–5 ${e.shortName} score with live MCQ and FRQ sliders.`
+        ),
+    ].join("\n");
 
     const body = `# ExamGhost
 
@@ -34,7 +50,7 @@ Last updated: ${lastChecked}
 - Reads equations and LaTeX; tuned prompts for 13 subjects
 - Master on/off switch in the extension popup
 - Pricing: Free (5 solves/day, no card); $19/month; $99/year (about $8.25/month); $199 lifetime; 14-day money-back guarantee
-- Works on 20 named platforms (listed below) and, with an Alt+S screenshot, any page you can see. Double-click works on most quiz pages.
+- Works on ${PLATFORMS_DATA.length} named platforms (${primaryPlatformCount} primary guides plus Sakai and Microsoft Forms, listed below) and, with an Alt+S screenshot, any page you can see. Double-click works on most quiz pages.
 - Limits: free plan has 5 solves a day; paid plans have no daily limit, screenshot solves included
 - Limitations: answers come from an AI model and can be wrong. Instructors may restrict AI tools on graded work; users must follow their school's academic integrity policy.
 
@@ -44,13 +60,19 @@ Last updated: ${lastChecked}
 - [Features](${BASE}/features): Solver modes, screenshot snip, page scan, subjects and answer delivery
 - [FAQ](${BASE}/faq): Common questions on setup, pricing, platforms and refunds
 - [Pricing (Markdown)](${BASE}/pricing.md): Plan table with prices and dates
-- [Compare](${BASE}/compare): Master comparison of ${indexable.length} quiz and homework tools with prices from each vendor's own site (last checked ${lastChecked})
+- [Compare](${BASE}/compare): Master comparison of ${indexable.length} quiz and homework tools with prices from each vendor's own site (last checked ${compareLastChecked})
 - [Free Canvas demo](${BASE}/canvas-quiz-solver-free-demo): Try the solver on a sample Canvas-style quiz in the browser
+- [Does Canvas Detect Chrome Extensions? (2026)](${BASE}/blog/does-canvas-detect-extensions-2026): Technical guide to Chromium MV3 isolation, focus listeners, and Shadow DOM behavior
+- [Canvas Quiz Log Explained (2026)](${BASE}/blog/canvas-quiz-log-explained-what-professors-see): Guide to Canvas quiz_submission_events and instructor activity logs
 - [About](${BASE}/about): Who builds ExamGhost (FoundryOne LLC)
 - [Contact](${BASE}/contact): Support and contact details
 - [Privacy Policy](${BASE}/privacy): What data is collected and sent to the AI service
 - [Terms of Service](${BASE}/terms): Terms of use, refunds and acceptable use
 - [Full details for LLMs](${BASE}/llms-full.txt): Longer plain-text product description
+
+## Free Student Tools
+
+${shippedToolLines}
 
 ## Platform pages
 

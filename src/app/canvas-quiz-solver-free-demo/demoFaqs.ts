@@ -2,7 +2,7 @@
 export const DEMO_FAQS = [
     {
         q: "Is this a real Canvas quiz?",
-        a: "No. It is a simulation with five pre-written questions, so you can try the controls without installing anything. The real extension reads the questions on your own quiz page and generates the answers with AI.",
+        a: "No. It is a simulation with eight pre-written questions, so you can try the controls without installing anything. The real extension reads the questions on your own quiz page and generates the answers with AI.",
     },
     {
         q: "Do I need to install anything to try it?",

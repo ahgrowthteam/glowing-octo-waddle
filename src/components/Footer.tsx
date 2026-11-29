@@ -99,8 +99,8 @@ export default function Footer({ hideCta = false }: { hideCta?: boolean } = {}) 
                 <div className="grid grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
                     <div className="col-span-2 lg:col-span-4">
                         <Link prefetch={false} href="/" className="inline-flex items-center gap-2.5 mb-4">
-                            <span className="w-8 h-8 rounded-full overflow-hidden border border-ink/10 bg-[#c4d0f8] shrink-0">
-                                <img src="/images/ghost/ghost_mascot_avatar.jpg" alt="" width={32} height={32} className="w-full h-full object-cover scale-110" />
+                            <span className="w-8 h-8 rounded-full overflow-hidden border border-ink/15 bg-[#0B1312] shrink-0 flex items-center justify-center p-0.5">
+                                <img src="/images/logo.webp" alt="" width={32} height={32} className="w-full h-full object-contain" />
                             </span>
                             <span className="font-display font-bold text-lg tracking-tight text-ink">ExamGhost</span>
                         </Link>
@@ -114,6 +114,7 @@ export default function Footer({ hideCta = false }: { hideCta?: boolean } = {}) 
                         <ul className="space-y-1 text-sm text-ink-secondary">
                             {[
                                 ['Features', '/features'],
+                                ['Free Tools', '/tools'],
                                 ['How it works', '/#how-it-works'],
                                 ['Live demo', '/canvas-quiz-solver-free-demo'],
                                 ['Pricing', '/#pricing'],
@@ -157,7 +158,7 @@ export default function Footer({ hideCta = false }: { hideCta?: boolean } = {}) 
                 <nav aria-label="Quiz solvers by platform" className="mt-10 pt-8 border-t border-ink/[0.08]">
                     <h3 className="font-display font-semibold text-[13px] text-ink mb-3.5">Quiz solvers by platform</h3>
                     <ul className="flex flex-wrap gap-1.5 text-[13px] text-ink-secondary">
-                        {PLATFORMS_DATA.map((pl) => (
+                        {PLATFORMS_DATA.filter((pl) => pl.indexable).map((pl) => (
                             <li key={pl.slug}>
                                 <Link
                                     prefetch={false}
