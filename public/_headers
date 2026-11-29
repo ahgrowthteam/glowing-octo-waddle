@@ -1,0 +1,9 @@
+# Cloudflare serves these files without running the Worker, so next.config headers don't apply to them.
+/*
+  X-Content-Type-Options: nosniff
+
+/_next/static/*
+  Cache-Control: public,max-age=31536000,immutable
+
+/images/*
+  Cache-Control: public,max-age=86400,stale-while-revalidate=604800

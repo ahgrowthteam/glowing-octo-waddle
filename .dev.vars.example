@@ -1,0 +1,16 @@
+# Local settings: copy to .dev.vars. Never commit .dev.vars.
+# Don't put secrets in .env files: the Cloudflare build can bundle them into the Worker.
+NEXTJS_ENV=development
+
+# At least 32 random characters:
+#   node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+BETTER_AUTH_SECRET=
+# `npm run dev` uses port 3000. `npm run preview` uses port 8787.
+BETTER_AUTH_URL=http://localhost:8787
+
+# Google OAuth client. Redirect URI: <BETTER_AUTH_URL>/api/auth/callback/google
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+
+# Email needs no settings here: in development, codes print in the terminal.
+# Live email uses Cloudflare Email Service (see wrangler.jsonc).

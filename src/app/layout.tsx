@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 // Self-hosted via next/font: unified cross-browser studio typography (display + body + monospace).
@@ -117,7 +116,6 @@ gtag('js', new Date());`,
       </head>
       <body className="font-sans bg-cream text-ink antialiased selection:bg-[#3B5BDB]/15 selection:text-ink min-h-screen">
         {children}
-        <Analytics />
       </body>
     </html>
   );
