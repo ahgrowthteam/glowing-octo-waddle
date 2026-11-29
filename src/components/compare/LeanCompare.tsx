@@ -87,7 +87,7 @@ function fallbackFaqsFor(f: CompetitorFact) {
         });
         out.push({
             question: `Does ExamGhost work as an ${f.name} alternative for studying?`,
-            answer: `ExamGhost is an AI study extension with 5 free daily solves, double-click answers, Alt+S diagram snips, and 20 named LMS integrations. Always follow your school's academic integrity policy.`,
+            answer: `ExamGhost is an AI study extension with 5 free daily solves, double-click answers, Alt+S diagram snips, and ${PLATFORMS_DATA.length} named LMS integrations. Always follow your school's academic integrity policy.`,
         });
     } else {
         out.push({
@@ -317,6 +317,7 @@ export default function LeanCompare({ slug }: { slug: string }) {
                 dateModified: f.lastChecked,
                 citation: srcs,
                 breadcrumb: { "@id": `https://www.examghost.com/${slug}#breadcrumb` },
+                speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", ".aeo-summary"] },
             },
             {
                 "@type": "FAQPage",
@@ -467,7 +468,7 @@ export default function LeanCompare({ slug }: { slug: string }) {
                                                         <span>Yearly</span>
                                                         <span className="font-mono text-xs">$99/year (~$8.25/mo)</span>
                                                     </div>
-                                                    <p className="text-xs text-ink-muted mt-1">Full access across 20+ platforms, 14-day money-back guarantee.</p>
+                                                    <p className="text-xs text-ink-muted mt-1">Full access across {PLATFORMS_DATA.length} platforms, 14-day money-back guarantee.</p>
                                                 </li>
                                                 <li>
                                                     <div className="flex items-baseline justify-between gap-2 font-semibold text-ink">

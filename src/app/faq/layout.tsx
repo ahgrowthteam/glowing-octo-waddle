@@ -18,6 +18,12 @@ export const metadata: Metadata = {
         siteName: "ExamGhost",
         images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "ExamGhost FAQ" }],
     },
+    twitter: {
+        card: "summary_large_image",
+        title: TITLE,
+        description: DESCRIPTION,
+        images: ["/og-image.jpg"],
+    },
 };
 
 export default function FAQLayout({ children }: { children: React.ReactNode }) {

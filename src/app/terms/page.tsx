@@ -6,7 +6,7 @@ import { Check } from 'lucide-react';
 import { DISCORD_URL } from '@/components/home/config';
 
 export const metadata: Metadata = {
-    title: "Terms of Service",
+    title: { absolute: "Terms of Service — Plans, Refunds & Study Use" },
     description: "ExamGhost terms of service: educational use, license tiers, the 14-day money-back guarantee, prohibited conduct and governing law.",
     alternates: {
         canonical: "https://www.examghost.com/terms",
@@ -26,6 +26,12 @@ export const metadata: Metadata = {
                 alt: "ExamGhost Terms of Service",
             },
         ],
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: "Terms of Service — Plans, Refunds & Study Use",
+        description: "ExamGhost terms of service: educational use, license tiers, the 14-day money-back guarantee, prohibited conduct and governing law.",
+        images: ["/og-image.jpg"],
     },
 };
 
@@ -53,7 +59,11 @@ export default function TermsPage() {
                 "dateModified": "2026-11-19",
                 "inLanguage": "en-US",
                 "isPartOf": { "@id": "https://www.examghost.com/#website" },
-                "breadcrumb": { "@id": "https://www.examghost.com/terms#breadcrumb" }
+                "breadcrumb": { "@id": "https://www.examghost.com/terms#breadcrumb" },
+                "speakable": {
+                    "@type": "SpeakableSpecification",
+                    "cssSelector": ["h1", ".aeo-summary"]
+                }
             },
             {
                 "@type": "BreadcrumbList",
@@ -78,7 +88,7 @@ export default function TermsPage() {
                 <header className="mb-10 pb-8 border-b border-ink/[0.08]">
                     <p className="text-sm font-medium text-cobalt mb-3">Legal &amp; terms</p>
                     <h1 className="font-display text-4xl sm:text-6xl font-bold tracking-[-0.03em] leading-[1.05] mb-4">Terms of Service</h1>
-                    <p className="text-base text-ink-muted max-w-[68ch] leading-relaxed">
+                    <p className="aeo-summary text-base text-ink-muted max-w-[68ch] leading-relaxed">
                         Last modified: November 19, 2026 · ExamGhost is operated by FoundryOne LLC (1209 Mountain Road Pl NE, Ste N, Albuquerque, NM 87110). There is a free plan with 5 solves a day and no credit card, paid plans at $19 a month, $99 a year or $199 lifetime, and a 14-day money-back guarantee.
                     </p>
                 </header>

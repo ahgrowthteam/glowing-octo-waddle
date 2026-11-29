@@ -134,7 +134,7 @@ export default function LmsExplainerFilmCard({
             <meta itemProp="name" content={`${platformName} AI Quiz Solver — 2.5D Explainer & Product Demo Film`} />
             <meta
                 itemProp="description"
-                content={`16-second 2.5D motion-graphic explainer film demonstrating how ExamGhost solves ${platformName} questions one by one via double-click and Alt+S Vision OCR inside a Closed Shadow DOM with zero blur events.`}
+                content={`16-second 2.5D motion-graphic explainer film demonstrating how ExamGhost assists with ${platformName} questions one by one via double-click and Alt+S Vision OCR inside a Closed Shadow Root on the active page.`}
             />
             <meta itemProp="thumbnailUrl" content={`https://www.examghost.com${posterSrc}`} />
             <meta itemProp="contentUrl" content={`https://www.examghost.com${videoSrc}`} />

@@ -48,7 +48,10 @@ export default function VideoDemoPage() {
                         Watch the demos
                     </h1>
                     <p className="aeo-summary text-base sm:text-lg text-ink-muted max-w-xl mx-auto mb-8 leading-relaxed">
-                        See ExamGhost answer a quiz question on the page, then open the guide for your platform.
+                        Watch how ExamGhost answers quiz and homework questions directly on the page across 28 supported
+                        platforms, including Canvas, Blackboard, Moodle, D2L Brightspace, and Google Forms. Double-click
+                        a question for quick, highlight, or step-by-step explain modes (Alt+1/2/3), press Alt+S to snip
+                        graphs or equations, or open a dedicated platform guide below.
                     </p>
 
                     <div className="relative mb-8 text-left">

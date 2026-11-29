@@ -784,13 +784,13 @@ export default function DemoPage() {
                         </Link>
                         <span className="h-4 w-px bg-ink/[0.12]" />
                         <Link prefetch={false} href="/" className="flex items-center gap-2 group">
-                            <div className="w-7 h-7 rounded-full overflow-hidden border border-ink/[0.12] bg-cobalt-soft shrink-0">
+                            <div className="w-7 h-7 rounded-full overflow-hidden border border-ink/15 bg-[#0B1312] shrink-0 flex items-center justify-center p-0.5">
                                 <img 
-                                    src="/images/ghost/ghost_mascot_avatar.jpg" 
+                                    src="/images/logo.webp" 
                                     alt="ExamGhost Mascot" 
                                     width={28} 
                                     height={28} 
-                                    className="w-full h-full object-cover scale-110" 
+                                    className="w-full h-full object-contain" 
                                 />
                             </div>
                             <span className="font-display font-bold text-base text-ink tracking-tight">
@@ -851,7 +851,7 @@ export default function DemoPage() {
                             Try ExamGhost on a Canvas-style quiz
                         </h1>
                         <p className="aeo-summary text-xs sm:text-sm text-ink-muted mt-1.5 max-w-2xl leading-relaxed">
-                            Double-click any question, switch modes with Alt+1 / 2 / 3, or press Alt+S and drag a box around the diagram in Question 5. This is a simulation with pre-written answers.
+                            Try ExamGhost in your browser on an eight-question Canvas-style quiz simulator with no install or account required. Double-click any question, switch between Quick (Alt+1), Highlight (Alt+2), and Explain (Alt+3) answer modes, or press Alt+S and drag a box around the diagram in Question 5. This is a simulation with pre-written answers.
                         </p>
                     </div>
 
@@ -1549,8 +1549,8 @@ export default function DemoPage() {
                                     aria-label="ExamGhost explanation"
                                 >
                                     <div className="flex items-center gap-2 mb-3">
-                                        <span className="w-5 h-5 rounded-full overflow-hidden bg-cobalt-soft shrink-0">
-                                            <img src="/images/ghost/ghost_mascot_avatar.jpg" alt="" width={20} height={20} className="w-full h-full object-cover scale-110" />
+                                        <span className="w-5 h-5 rounded-full overflow-hidden bg-[#0B1312] ring-1 ring-white/15 shrink-0 flex items-center justify-center p-[1.5px]">
+                                            <img src="/images/logo.webp" alt="" width={20} height={20} className="w-full h-full object-contain" />
                                         </span>
                                         <span className="text-xs font-semibold">ExamGhost</span>
                                         <span className="ml-auto text-[10px] font-semibold bg-emeraldBrand/20 text-[#6EE7B7] rounded-full px-2 py-0.5">Solved</span>
@@ -1940,9 +1940,9 @@ export default function DemoPage() {
                             <div className="w-12 h-12 rounded-2xl bg-emeraldBrand-soft text-emeraldBrand flex items-center justify-center mx-auto text-xl font-bold">
                                 ✓
                             </div>
-                            <h4 className="font-display text-xl font-bold text-ink">
+                            <h3 className="font-display text-xl font-bold text-ink">
                                 {solvedCount === TOTAL_Q ? `Perfect Score: ${totalPoints} / ${totalPoints} pts` : `${earnedPoints} / ${totalPoints} Points`}
-                            </h4>
+                            </h3>
                             <p className="text-xs text-ink-secondary max-w-xs mx-auto">
                                 Solved {solvedCount} of {TOTAL_Q} questions right on the page with ExamGhost.
                             </p>

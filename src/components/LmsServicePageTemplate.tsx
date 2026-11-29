@@ -18,6 +18,8 @@ import LmsInteractiveVideoDemo, { LmsDemoQuestion } from '@/components/LmsIntera
 import LmsExplainerFilmCard from '@/components/LmsExplainerFilmCard';
 import LmsServiceFaq, { LmsFaqItem } from '@/components/LmsServiceFaq';
 import StudyAiHubShowcase from '@/components/StudyAiHubShowcase';
+import { INSTALL_URL, DISCORD_URL } from '@/components/home/config';
+import { PLATFORMS_DATA } from '@/data/platforms';
 
 export interface LmsBenchmarkRow {
     capability: React.ReactNode;
@@ -154,11 +156,11 @@ const ALL_LMS_LINKS = [
     { href: '/schoology-quiz-solver', label: 'Schoology' },
     { href: '/deltamath-homework-solver', label: 'DeltaMath' },
     { href: '/edgenuity-quiz-solver', label: 'Edgenuity' },
-    { href: '/canvas-quiz-solver-free-demo', label: 'Live 5-Question Exam Sandbox' },
+    { href: '/canvas-quiz-solver-free-demo', label: 'Live 8-Question Exam Sandbox' },
 ];
 
 const ALL_COMPETITOR_LINKS = [
-    { href: '/compare-canvas-hack-extensions', label: 'Best Quiz Extensions (2026)' },
+    { href: '/compare', label: 'Best Quiz Extensions (2026)' },
     { href: '/canvashack-vs-examghost', label: 'CanvasHack vs ExamGhost' },
     { href: '/cheatmate-vs-examghost', label: 'CheatMate vs ExamGhost' },
     { href: '/quizard-vs-examghost', label: 'Quizard vs ExamGhost' },
@@ -191,7 +193,7 @@ export default function LmsServicePageTemplate({ config }: { config: LmsServiceP
             '@type': 'VideoObject',
             '@id': `https://www.examghost.com/${config.slug}#video`,
             name: `${config.platformName} AI Quiz Solver — 2.5D Explainer & Product Demo Film`,
-            description: `16-second 2.5D motion-graphic explainer film demonstrating how ExamGhost solves ${config.platformName} questions one by one via double-click and Alt+S Vision OCR inside a Closed Shadow DOM with zero blur events.`,
+            description: `16-second 2.5D motion-graphic explainer film demonstrating how ExamGhost assists with ${config.platformName} questions one by one via double-click and Alt+S Vision OCR inside a Closed Shadow Root on the active page.`,
             thumbnailUrl: [posterUrl],
             contentUrl: videoUrl,
             uploadDate: '2026-10-22T00:00:00Z',
@@ -212,7 +214,7 @@ export default function LmsServicePageTemplate({ config }: { config: LmsServiceP
             '@type': 'HowTo',
             '@id': `https://www.examghost.com/${config.slug}#howto`,
             name: config.howToSection.heading,
-            description: `Step-by-step workflow to solve ${config.platformName} quizzes and assignments one question at a time using ExamGhost's Closed Shadow DOM and Alt+S Vision OCR without triggering focus-loss logs.`,
+            description: `Step-by-step workflow to review ${config.platformName} assignments one question at a time using ExamGhost's Closed Shadow Root UI and Alt+S Vision OCR inside the active tab.`,
             totalTime: 'PT1M',
             step: config.howToSection.steps.map((s, idx) => ({
                 '@type': 'HowToStep',
@@ -237,7 +239,7 @@ export default function LmsServicePageTemplate({ config }: { config: LmsServiceP
                     '@type': 'Answer',
                     text:
                         (faq as { plainTextAnswer?: string }).plainTextAnswer ||
-                        `ExamGhost solves ${config.platformName} questions inline in 0.3 seconds inside a Closed Shadow DOM with zero focus-loss flags.`,
+                        `ExamGhost assists with ${config.platformName} questions inline inside a Closed Shadow Root on the active page.`,
                 },
             })),
         });
@@ -249,11 +251,11 @@ export default function LmsServicePageTemplate({ config }: { config: LmsServiceP
         if (!node || typeof node !== 'object' || node['@type'] !== 'WebPage') continue;
         baseGraph[i] = {
             datePublished: '2026-01-15',
-            dateModified: '2026-10-23',
+            dateModified: '2026-11-28',
             inLanguage: 'en-US',
             author: { '@type': 'Organization', '@id': 'https://www.examghost.com/#organization', name: 'ExamGhost', url: 'https://www.examghost.com' },
             ...node,
-            ...(node.dateModified ? {} : { dateModified: '2026-10-23' }),
+            ...(node.dateModified ? {} : { dateModified: '2026-11-28' }),
         };
     }
 
@@ -289,7 +291,7 @@ export default function LmsServicePageTemplate({ config }: { config: LmsServiceP
                                 <>
                                     <Link
                                         prefetch={false}
-                                        href="/compare-canvas-hack-extensions"
+                                        href="/compare"
                                         className="hover:text-ink transition-colors"
                                     >
                                         Security &amp; Telemetry Research
@@ -313,7 +315,7 @@ export default function LmsServicePageTemplate({ config }: { config: LmsServiceP
                         </div>
                         <div className="inline-flex items-center gap-2 text-[11px] font-semibold text-ink-muted bg-white/80 px-3 py-1 rounded-full border border-black/8">
                             <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
-                            <span>Reviewed by the ExamGhost team • Updated Oct 2026</span>
+                            <span>Reviewed by the ExamGhost team • Updated Nov 2026</span>
                         </div>
                     </nav>
                 </div>
@@ -349,8 +351,8 @@ export default function LmsServicePageTemplate({ config }: { config: LmsServiceP
                                 <span>•</span>
                                 <span>Reviewed against Instructure Canvas Open-Source Repo</span>
                                 <span>•</span>
-                                <time dateTime="2026-10-23" className="font-semibold text-emerald-800 bg-[#cdeecb]/60 px-2.5 py-0.5 rounded-full">
-                                    Updated Oct 23, 2026
+                                <time dateTime="2026-11-28" className="font-semibold text-emerald-800 bg-[#cdeecb]/60 px-2.5 py-0.5 rounded-full">
+                                    Updated Nov 28, 2026
                                 </time>
                             </div>
                         )}
@@ -361,7 +363,7 @@ export default function LmsServicePageTemplate({ config }: { config: LmsServiceP
 
                         <div className="flex flex-wrap items-center gap-3 pt-1">
                             <a
-                                href="https://chromewebstore.google.com/detail/curio-ai-tutor-homework-h/dejkoepiachnbgjjooocnnmampldmpde"
+                                href={INSTALL_URL}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="btn-dark px-6 py-3 text-sm font-bold shadow-soft hover:shadow-lift"
@@ -370,13 +372,13 @@ export default function LmsServicePageTemplate({ config }: { config: LmsServiceP
                                 <span>Add to Chrome — 5 Free Solves / Day</span>
                             </a>
                             <a
-                                href="https://discord.gg/aCcsyKYJq4"
+                                href={DISCORD_URL}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="btn-soft px-5 py-3 text-sm font-semibold"
                             >
                                 <FaDiscord className="w-4 h-4 text-[#5865F2]" aria-hidden="true" />
-                                <span>Join 15,000+ Students on Discord</span>
+                                <span>Join Students on Discord</span>
                             </a>
                         </div>
                     </div>
@@ -543,7 +545,7 @@ export default function LmsServicePageTemplate({ config }: { config: LmsServiceP
                                         <div className="w-48 h-48 sm:w-52 sm:h-52 rounded-2xl overflow-hidden border border-black/8 shadow-soft bg-cream relative mb-4">
                                             <img
                                                 src={mascotImgSrc}
-                                                alt={`${config.platformName} Closed Shadow DOM Stealth Mascot`}
+                                                alt={`${config.platformName} Closed Shadow DOM Mascot`}
                                                 width={208}
                                                 height={208}
                                                 className="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-105"
@@ -749,10 +751,10 @@ export default function LmsServicePageTemplate({ config }: { config: LmsServiceP
                                 </div>
                                 <Link
                                     prefetch={false}
-                                    href="/compare-canvas-hack-extensions"
+                                    href="/compare"
                                     className="btn-soft px-4 py-2 text-xs font-semibold"
                                 >
-                                    <span>Compare all 57 extensions</span>
+                                    <span>Compare all 42 extensions</span>
                                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                                 </Link>
                             </div>
@@ -872,7 +874,7 @@ export default function LmsServicePageTemplate({ config }: { config: LmsServiceP
                                 <div className="space-y-3">
                                     <div className="flex items-center justify-between gap-3">
                                         <span className="text-[11px] font-bold uppercase tracking-wider text-ink/70">
-                                            20+ Supported Platforms
+                                            {PLATFORMS_DATA.length} Supported Platforms
                                         </span>
                                         <img
                                             src="/images/ghost/ghost_card_lms.jpg"
@@ -886,7 +888,7 @@ export default function LmsServicePageTemplate({ config }: { config: LmsServiceP
                                         Explore other LMS &amp; STEM homework guides
                                     </h3>
                                     <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
-                                        One extension works across your entire university schedule—switch seamlessly between LMS portals and STEM labs:
+                                        One extension works across your entire university schedule—switch directly between LMS portals and STEM labs:
                                     </p>
                                 </div>
 
@@ -919,10 +921,10 @@ export default function LmsServicePageTemplate({ config }: { config: LmsServiceP
                                         />
                                     </div>
                                     <h3 className="font-display text-xl sm:text-2xl font-bold text-ink">
-                                        Side-by-side accuracy &amp; stealth teardowns
+                                        Side-by-side accuracy &amp; architecture teardowns
                                     </h3>
                                     <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
-                                        See how ExamGhost’s Closed Shadow DOM and dual-model AI routing compare against 50+ legacy quiz extensions:
+                                        See how ExamGhost’s Closed Shadow DOM and dual-model AI routing compare against 42 compared quiz extensions:
                                     </p>
                                 </div>
 

@@ -32,7 +32,6 @@ export const metadata: Metadata = {
         title: TITLE,
         description: DESCRIPTION,
         images: ["/og-image.jpg"],
-        creator: "@examghost",
     },
 };
 
@@ -47,6 +46,7 @@ export default function DemoLayout({ children }: { children: React.ReactNode }) 
                 name: TITLE,
                 description: DESCRIPTION,
                 inLanguage: "en-US",
+                dateModified: "2026-11-28",
                 isPartOf: { "@id": "https://www.examghost.com/#website" },
                 breadcrumb: { "@id": `${URL}#breadcrumb` },
                 speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", ".aeo-summary"] },

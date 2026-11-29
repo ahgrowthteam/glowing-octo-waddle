@@ -46,8 +46,8 @@ export default function ContactPage() {
                     <h1 className="font-display text-4xl sm:text-6xl font-bold tracking-[-0.03em] leading-[1.05] mb-4">
                         Talk to a human.
                     </h1>
-                    <p className="text-base sm:text-lg text-ink-muted max-w-[54ch] mx-auto leading-relaxed">
-                        Help with your license, a bug report, or a refund within the 14-day guarantee. Email us or ask on Discord.
+                    <p className="aeo-summary text-base sm:text-lg text-ink-muted max-w-[54ch] mx-auto leading-relaxed">
+                        Reach ExamGhost support (FoundryOne LLC) by email at support@examghost.com or on Discord for license assistance, bug reports, feature suggestions, or refund requests under our 14-day money-back guarantee. Use the form below to open a pre-filled support message in your email application from any desktop or mobile browser.
                     </p>
                 </div>
             </section>

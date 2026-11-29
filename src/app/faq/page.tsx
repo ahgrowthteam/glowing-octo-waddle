@@ -5,8 +5,24 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FinalCta from "@/components/home/FinalCta";
 import { FAQS, FAQ_GROUPS } from "@/data/faqs";
+import { PLATFORMS_DATA } from "@/data/platforms";
 
 const URL = "https://www.examghost.com/faq";
+const TITLE = "ExamGhost FAQ: Pricing, Platforms and How It Works";
+const DESCRIPTION =
+    "Short answers about ExamGhost: how it works, supported platforms, the free tier (5 solves a day), plans from $19/month, refunds and privacy.";
+
+const PLATFORM_NAMES = `${PLATFORMS_DATA.slice(0, -1).map((p) => p.name).join(", ")} and ${PLATFORMS_DATA[PLATFORMS_DATA.length - 1].name}`;
+
+// Override the "platforms" row on /faq only so src/data/faqs.ts (home: true rows) stays 100% untouched for /.
+const FAQ_ITEMS = FAQS.map((f) =>
+    f.id === "platforms"
+        ? {
+              ...f,
+              a: `ExamGhost has dedicated pages for ${PLATFORMS_DATA.length} platforms: ${PLATFORM_NAMES}. On any other page, double-click works on most quiz layouts, and Alt+S solves whatever you can see in a screenshot.`,
+          }
+        : f
+);
 
 const slug = (g: string) => g.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
 
@@ -14,10 +30,22 @@ const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
         {
+            "@type": "WebPage",
+            "@id": `${URL}#webpage`,
+            url: URL,
+            name: TITLE,
+            description: DESCRIPTION,
+            inLanguage: "en-US",
+            dateModified: "2026-11-28",
+            isPartOf: { "@id": "https://www.examghost.com/#website" },
+            breadcrumb: { "@id": `${URL}#breadcrumb` },
+            speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", ".aeo-summary"] },
+        },
+        {
             "@type": "FAQPage",
             "@id": `${URL}#faqpage`,
             url: URL,
-            mainEntity: FAQS.map((f) => ({
+            mainEntity: FAQ_ITEMS.map((f) => ({
                 "@type": "Question",
                 name: f.q,
                 acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -47,8 +75,8 @@ export default function FAQPage() {
                     <h1 className="font-display text-4xl sm:text-6xl font-bold tracking-[-0.03em] leading-[1.05] text-ink mb-4">
                         Questions, answered.
                     </h1>
-                    <p className="text-base sm:text-lg text-ink-muted max-w-[60ch] leading-relaxed">
-                        Short answers about how ExamGhost works, what it costs and how your data is handled.
+                    <p className="aeo-summary text-base sm:text-lg text-ink-muted max-w-[60ch] leading-relaxed">
+                        Find direct answers about how ExamGhost works across {PLATFORMS_DATA.length} named LMS and homework platforms and 13 academic subjects, including double-click solving, Alt+1/2/3 modes, Alt+S screenshot snips, the 5-solve daily free tier, $19/month to $199 lifetime plans, 14-day refunds, and how question data is handled by FoundryOne LLC.
                     </p>
 
                     <nav aria-label="FAQ topics" className="lg:hidden flex flex-wrap gap-2 mt-6">
@@ -60,7 +88,7 @@ export default function FAQPage() {
                             >
                                 <span>{g}</span>
                                 <span className="font-mono text-xs text-ink-muted tabular-nums">
-                                    {FAQS.filter((f) => f.group === g).length}
+                                    {FAQ_ITEMS.filter((f) => f.group === g).length}
                                 </span>
                             </a>
                         ))}
@@ -74,7 +102,7 @@ export default function FAQPage() {
                         <p className="text-xs font-semibold text-ink-muted mb-3">Topics</p>
                         <nav aria-label="FAQ topics" className="divide-y divide-ink/[0.08] border-y border-ink/[0.08]">
                             {FAQ_GROUPS.map((g) => {
-                                const count = FAQS.filter((f) => f.group === g).length;
+                                const count = FAQ_ITEMS.filter((f) => f.group === g).length;
                                 return (
                                     <a
                                         key={g}
@@ -108,7 +136,7 @@ export default function FAQPage() {
 
                     <div className="space-y-12">
                         {FAQ_GROUPS.map((g) => {
-                            const items = FAQS.filter((f) => f.group === g);
+                            const items = FAQ_ITEMS.filter((f) => f.group === g);
                             return (
                                 <div key={g} id={slug(g)} className="scroll-mt-24">
                                     <div className="flex items-baseline justify-between gap-4 mb-4">

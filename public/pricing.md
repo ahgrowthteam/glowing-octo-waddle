@@ -1,6 +1,6 @@
 # ExamGhost Pricing
 
-Last updated: 2026-11-19
+Last updated: 2026-11-28
 
 ExamGhost is an AI Chrome extension by FoundryOne LLC that answers quiz and homework questions on the page. It has a free tier and three paid plans.
 
@@ -12,7 +12,7 @@ ExamGhost is an AI Chrome extension by FoundryOne LLC that answers quiz and home
 | Lifetime | $199 | n/a | One-time payment | 14-day money-back guarantee |
 
 - Money-back guarantee: 14 days on paid plans.
-- Prices are in US dollars and were current as of 2026-11-19. Check https://www.examghost.com for the latest prices.
+- Prices are in US dollars and were current as of 2026-11-28. Check https://www.examghost.com for the latest prices.
 - Terms: https://www.examghost.com/terms
 - Questions: support@examghost.com
 

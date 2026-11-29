@@ -251,10 +251,10 @@ export function BasePlatformMotionDemo({ config }: { config: PlatformDemoConfig 
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-[11px] font-mono text-emerald-400 font-semibold flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                  {scene1.focusBadge ?? String(Object.entries(scene1).find(([k]) => k.endsWith('Badge'))?.[1] ?? 'ExamGhost Focus Shield Active')}
+                  {scene1.focusBadge ?? String(Object.entries(scene1).find(([k]) => k.endsWith('Badge'))?.[1] ?? 'ExamGhost In-Page Study Overlay')}
                 </span>
                 <span className="text-[11px] font-mono px-2.5 py-0.5 rounded bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 font-bold">
-                  0 Blur Events · 100% Focus Shield
+                  In-Page Focus · Chromium MV3 Isolated
                 </span>
               </div>
 
@@ -1668,8 +1668,8 @@ export function CanvasExtensionDetectionMotionDemo() {
     domainBadge: 'CANVAS MV3 AUDIT',
     browserUrl: 'https://canvas.university.edu/courses/90412/quizzes/318402/take',
     scenes: [
-      { id: 0, label: '1. Tab-Switching Blur Trap', title: 'Canvas: window.onblur -> page_blurred Dispatched', durationMs: 7000 },
-      { id: 1, label: '2. MV3 Isolated World Solve', title: 'ExamGhost: 0.3s Isolated World · 0 Blur Flags', durationMs: 6500 },
+      { id: 0, label: '1. Tab-Switching Blur Event', title: 'Canvas: window.onblur -> page_blurred Dispatched', durationMs: 7000 },
+      { id: 1, label: '2. MV3 Isolated World Solve', title: 'ExamGhost: Inline MV3 Isolated World Solve', durationMs: 6500 },
       { id: 2, label: '3. 2-in-1 Study Hub Proof', title: 'Study AI Hub: Chromium Sandbox & W3C DOM Security', durationMs: 7500 },
     ],
     scene0: {
@@ -1683,8 +1683,8 @@ export function CanvasExtensionDetectionMotionDemo() {
       ),
       stopwatchSec: 35.0,
       failureBanner: {
-        title: 'SpeedGrader Log Flag: Stopped Viewing the Canvas Quiz',
-        description: 'document.visibilitychange (hidden) and window.blur fired. Canvas POSTed { event_type: "page_blurred" } with a 35s duration flag.',
+        title: 'SpeedGrader Log Entry: Stopped Viewing the Canvas Quiz',
+        description: 'document.visibilitychange (hidden) and window.blur fired. Canvas POSTed { event_type: "page_blurred" } with a 35s duration.',
         tagLabel: 'SpeedGrader: page_blurred Dispatched (35s)',
       },
       options: [
@@ -1696,12 +1696,12 @@ export function CanvasExtensionDetectionMotionDemo() {
       getCursor: (p) => {
         if (p < 30) return { x: 30, y: 35, clicking: false, label: 'Active quiz window' };
         if (p < 60) return { x: 92, y: 15, clicking: true, label: 'Alt+Tab to external tab', tag: 'fail' };
-        return { x: 45, y: 70, clicking: true, label: 'Red Stopped Viewing flag logged', tag: 'fail' };
+        return { x: 45, y: 70, clicking: true, label: 'Stopped Viewing event logged', tag: 'fail' };
       },
       getTelemetry: (p) =>
         p > 35
-          ? { speedGrader: 'window.onblur Dispatched · Red "Stopped Viewing" Logged in SpeedGrader', focusShield: false, blurEvents: 1, status: 'flagged' }
-          : { speedGrader: '0 window.blur flags · Quiz focus continuous', focusShield: false, blurEvents: 0, status: 'clean' },
+          ? { speedGrader: 'window.onblur Dispatched · "Stopped Viewing" Logged in SpeedGrader', focusShield: false, blurEvents: 1, status: 'flagged' }
+          : { speedGrader: 'Focus continuous · In-page viewport active', focusShield: false, blurEvents: 0, status: 'clean' },
     },
     scene1: {
       focusBadge: 'ExamGhost MV3 Isolated World · element.shadowRoot === null',
@@ -1712,7 +1712,7 @@ export function CanvasExtensionDetectionMotionDemo() {
           When a student switches tabs from Canvas to ChatGPT, which client-side event sequence does Canvas dispatch to POST /submission_events?
         </span>
       ),
-      hudText: 'ExamGhost runs in Chromium ISOLATED world with Closed Shadow DOM. window.onblur never fires; document.hasFocus() remains true.',
+      hudText: 'ExamGhost runs in Chromium ISOLATED world with a Closed Shadow Root inside the active tab without switching windows.',
       options: [
         { label: 'A', text: 'Desktop full screenshot capture' },
         { label: 'B', text: 'document.visibilitychange (hidden) & window.blur -> "page_blurred"', isCorrectSelected: true },
@@ -1721,11 +1721,11 @@ export function CanvasExtensionDetectionMotionDemo() {
       ],
       getCursor: (p) => {
         if (p < 35) return { x: 35, y: 32, clicking: true, label: 'Double-Click in page', tag: 'solve' };
-        if (p < 70) return { x: 50, y: 50, clicking: false, label: 'Closed Shadow DOM HUD', tag: 'alt+1' };
-        return { x: 45, y: 70, clicking: true, label: 'Option B selected (0 blur)', tag: 'alt+1' };
+        if (p < 70) return { x: 50, y: 50, clicking: false, label: 'Closed Shadow Root Panel', tag: 'alt+1' };
+        return { x: 45, y: 70, clicking: true, label: 'Option B selected inline', tag: 'alt+1' };
       },
       getTelemetry: () => ({
-        speedGrader: 'MV3 Isolated World · element.shadowRoot === null · 0 Blur Events',
+        speedGrader: 'MV3 Isolated World · element.shadowRoot === null',
         focusShield: true,
         blurEvents: 0,
         status: 'shielded',
@@ -1770,14 +1770,14 @@ export function CanvasQuizLogMotionDemo() {
     domainBadge: 'SPEEDGRADER AUDIT',
     browserUrl: 'https://canvas.university.edu/courses/90412/quizzes/318402/submissions/7712/log',
     scenes: [
-      { id: 0, label: '1. Flagged Action Log', title: 'SpeedGrader: 6 Red Flags & Tab Correlation', durationMs: 7000 },
-      { id: 1, label: '2. Clean ExamGhost Log', title: 'ExamGhost: 100% Green Checkmarks · 0 Red Flags', durationMs: 6500 },
+      { id: 0, label: '1. Tab-Switch Event Log', title: 'SpeedGrader: page_blurred & Tab Correlation', durationMs: 7000 },
+      { id: 1, label: '2. In-Page Event Timeline', title: 'ExamGhost: Sequential In-Tab Event Timeline', durationMs: 6500 },
       { id: 2, label: '3. 2-in-1 Study Hub', title: 'Study AI Hub: Event Batch Analytics & Dwell Engine', durationMs: 7500 },
     ],
     scene0: {
       warningBadge: 'Canvas Instructor View: Action Log Event Sequence',
       courseHeader: 'STAT 301 · SpeedGrader Action Log Analysis · Student Attempt',
-      points: 'Instructor Forensic View',
+      points: 'Instructor Reference View',
       prompt: (
         <span>
           Which student action causes Canvas to print a red warning line reading &quot;Stopped viewing the Canvas quiz-taking page...&quot; with an elapsed timestamp?
@@ -1785,9 +1785,9 @@ export function CanvasQuizLogMotionDemo() {
       ),
       stopwatchSec: 42.0,
       failureBanner: {
-        title: 'SpeedGrader Action Log: 6 Red Warning Flags Logged',
-        description: 'Repeated pattern: 00:14 Stopped viewing (35s) -> 00:49 Resumed -> 00:51 Answered Q1. Obvious tab-switching correlation.',
-        tagLabel: 'Instructor Action Log: 6 Red Flags Logged',
+        title: 'SpeedGrader Action Log: 6 page_blurred Events Logged',
+        description: 'Repeated pattern: 00:14 Stopped viewing (35s) -> 00:49 Resumed -> 00:51 Answered Q1. Shows tab-switch interval correlation.',
+        tagLabel: 'Instructor Action Log: 6 Focus-Loss Events',
       },
       options: [
         { label: 'A', text: 'Scrolling through the questions' },
@@ -1797,24 +1797,24 @@ export function CanvasQuizLogMotionDemo() {
       ],
       getCursor: (p) => {
         if (p < 30) return { x: 30, y: 35, clicking: false, label: 'Professor inspects log' };
-        if (p < 60) return { x: 85, y: 15, clicking: true, label: 'Scrolls red warnings', tag: 'fail' };
-        return { x: 45, y: 70, clicking: true, label: 'Cheating flag confirmed', tag: 'fail' };
+        if (p < 60) return { x: 85, y: 15, clicking: true, label: 'Scrolls blur events', tag: 'fail' };
+        return { x: 45, y: 70, clicking: true, label: 'Tab-switch gap recorded', tag: 'fail' };
       },
       getTelemetry: (p) =>
         p > 35
-          ? { speedGrader: 'Instructor Action Log: 6 Red Flags · Tab-Switching Discrepancy Logged', focusShield: false, blurEvents: 6, status: 'flagged' }
+          ? { speedGrader: 'Instructor Action Log: 6 page_blurred events logged', focusShield: false, blurEvents: 6, status: 'flagged' }
           : { speedGrader: 'Reading instructor action log stream...', focusShield: false, blurEvents: 0, status: 'clean' },
     },
     scene1: {
-      focusBadge: 'ExamGhost Clean Quiz Log Protocol · 100% Green Events',
+      focusBadge: 'Canvas Event Timeline · In-Page Study Workflow',
       courseHeader: 'STAT 301 · SpeedGrader Action Log Analysis · Student Attempt',
-      points: 'Instructor Forensic View',
+      points: 'Instructor Reference View',
       prompt: (
         <span>
           Which student action causes Canvas to print a red warning line reading &quot;Stopped viewing the Canvas quiz-taking page...&quot; with an elapsed timestamp?
         </span>
       ),
-      hudText: 'ExamGhost in-page solve generates clean green sequence: 00:02 Session started -> 00:05 Viewed Q1 -> 00:48 Answered Q1 (43s dwell). 0 red flags.',
+      hudText: 'Standard in-tab workflow logs: 00:02 Session started -> 00:05 Viewed Q1 -> 00:48 Answered Q1 (43s dwell) while keeping focus in the active tab.',
       options: [
         { label: 'A', text: 'Scrolling through the questions' },
         { label: 'B', text: 'Any action firing window.blur / visibilitychange (tab switch, notification, 2nd monitor)', isCorrectSelected: true },
@@ -1822,12 +1822,12 @@ export function CanvasQuizLogMotionDemo() {
         { label: 'D', text: 'Reading a single question for >60s' },
       ],
       getCursor: (p) => {
-        if (p < 35) return { x: 35, y: 32, clicking: true, label: 'Inspects ExamGhost log', tag: 'solve' };
-        if (p < 70) return { x: 50, y: 50, clicking: false, label: 'Spotless Timeline', tag: 'alt+1' };
-        return { x: 45, y: 70, clicking: true, label: '100% Clean Green Checks', tag: 'alt+1' };
+        if (p < 35) return { x: 35, y: 32, clicking: true, label: 'Reviews event sequence', tag: 'solve' };
+        if (p < 70) return { x: 50, y: 50, clicking: false, label: 'Sequential Timeline', tag: 'alt+1' };
+        return { x: 45, y: 70, clicking: true, label: 'Sequential Checkpoints', tag: 'alt+1' };
       },
       getTelemetry: () => ({
-        speedGrader: 'Instructor Action Log: 100% Clean Green Events · 0 Blur Warnings',
+        speedGrader: 'Instructor Action Log: Sequential Events · Active Tab Focus',
         focusShield: true,
         blurEvents: 0,
         status: 'shielded',
@@ -1839,10 +1839,10 @@ export function CanvasQuizLogMotionDemo() {
         <p className="text-slate-200">{"Canvas quiz_submission_events source code (quiz_submission_events_controller.rb): The client sends JSON event arrays to /api/v1/courses/:id/quizzes/:id/submissions/:id/events. The server records event_type (session_started, question_viewed, question_answered, page_blurred, page_focused) with millisecond timestamps."}</p>
       ),
       chatgptDerivation: (
-        <p className="text-slate-200">{"Statistical velocity flagging: Submitting answers with &lt;3s dwell time creates abnormal z-score clusters compared to class cohorts. ExamGhost encourages natural 35–90 second cognitive dwell intervals between in-page solves."}</p>
+        <p className="text-slate-200">{"Standard human reading intervals show 35–90 second spacing between question_viewed and question_answered timestamps, whereas automated scripts with &lt;3s dwell times create abnormal submission clusters."}</p>
       ),
       deepseekDerivation: (
-        <p className="text-slate-200">{"Faculty view forensic limits: Canvas cannot see which application or tab was opened during a blur event, nor can it capture webcam or clipboard data during standard unproctored quizzes. Keeping the window focused eliminates all red flags."}</p>
+        <p className="text-slate-200">{"Faculty view forensic limits: Canvas cannot see which application or tab was opened during a blur event, nor can it capture webcam or clipboard data during standard unproctored quizzes; window focus events only reflect whether the quiz tab remained active."}</p>
       ),
       getCursor: (p) => {
         if (p < 35) return { x: 20, y: 15, clicking: true, label: 'Claude', tag: 'default' };
