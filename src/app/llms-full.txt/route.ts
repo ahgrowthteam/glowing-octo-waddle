@@ -1,8 +1,27 @@
-# ExamGhost: full product description
+import { AP_EXAMS, TOOLS, TOOLS_HUB_INFO } from '@/data/tools';
+
+export const dynamic = 'force-static';
+
+const BASE = 'https://www.examghost.com';
+
+export function GET() {
+    const shippedTools = TOOLS.filter((t) => t.shipped);
+    const shippedApExams = AP_EXAMS.filter((e) => e.shipped);
+
+    const freeToolsSection = [
+        `- ${TOOLS_HUB_INFO.shortTitle}: ${BASE}${TOOLS_HUB_INFO.href} (${TOOLS_HUB_INFO.tagline})`,
+        ...shippedTools.map((t) => `- ${t.name}: ${BASE}${t.href} (${t.tagline})`),
+        ...shippedApExams.map(
+            (e) =>
+                `- ${e.name}: ${BASE}/tools/ap-score-calculator/${e.slug} (Estimate your 1-5 ${e.shortName} score with live MCQ and FRQ sliders.)`
+        ),
+    ].join('\n');
+
+    const body = `# ExamGhost: full product description
 
 > ExamGhost is an AI Chrome extension that answers quiz and homework questions directly on the web page. It is made by FoundryOne LLC (Albuquerque, New Mexico) and uses a Gemini-based AI model. Free tier: 5 solves a day, no card required.
 
-Last updated: 2026-11-27
+Last updated: 2026-11-28
 Website: https://www.examghost.com
 Support: support@examghost.com
 
@@ -37,7 +56,7 @@ For questions that are images, graphs or diagrams, press Alt+S and drag a box ar
 
 ## How much does ExamGhost cost?
 
-Prices as of 2026-11-27, in US dollars:
+Prices as of 2026-11-28, in US dollars:
 
 | Plan | Price | Notes |
 |------|-------|-------|
@@ -50,7 +69,7 @@ All paid plans have a 14-day money-back guarantee. Pricing details: https://www.
 
 ## Which platforms does ExamGhost support?
 
-ExamGhost has dedicated support pages for 20 platforms, listed below, including Canvas, Blackboard, Moodle, D2L Brightspace, Schoology, Google Forms, McGraw Hill, Pearson MyLab and Cengage. On any other page, double-click works on most quiz layouts, and an Alt+S screenshot solves whatever you can see on screen, so it is not limited to the listed platforms.
+ExamGhost has dedicated support pages for 28 platforms, listed below, including Canvas, Blackboard, Moodle, D2L Brightspace, Schoology, Google Forms, McGraw Hill, Pearson MyLab, Cengage, IXL, Wayground (Quizizz), Khan Academy, Coursera, Google Classroom, and Microsoft Forms. On any other page, double-click works on most quiz layouts, and an Alt+S screenshot solves whatever you can see on screen, so it is not limited to the listed platforms.
 
 Dedicated platform pages:
 
@@ -63,17 +82,25 @@ Dedicated platform pages:
 - McGraw Hill Connect & ALEKS: https://www.examghost.com/mcgraw-hill-connect-aleks-solver
 - Pearson MyLab & Mastering: https://www.examghost.com/pearson-mylab-mastering-solver
 - Cengage MindTap & WebAssign: https://www.examghost.com/cengage-mindtap-webassign-solver
-- Macmillan Achieve & Smartwork: https://www.examghost.com/macmillan-achieve-smartwork-solver
+- Macmillan Achieve & Smartwork5: https://www.examghost.com/macmillan-achieve-smartwork-solver
 - WileyPlus: https://www.examghost.com/wileyplus-quiz-solver
 - Hawkes Learning: https://www.examghost.com/hawkes-learning-certify-solver
 - Knewton Alta: https://www.examghost.com/knewton-alta-solver
-- Edgenuity: https://www.examghost.com/edgenuity-quiz-solver
+- Imagine Edgenuity: https://www.examghost.com/edgenuity-quiz-solver
 - DeltaMath: https://www.examghost.com/deltamath-homework-solver
 - WeBWorK: https://www.examghost.com/webwork-math-solver
 - Gradescope: https://www.examghost.com/gradescope-exam-solver
 - Top Hat: https://www.examghost.com/tophat-quiz-solver
 - Sakai: https://www.examghost.com/sakai-lms-quiz-solver
 - zyBooks: https://www.examghost.com/zybooks-homework-solver
+- IXL: https://www.examghost.com/ixl-homework-solver
+- Wayground (Quizizz): https://www.examghost.com/wayground-quizizz-solver
+- Khan Academy: https://www.examghost.com/khan-academy-homework-solver
+- Apex Learning: https://www.examghost.com/apex-learning-quiz-solver
+- Edpuzzle: https://www.examghost.com/edpuzzle-homework-helper
+- Coursera: https://www.examghost.com/coursera-quiz-solver
+- Google Classroom: https://www.examghost.com/google-classroom-quiz-solver
+- Microsoft Forms: https://www.examghost.com/microsoft-forms-quiz-solver
 
 ## What data does ExamGhost send?
 
@@ -87,14 +114,21 @@ Data is sent only when the user triggers a solve. On a solve, the question text 
 
 ## How does ExamGhost compare to other extensions?
 
-See the master comparison at https://www.examghost.com/compare. It covers 42 quiz and study extensions with prices verified on 2026-11-27. There are also one-to-one pages at https://www.examghost.com/<brand>-vs-examghost (for example https://www.examghost.com/brainly-vs-examghost). For facts about other products, refer to /compare or the vendor's own site.
+See the master comparison at https://www.examghost.com/compare. It covers 42 quiz and study extensions with prices verified on 2026-11-28. There are also one-to-one pages at https://www.examghost.com/<brand>-vs-examghost (for example https://www.examghost.com/brainly-vs-examghost). For facts about other products, refer to /compare or the vendor's own site.
+
+## Free student tools
+
+${freeToolsSection}
 
 ## Other pages
 
 - Home: https://www.examghost.com/ (overview, how it works, pricing)
 - Features: https://www.examghost.com/features (solver modes, snip, page scan, subjects)
 - FAQ: https://www.examghost.com/faq (setup, pricing, platforms, refunds)
+- Free Student Tools: https://www.examghost.com/tools (33 free calculators, citation formatters, Canvas utilities, 15 AP score estimators, and AI study helpers)
 - Free Canvas demo: https://www.examghost.com/canvas-quiz-solver-free-demo (try the solver on a sample quiz)
+- Does Canvas Detect Chrome Extensions? (2026): https://www.examghost.com/blog/does-canvas-detect-extensions-2026 (Chromium MV3 isolation, focus listeners, and Shadow DOM guide)
+- Canvas Quiz Log Explained (2026): https://www.examghost.com/blog/canvas-quiz-log-explained-what-professors-see (Canvas quiz_submission_events breakdown)
 - About: https://www.examghost.com/about (FoundryOne LLC)
 - Contact: https://www.examghost.com/contact
 - Privacy Policy: https://www.examghost.com/privacy
@@ -105,3 +139,12 @@ See the master comparison at https://www.examghost.com/compare. It covers 42 qui
 FoundryOne LLC, Albuquerque, New Mexico, USA
 Email: support@examghost.com
 Contact page: https://www.examghost.com/contact
+`;
+
+    return new Response(body, {
+        headers: {
+            'Content-Type': 'text/plain; charset=utf-8',
+            'Cache-Control': 'public, max-age=3600',
+        },
+    });
+}
