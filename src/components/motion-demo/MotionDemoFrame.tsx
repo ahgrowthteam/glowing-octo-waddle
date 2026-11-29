@@ -30,7 +30,7 @@ export const MotionDemoFrame: React.FC<MotionDemoFrameProps> = ({
         telemetryState?.speedGrader ||
         (isFlagged
             ? `${blurCount} window.blur ${flagNoun} · SpeedGrader Alert!`
-            : '0 window.blur flags · Focus Shield active');
+            : 'Focus continuous · In-page study session');
 
     return (
         <div
@@ -86,7 +86,7 @@ export const MotionDemoFrame: React.FC<MotionDemoFrameProps> = ({
                         title={
                             isFlagged
                                 ? 'LMS logged focus-loss blur events'
-                                : 'Canvas SpeedGrader logs zero blur events'
+                                : 'LMS focus and visibility state active'
                         }
                     >
                         {isFlagged ? (

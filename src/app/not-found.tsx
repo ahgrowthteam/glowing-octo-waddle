@@ -5,12 +5,12 @@ import Footer from "@/components/Footer";
 import Ghost from "@/components/home/Ghost";
 import { ArrowUpRight } from "lucide-react";
 
-// Override the root layout's index/follow robots and homepage canonical so error pages carry
-// exactly one robots directive (noindex) and no canonical pointing at the homepage.
+// Override the root layout's index/follow robots (with null so Next.js's built-in 404 noindex
+// is emitted once without duplicating meta[name="robots"]) and clear homepage canonical.
 export const metadata: Metadata = {
   title: "Page not found",
   description: "This page doesn't exist. Head back to the ExamGhost homepage.",
-  robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
+  robots: null,
   alternates: { canonical: null },
   openGraph: { url: undefined },
 };

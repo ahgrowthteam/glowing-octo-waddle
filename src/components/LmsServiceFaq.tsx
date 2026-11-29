@@ -173,7 +173,7 @@ export default function LmsServiceFaq({ platformName, subtitle, faqs }: LmsServi
                     href="/canvas-quiz-solver-free-demo"
                     className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-secondary hover:text-cobalt underline decoration-ink/25 hover:decoration-cobalt underline-offset-4 transition-colors"
                 >
-                    <span>Want to test a full 5-question exam sandbox? Open the Live Exam Simulator</span>
+                    <span>Want to test a full 8-question exam sandbox? Open the Live Exam Simulator</span>
                     <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                 </Link>
             </div>

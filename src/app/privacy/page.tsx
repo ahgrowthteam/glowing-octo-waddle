@@ -5,7 +5,7 @@ import Footer from '@/components/Footer';
 import { DISCORD_URL } from '@/components/home/config';
 
 export const metadata: Metadata = {
-    title: "Privacy Policy",
+    title: { absolute: "Privacy Policy — How ExamGhost Handles Student Data" },
     description: "How ExamGhost handles your data: what we collect, how AI solves are processed, who we share with, and how to contact us.",
     alternates: {
         canonical: "https://www.examghost.com/privacy",
@@ -25,6 +25,12 @@ export const metadata: Metadata = {
                 alt: "ExamGhost Privacy Policy",
             },
         ],
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: "Privacy Policy — How ExamGhost Handles Student Data",
+        description: "How ExamGhost handles your data: what we collect, how AI solves are processed, who we share with, and how to contact us.",
+        images: ["/og-image.jpg"],
     },
 };
 
@@ -51,7 +57,11 @@ export default function PrivacyPage() {
                 "dateModified": "2026-11-19",
                 "inLanguage": "en-US",
                 "isPartOf": { "@id": "https://www.examghost.com/#website" },
-                "breadcrumb": { "@id": "https://www.examghost.com/privacy#breadcrumb" }
+                "breadcrumb": { "@id": "https://www.examghost.com/privacy#breadcrumb" },
+                "speakable": {
+                    "@type": "SpeakableSpecification",
+                    "cssSelector": ["h1", ".aeo-summary"]
+                }
             },
             {
                 "@type": "BreadcrumbList",
@@ -76,7 +86,7 @@ export default function PrivacyPage() {
                 <header className="mb-10 pb-8 border-b border-ink/[0.08]">
                     <p className="text-sm font-medium text-cobalt mb-3">Legal &amp; privacy</p>
                     <h1 className="font-display text-4xl sm:text-6xl font-bold tracking-[-0.03em] leading-[1.05] mb-4">Privacy Policy</h1>
-                    <p className="text-base text-ink-muted max-w-[68ch] leading-relaxed">
+                    <p className="aeo-summary text-base text-ink-muted max-w-[68ch] leading-relaxed">
                         Last updated: November 19, 2026 · ExamGhost is operated by FoundryOne LLC (1209 Mountain Road Pl NE, Ste N, Albuquerque, NM 87110). This page explains what the ExamGhost Chrome extension and website collect, how your questions are processed, and how to reach us about your data.
                     </p>
                 </header>

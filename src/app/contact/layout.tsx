@@ -22,6 +22,12 @@ export const metadata: Metadata = {
             },
         ],
     },
+    twitter: {
+        card: "summary_large_image",
+        title: "Contact ExamGhost Support | Email & Discord",
+        description: "Contact ExamGhost by email or Discord for help with your license, bug reports and 14-day money-back refund requests.",
+        images: ["/og-image.jpg"],
+    },
 };
 
 export default function ContactLayout({
@@ -39,10 +45,14 @@ export default function ContactLayout({
                 "name": "Contact ExamGhost Support | Email & Discord",
                 "description": "Contact ExamGhost by email or Discord for help with your license, bug reports and 14-day money-back refund requests.",
                 "datePublished": "2026-01-15",
-                "dateModified": "2026-11-18",
+                "dateModified": "2026-11-28",
                 "inLanguage": "en-US",
                 "isPartOf": { "@id": "https://www.examghost.com/#website" },
                 "breadcrumb": { "@id": "https://www.examghost.com/contact#breadcrumb" },
+                "speakable": {
+                    "@type": "SpeakableSpecification",
+                    "cssSelector": ["h1", ".aeo-summary"]
+                },
                 "mainEntity": {
                     "@type": "Organization",
                     "@id": "https://www.examghost.com/#organization",

@@ -17,9 +17,10 @@ import {
     Keyboard,
 } from 'lucide-react';
 import { FaChrome, FaDiscord } from 'react-icons/fa';
+import { INSTALL_URL, DISCORD_URL } from '@/components/home/config';
+import { PLATFORMS_DATA } from '@/data/platforms';
 
 export const metadata: Metadata = {
-    robots: { index: false, follow: false },
     title: { absolute: 'Does Canvas Detect Chrome Extensions? (2026 Code Audit)' },
     description:
         'Can Canvas detect Chrome extensions in 2026? We read Instructure\'s open-source quiz log code to show what is tracked (page_blurred) and what is not.',
@@ -63,8 +64,12 @@ const canvasDetectionAuditConfig: any = {
     aeoSummary: (
         <>
             <strong className="text-ink">Short Answer:</strong> On a personal computer running standard Chrome, Brave, or Edge,{' '}
-            <strong className="text-ink">Canvas cannot list or scan installed Chrome extensions</strong> because Chromium&apos;s security sandbox isolates extension processes from web page JavaScript. Canvas only flags students through{' '}
-            <strong className="text-ink">three indirect vectors</strong>: (1) <code className="font-mono text-[13px] bg-white px-1.5 py-0.5 rounded border border-gray-200">window.blur</code> / <code className="font-mono text-[13px] bg-white px-1.5 py-0.5 rounded border border-gray-200">visibilitychange</code> tab-switching events, (2) unguarded <code className="font-mono text-[13px] bg-white px-1.5 py-0.5 rounded border border-gray-200">chrome-extension://</code> web-accessible resources, and (3) main-world DOM mutations from visible sidebars. Test how ExamGhost avoids all three in the live simulator below.
+            <strong className="text-ink">Canvas cannot list or scan installed Chrome extensions</strong> because Chromium&apos;s security sandbox isolates extension processes from web page JavaScript. Canvas only records focus and page behavior across{' '}
+            <strong className="text-ink">three technical layers</strong>: (1) <code className="font-mono text-[13px] bg-white px-1.5 py-0.5 rounded border border-gray-200">window.blur</code> / <code className="font-mono text-[13px] bg-white px-1.5 py-0.5 rounded border border-gray-200">visibilitychange</code> tab-switching events, (2) public <code className="font-mono text-[13px] bg-white px-1.5 py-0.5 rounded border border-gray-200">chrome-extension://</code> web-accessible resources, and (3) main-world DOM elements. Explore how browser isolation, visibility events, and DOM sandboxing work in the technical simulator below (or read our{' '}
+            <Link href="/blog/canvas-quiz-log-explained-what-professors-see" className="underline underline-offset-2 hover:text-cobalt">
+                Canvas Quiz Log Explained guide
+            </Link>
+            ), and follow your course academic integrity policy on graded work.
         </>
     ),
     videoDemo: {
@@ -72,7 +77,7 @@ const canvasDetectionAuditConfig: any = {
         browserUrl: 'https://canvas.university.edu/courses/90412/quizzes/318402/take',
         badgeBg: 'bg-[#ecfdf5] border-[#a7f3d0]',
         badgeText: 'text-[#047857]',
-        telemetryLabel: 'Audit Monitor: 0 page_blurred • 0 DOM Leaks • MV3 Isolated',
+        telemetryLabel: 'Audit Monitor: MV3 Isolated World • W3C Closed Shadow Root',
         questions: [
             {
                 id: 1,
@@ -90,7 +95,7 @@ const canvasDetectionAuditConfig: any = {
                 correctIndex: 1,
                 confidence: '100%',
                 explanation:
-                    'Canvas attaches standard DOM listeners for window.addEventListener("blur") and document.addEventListener("visibilitychange"). Leaving the tab triggers the "page_blurred" event in the instructor Action Log—whereas solving in-page with ExamGhost keeps document.hasFocus() === true.',
+                    'Canvas attaches standard DOM listeners for window.addEventListener("blur") and document.addEventListener("visibilitychange"). These fire whenever the user leaves the quiz tab or clicks outside the browser viewport.',
             },
             {
                 id: 2,
@@ -125,11 +130,11 @@ const canvasDetectionAuditConfig: any = {
                         <text x="20" y="48" fontSize="8" fill="#7f1d1d">• Injects &lt;div id=&quot;ai-sidebar&quot;&gt;</text>
                         <text x="20" y="64" fontSize="8" fill="#7f1d1d">• Mode: shadowRoot (&quot;open&quot;)</text>
                         <text x="20" y="80" fontSize="8" fill="#7f1d1d">• Public web_accessible_resources</text>
-                        <text x="20" y="98" fontSize="8" fontWeight="bold" fill="#dc2626">✗ Detectable by MutationObserver</text>
+                        <text x="20" y="98" fontSize="8" fontWeight="bold" fill="#dc2626">✗ Open DOM node in host body</text>
                         <text x="210" y="28" fontSize="9" fontWeight="bold" fill="#047857">ExamGhost MV3 Engine</text>
                         <text x="210" y="48" fontSize="8" fill="#065f46">• Isolated V8 Execution World</text>
                         <text x="210" y="64" fontSize="8" fill="#065f46">• attachShadow(&#123; mode: &quot;closed&quot; &#125;)</text>
-                        <text x="210" y="80" fontSize="8" fill="#065f46">• Zero Public Asset Fingerprints</text>
+                        <text x="210" y="80" fontSize="8" fill="#065f46">• No public web_accessible_resources</text>
                         <text x="210" y="98" fontSize="8" fontWeight="bold" fill="#059669">✓ element.shadowRoot === null</text>
                     </svg>
                 ),
@@ -162,7 +167,7 @@ const canvasDetectionAuditConfig: any = {
                 correctIndex: 0,
                 confidence: '100%',
                 explanation:
-                    'If an extension exposes static icons or scripts in manifest.json under web_accessible_resources without dynamic token protections, a webpage can test whether chrome-extension://<id>/icon.png resolves. ExamGhost locks down web-accessible resources to eliminate URL probing.',
+                    'If an extension exposes static icons or scripts in manifest.json under web_accessible_resources without dynamic token protections, a webpage can test whether chrome-extension://<id>/icon.png resolves. ExamGhost omits unnecessary public assets from web_accessible_resources in its MV3 manifest.',
             },
             {
                 id: 5,
@@ -194,20 +199,20 @@ const canvasDetectionAuditConfig: any = {
                 Verified against <code className="font-mono text-[12px] bg-white/80 px-1.5 py-0.5 rounded">Canvas Classic Quizzes</code> &amp; <code className="font-mono text-[12px] bg-white/80 px-1.5 py-0.5 rounded">New Quizzes LTI</code>.
             </>
         ),
-        pills: ['MV3 Isolated World', 'Closed Shadow DOM', '0 page_blurred Events'],
+        pills: ['MV3 Isolated World', 'Closed Shadow DOM', 'In-Tab Workflow'],
         eyebrow: '2026 Browser Sandbox Architecture',
-        heading: 'The 3 Ways Cheap Extensions Get Detected—And How ExamGhost Stops Them',
+        heading: 'How Browser Extension Sandboxing Works in Chrome MV3',
         lead: (
             <>
-                Standard web pages inside Google Chrome <strong className="text-ink">do not have permission</strong> to call <code className="font-mono text-[14px] bg-white px-1.5 py-0.5 rounded border border-gray-200">chrome.management.getAll()</code>. However, poorly engineered homework extensions still leak their presence through three client-side mistakes. Here is the exact engineering breakdown:
+                Standard web pages inside Google Chrome <strong className="text-ink">do not have permission</strong> to call <code className="font-mono text-[14px] bg-white px-1.5 py-0.5 rounded border border-gray-200">chrome.management.getAll()</code>. Instead, standard webpages interact with browser APIs and focus events across three technical layers. Here is the engineering breakdown:
             </>
         ),
         pillars: [
             {
-                title: '1. Zero Tab-Switching (No page_blurred Logs)',
+                title: '1. In-Tab Focus & Visibility API Behavior',
                 desc: (
                     <>
-                        Canvas&apos;s primary built-in telemetry check is <code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">window.onblur</code> and <code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">document.onvisibilitychange</code>, which writes <strong className="text-ink">&ldquo;Stopped viewing the Canvas quiz-taking page&rdquo;</strong> in red on the professor&apos;s Action Log. Because ExamGhost solves questions on double-click directly inside the quiz tab, browser focus is never lost.
+                        Canvas&apos;s primary built-in telemetry listener uses <code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">window.onblur</code> and <code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">document.onvisibilitychange</code>, which record <strong className="text-ink">&ldquo;Stopped viewing the Canvas quiz-taking page&rdquo;</strong> (<code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">page_blurred</code>) whenever you switch tabs or leave the browser window. In-page study tools operate inside the active tab; always follow your course&apos;s AI policy on graded work.
                     </>
                 ),
                 image: '/images/ghost/ghost_scene_modes.jpg',
@@ -216,16 +221,16 @@ const canvasDetectionAuditConfig: any = {
                 title: '2. Closed Shadow DOM & Isolated V8 World',
                 desc: (
                     <>
-                        Generic AI sidebar extensions append huge <code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">&lt;div id=&quot;extension-sidebar&quot;&gt;</code> trees directly into <code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">document.body</code>, where any <code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">MutationObserver</code> can spot them. ExamGhost executes inside Chromium&apos;s <strong className="text-ink">ISOLATED</strong> world and encapsulates UI inside <code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">attachShadow(&#123; mode: &apos;closed&apos; &#125;)</code>.
+                        Sidebar extensions that append unencapsulated <code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">&lt;div id=&quot;extension-sidebar&quot;&gt;</code> trees directly into <code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">document.body</code> mix their DOM and CSS with the host page. ExamGhost runs inside Chromium&apos;s <strong className="text-ink">ISOLATED</strong> world and isolates its interface styles inside <code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">attachShadow(&#123; mode: &apos;closed&apos; &#125;)</code>.
                     </>
                 ),
                 image: '/images/ghost/ghost_card_hud.jpg',
             },
             {
-                title: '3. One-by-One Solving Prevents Timestamp Spikes',
+                title: '3. One-by-One Solving Pace',
                 desc: (
                     <>
-                        Even if you never leave the Canvas tab, extensions with a &ldquo;Solve All&rdquo; button click 30 radio buttons in 3 seconds—creating an obvious vertical wall of <code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">question_answered</code> events in the professor&apos;s log. ExamGhost intentionally omits any &ldquo;Solve All&rdquo; button so you solve one question at a time at a realistic pace.
+                        Extensions with a bulk &ldquo;Solve All&rdquo; button click dozens of radio buttons in seconds, logging clustered <code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">question_answered</code> timestamps. ExamGhost intentionally has no &ldquo;Solve All&rdquo; button so students review one question at a time on double-click and read the explanation.
                     </>
                 ),
                 image: '/images/ghost/ghost_card_ai.jpg',
@@ -234,10 +239,10 @@ const canvasDetectionAuditConfig: any = {
     },
     questionTypesSection: {
         eyebrow: '2026 Extension Fingerprinting Vectors',
-        heading: 'The 6 Browser Extension Detection Vectors Tested in Our Audit',
+        heading: 'The 6 Browser Extension Sandboxing Layers Tested in Our Audit',
         lead: (
             <>
-                To answer <em>&ldquo;Does Canvas detect Chrome extensions in 2026?&rdquo;</em> with mathematical certainty, our browser security engineers audited Instructure&apos;s open-source <code className="font-mono text-xs bg-black/5 px-1.5 py-0.5 rounded">canvas-lms</code> repository alongside third-party proctoring layers across six specific technical vectors:
+                To explain <em>&ldquo;Does Canvas detect Chrome extensions in 2026?&rdquo;</em> accurately, our engineering team reviewed Instructure&apos;s open-source <code className="font-mono text-xs bg-black/5 px-1.5 py-0.5 rounded">canvas-lms</code> repository alongside third-party proctoring tools across six browser API boundaries:
             </>
         ),
         items: [
@@ -245,7 +250,7 @@ const canvasDetectionAuditConfig: any = {
                 name: 'Vector 1: chrome.management API Permission Sandbox',
                 codeTag: 'chrome.management.getAll()',
                 triggerMethod: 'Double-Click DOM',
-                accuracy: '0% Exposed',
+                accuracy: 'Browser-Blocked',
                 description: (
                     <>
                         Standard web pages (<code className="font-mono text-xs">https://*.instructure.com</code>) cannot call <code className="font-mono text-xs">chrome.management</code>. Only another privileged proctoring extension (like Honorlock or Proctorio) has permission to enumerate installed extensions.
@@ -256,10 +261,10 @@ const canvasDetectionAuditConfig: any = {
                 name: 'Vector 2: Window Blur & Document Visibility API',
                 codeTag: 'window.onblur / visibilitychange',
                 triggerMethod: 'Double-Click DOM',
-                accuracy: '0 Blur Events',
+                accuracy: 'Same-Tab Focus',
                 description: (
                     <>
-                        Canvas Classic and New Quizzes listen for <code className="font-mono text-xs">blur</code> and <code className="font-mono text-xs">visibilitychange</code>. Switching tabs or clicking an external popup window logs <code className="font-mono text-xs">page_blurred</code>; solving inline via double-click keeps focus locked inside Canvas.
+                        Canvas Classic and New Quizzes listen for <code className="font-mono text-xs">blur</code> and <code className="font-mono text-xs">visibilitychange</code>. Switching tabs or opening an external window fires <code className="font-mono text-xs">page_blurred</code>; in-page tools operate inside the current viewport.
                     </>
                 ),
             },
@@ -270,7 +275,7 @@ const canvasDetectionAuditConfig: any = {
                 accuracy: 'shadowRoot: null',
                 description: (
                     <>
-                        Legacy sidebars (<em>StudyFox</em>, <em>Mindko</em>) inject open <code className="font-mono text-xs">&lt;div&gt;</code> trees into <code className="font-mono text-xs">document.body</code>. ExamGhost encapsulates its HUD inside a Closed Shadow Root where <code className="font-mono text-xs">element.shadowRoot === null</code>.
+                        Legacy sidebars (<em>StudyFox</em>, <em>Mindko</em>) inject open <code className="font-mono text-xs">&lt;div&gt;</code> trees into <code className="font-mono text-xs">document.body</code>. ExamGhost encapsulates its interface inside a Closed Shadow Root where <code className="font-mono text-xs">element.shadowRoot === null</code>.
                     </>
                 ),
             },
@@ -278,10 +283,10 @@ const canvasDetectionAuditConfig: any = {
                 name: 'Vector 4: Web Accessible Resources URL Probing',
                 codeTag: 'chrome-extension://<id>/*',
                 triggerMethod: 'Double-Click DOM',
-                accuracy: '100% Blocked',
+                accuracy: 'Restricted Manifest',
                 description: (
                     <>
-                        Scripts can probe poorly configured extensions by fetching public icons listed in <code className="font-mono text-xs">web_accessible_resources</code>. ExamGhost exposes zero static fingerprintable assets to host origins.
+                        Scripts can probe extensions that expose public icons listed in <code className="font-mono text-xs">web_accessible_resources</code>. ExamGhost omits public fingerprintable assets from its manifest resources.
                     </>
                 ),
             },
@@ -289,10 +294,10 @@ const canvasDetectionAuditConfig: any = {
                 name: 'Vector 5: V8 Heap & Prototype Pollution Inspection',
                 codeTag: 'executionWorld: "ISOLATED"',
                 triggerMethod: 'Double-Click DOM',
-                accuracy: 'Zero Heap Leak',
+                accuracy: 'Isolated Heap',
                 description: (
                     <>
-                        Userscripts that hook <code className="font-mono text-xs">window.fetch</code> or <code className="font-mono text-xs">Element.prototype</code> in the MAIN world can be detected via <code className="font-mono text-xs">Function.prototype.toString()</code>. ExamGhost runs strictly inside Chromium&apos;s isolated V8 world.
+                        Userscripts that hook <code className="font-mono text-xs">window.fetch</code> or <code className="font-mono text-xs">Element.prototype</code> in the MAIN world share globals with the page. ExamGhost runs inside Chromium&apos;s isolated V8 world.
                     </>
                 ),
             },
@@ -300,10 +305,10 @@ const canvasDetectionAuditConfig: any = {
                 name: 'Vector 6: Server-Side Submission Velocity Analytics',
                 codeTag: 'POST /submission_events',
                 triggerMethod: 'Hybrid DOM + OCR',
-                accuracy: 'Human Cadence',
+                accuracy: '1-by-1 Pace',
                 description: (
                     <>
-                        Instructors and integrity boards flag 1-click &ldquo;Solve All&rdquo; extensions when 25 questions are answered in 4 seconds. ExamGhost enforces deliberate 1-by-1 double-click solving.
+                        Bulk 1-click &ldquo;Solve All&rdquo; scripts submit 25 answers in seconds. ExamGhost uses deliberate 1-by-1 double-click study review.
                     </>
                 ),
             },
@@ -353,16 +358,15 @@ document.addEventListener('visibilitychange', () => {
 
                     <div className="rounded-2xl bg-emerald-950/35 border border-emerald-400/25 p-4 sm:p-5 font-mono text-xs space-y-2 overflow-x-auto">
                         <div className="text-emerald-400 font-semibold mb-2">
-                            {"// 2. Why ExamGhost Triggers 0 Events in This Listener"}
+                            {"// 2. Chromium MV3 ISOLATED World & Closed Shadow Root"}
                         </div>
                         <pre className="text-white/90 leading-relaxed whitespace-pre-wrap">{`// Executed inside Chromium MV3 ISOLATED World:
-// - Host window.onblur is NEVER fired
-// - document.visibilityState remains "visible"
-// - document.hasFocus() remains true 100% of the time
+// - document.hasFocus() remains true while the active tab retains OS focus
+// - attachShadow({ mode: 'closed' }) isolates extension UI from host styles and scripts
 
 const hostRoot = hostEl.attachShadow({ mode: 'closed' });
-// Host page query: hostEl.shadowRoot === null (isolated)
-// Solving is triggered 1-by-1 via native dblclick event`}</pre>
+// Host page query: hostEl.shadowRoot === null (W3C Closed Shadow Root)
+// Study lookup is triggered 1-by-1 via dblclick event`}</pre>
                     </div>
                 </div>
             </div>
@@ -382,22 +386,22 @@ const hostRoot = hostEl.attachShadow({ mode: 'closed' });
             {
                 eventCode: 'Standard Canvas Quiz (Classic & New Quizzes)',
                 whenTriggered: 'Normal web quiz taken inside Chrome, Brave, Edge, or Safari',
-                professorView: 'Tracks ONLY page_blurred (tab switch >15s) and question save timestamps',
-                examghostStatus: '0 Blur Events · Isolated World',
+                professorView: 'Tracks page_blurred on window focus loss and question save timestamps',
+                examghostStatus: 'MV3 Isolated World · Standard Tab',
                 isSafe: true,
             },
             {
                 eventCode: 'Canvas + Turnitin / Copyleaks (SpeedGrader)',
                 whenTriggered: 'Submitting written essays or long-form text responses',
                 professorView: 'Analyzes submitted text burstiness/perplexity for AI writing; zero browser tracking',
-                examghostStatus: 'Use Explain Outline in Your Own Words',
+                examghostStatus: 'Study Aid Only (Follow Course Rules)',
                 isSafe: true,
             },
             {
                 eventCode: 'Canvas + Honorlock / Proctorio Extension',
                 whenTriggered: 'Course explicitly requires installing the Honorlock or Proctorio Chrome extension',
                 professorView: 'Uses chrome.management.getAll() to disable/list other active Chrome extensions & records screen',
-                examghostStatus: 'Do Not Run Simultaneously with Proctorio',
+                examghostStatus: 'Incompatible with Proctored Exams',
                 isSafe: true,
             },
             {
@@ -411,16 +415,16 @@ const hostRoot = hostEl.attachShadow({ mode: 'closed' });
         whyNoSolveAllTitle: 'Why Behavioral Analytics Catch "Solve All" Extensions Even on Unproctored Canvas Quizzes',
         whyNoSolveAllBody: (
             <>
-                Even on a standard unproctored Canvas quiz where Canvas cannot see your installed extensions, professors regularly catch students who use 1-click &ldquo;Solve All&rdquo; tools (like legacy <em>CanvasHack</em> scripts). Why? Because Canvas logs the exact second every radio button is clicked (<code className="font-mono text-white">question_answered</code>), and completing a 30-question midterm in <strong>48 seconds</strong> with 100% accuracy is mathematically impossible for a human reader. ExamGhost eliminates this risk by solving strictly <strong>one question at a time on double-click</strong>.
+                Even on a standard unproctored Canvas quiz where Canvas cannot enumerate your installed extensions, instructors review timestamp spacing when automated scripts are suspected. Because Canvas logs the second every radio button is clicked (<code className="font-mono text-white">question_answered</code>), 1-click &ldquo;Solve All&rdquo; scripts create abnormal submission bursts. ExamGhost intentionally avoids bulk &ldquo;Solve All&rdquo; automation so students review <strong>one question at a time on double-click</strong> and follow institutional policies.
             </>
         ),
     },
     howToSection: {
-        eyebrow: 'Step-by-Step Safe Verification Guide',
-        heading: 'How to Verify Your Canvas Quiz Has Zero Proctoring & Solve Safely',
+        eyebrow: 'Step-by-Step Study-Aid & Proctoring Check Guide',
+        heading: 'How Canvas Proctoring Checks Work & Study-Aid Workflow',
         lead: (
             <>
-                Before starting any Canvas quiz in 2026, use this 4-step checklist to verify whether your assessment is a standard Canvas web quiz and keep your Action Log 100% clean:
+                Before opening a Canvas assignment or practice quiz, review these 4 steps to see how browser isolation works, verify whether third-party proctoring is required, and follow your course&apos;s AI rules:
             </>
         ),
         steps: [
@@ -430,23 +434,23 @@ const hostRoot = hostEl.attachShadow({ mode: 'closed' });
                 shortcutBadge: 'Pre-Quiz Check',
                 description: (
                     <>
-                        Look at the quiz header before clicking <em>Take the Quiz</em>. If it does <strong>not</strong> say <em>&ldquo;Requires Respondus LockDown Browser&rdquo;</em> or prompt you to launch Honorlock/Proctorio, it is a standard Canvas web quiz running inside Chrome&apos;s normal security sandbox.
+                        Look at the quiz header before clicking <em>Take the Quiz</em>. If it says <em>&ldquo;Requires Respondus LockDown Browser&rdquo;</em> or prompts you to launch Honorlock or Proctorio, third-party proctoring is active and external extensions are restricted.
                     </>
                 ),
                 plainTextForSchema:
-                    'Check the Canvas quiz header before clicking Take the Quiz to confirm it does not require Respondus LockDown Browser, Honorlock, or Proctorio.',
+                    'Check the Canvas quiz header before clicking Take the Quiz to see whether Respondus LockDown Browser, Honorlock, or Proctorio is required.',
             },
             {
                 stepNumber: '2',
-                title: 'Keep Your Browser Window Focused & Use Quick or Highlight Mode',
-                shortcutBadge: 'Alt + 1 / Alt + 2',
+                title: 'Use Quick, Highlight, or Explain Mode Inside the Active Tab',
+                shortcutBadge: 'Alt + 1 / Alt + 2 / Alt + 3',
                 description: (
                     <>
-                        Once the Canvas quiz opens, do not open new tabs, do not click external apps (like Discord or Spotify), and do not use Split Screen. Press <kbd className="px-1.5 py-0.5 rounded bg-black/6 font-mono text-xs">Alt+1</kbd> (Quick Mode) or <kbd className="px-1.5 py-0.5 rounded bg-black/6 font-mono text-xs">Alt+2</kbd> (Highlight Mode) to keep your screen clean.
+                        Stay in the active Canvas study tab without opening separate chat windows. Press <kbd className="px-1.5 py-0.5 rounded bg-black/6 font-mono text-xs">Alt+1</kbd> (Quick Mode), <kbd className="px-1.5 py-0.5 rounded bg-black/6 font-mono text-xs">Alt+2</kbd> (Highlight Mode), or <kbd className="px-1.5 py-0.5 rounded bg-black/6 font-mono text-xs">Alt+3</kbd> (Explain Mode) to view answers in place.
                     </>
                 ),
                 plainTextForSchema:
-                    'Keep your Canvas quiz tab focused at all times and press Alt+1 or Alt+2 to use Quick or Highlight Mode.',
+                    'Choose Quick (Alt+1), Highlight (Alt+2), or Explain (Alt+3) mode to review answers inside the active tab.',
             },
             {
                 stepNumber: '3',
@@ -454,23 +458,23 @@ const hostRoot = hostEl.attachShadow({ mode: 'closed' });
                 shortcutBadge: 'Double-Click / Alt + S',
                 description: (
                     <>
-                        Double-click the specific question card you are currently reading, or press <kbd className="px-1.5 py-0.5 rounded bg-black/6 font-mono text-xs">Alt+S</kbd> to crop any locked diagram or New Quizzes LTI stimulus. Zero <code className="font-mono text-xs">page_blurred</code> events are fired.
+                        Double-click the specific question card you are reviewing, or press <kbd className="px-1.5 py-0.5 rounded bg-black/6 font-mono text-xs">Alt+S</kbd> to crop a diagram or New Quizzes LTI stimulus without leaving the active tab.
                     </>
                 ),
                 plainTextForSchema:
-                    'Double-click one question card at a time or press Alt+S to crop diagrams via Vision OCR without firing any page_blurred events.',
+                    'Double-click one question card at a time or press Alt+S to crop diagrams via Vision OCR without leaving the active tab.',
             },
             {
                 stepNumber: '4',
-                title: 'Pace Your Answers Naturally (30–90 Seconds per Question)',
-                shortcutBadge: 'Organic Quiz Log',
+                title: 'Review Explanations Step by Step',
+                shortcutBadge: 'Study Review',
                 description: (
                     <>
-                        Read the prompt, verify the derivation, and click your answer choice after a realistic 30–90 second interval. Your professor&apos;s Canvas Quiz Log will show a 100% green, uninterrupted timeline with natural per-question durations.
+                        Read the prompt, check the reasoning in Explain Mode (<kbd className="px-1.5 py-0.5 rounded bg-black/6 font-mono text-xs">Alt+3</kbd>), and follow your instructor&apos;s AI policy on graded work.
                     </>
                 ),
                 plainTextForSchema:
-                    'Select your verified answer after a natural 30 to 90 second reading interval so the professor Canvas Quiz Log displays a 100% green timeline.',
+                    'Read the prompt, check the reasoning in Explain Mode (Alt+3), and follow your instructor AI policy on graded work.',
             },
         ],
     },
@@ -486,8 +490,8 @@ const hostRoot = hostEl.attachShadow({ mode: 'closed' });
                         Canvas <code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">page_blurred</code> / <code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">visibilitychange</code> focus loss check
                     </>
                 ),
-                examghost: '0 Blur Events (In-Page Focus)',
-                chatgpt: 'Detected Immediately (Red Log)',
+                examghost: 'In-Page Focus (No Tab Switch)',
+                chatgpt: 'Logs page_blurred on Tab Switch',
                 sidebar: 'Often Triggers on Iframe Click',
             },
             {
@@ -496,9 +500,9 @@ const hostRoot = hostEl.attachShadow({ mode: 'closed' });
                         Host-page <code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">MutationObserver</code> scanning for injected sidebars
                     </>
                 ),
-                examghost: 'Protected (Closed Shadow Root)',
+                examghost: 'Closed Shadow Root (W3C)',
                 chatgpt: 'N/A (External Tab)',
-                sidebar: 'Detected (Open DOM Nodes)',
+                sidebar: 'Open DOM Nodes',
             },
             {
                 capability: (
@@ -506,9 +510,9 @@ const hostRoot = hostEl.attachShadow({ mode: 'closed' });
                         Probing <code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">chrome-extension://</code> public <code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">web_accessible_resources</code>
                     </>
                 ),
-                examghost: 'Protected (Zero Public Leaks)',
+                examghost: 'Private Manifest Resources',
                 chatgpt: 'N/A',
-                sidebar: 'Vulnerable to Asset Probing',
+                sidebar: 'Public Asset Declarations',
             },
             {
                 capability: (
@@ -516,13 +520,13 @@ const hostRoot = hostEl.attachShadow({ mode: 'closed' });
                         Server-side <code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">question_answered</code> timestamp pacing analysis
                     </>
                 ),
-                examghost: 'Natural One-by-One Cadence',
-                chatgpt: 'Long Unfocused Gaps',
-                sidebar: 'Flagged by "Solve All" Bursts',
+                examghost: 'One-by-One Review Pace',
+                chatgpt: 'Unfocused Tab Gaps',
+                sidebar: 'Bulk "Solve All" Bursts',
             },
             {
-                capability: 'Quick Mode (Alt+1) minimal 1px indicator on screen',
-                examghost: 'Yes (1px Dot Indicator)',
+                capability: 'Compact inline mode (Alt+1) on screen',
+                examghost: 'Yes (Minimal Indicator)',
                 chatgpt: 'No (Full ChatGPT Window)',
                 sidebar: 'No (Large Floating Sidebar)',
             },
@@ -588,36 +592,36 @@ const hostRoot = hostEl.attachShadow({ mode: 'closed' });
         },
         {
             category: 'workflow',
-            q: 'Why did ExamGhost remove the "Solve All" button?',
+            q: 'Why did ExamGhost omit a "Solve All" button?',
             a: (
                 <>
-                    Our telemetry audit proved that bulk &ldquo;Solve All&rdquo; buttons are the #1 reason students using other extensions get questioned by professors: answering 20 questions in 4 seconds creates an impossible server-side timestamp log. Solving questions strictly <strong className="text-ink">one by one via double-click</strong> ensures your quiz log looks completely natural.
+                    Bulk &ldquo;Solve All&rdquo; automation creates clustered <code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">question_answered</code> timestamps without letting students read each prompt. Solving questions <strong className="text-ink">one by one via double-click</strong> helps students read and verify one question at a time rather than automating full submissions.
                 </>
             ),
             plainTextAnswer:
-                'Our telemetry audit proved that bulk Solve All buttons are the #1 reason students using other extensions get questioned by professors: answering 20 questions in 4 seconds creates an impossible server-side timestamp log. Solving questions strictly one by one via double-click ensures your quiz log looks completely natural.',
+                'Bulk Solve All automation creates clustered question_answered timestamps without letting students read each prompt. Solving questions one by one via double-click helps students read and verify one question at a time rather than automating full submissions.',
         },
         {
             category: 'workflow',
             q: 'Does Canvas detect split-screen windows on the same monitor?',
             a: (
                 <>
-                    <strong className="text-ink">Yes!</strong> Even if Canvas is visible on the left half of your screen, the moment you click inside a window on the right half of your screen, the Canvas window loses OS focus and fires <code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">window.blur</code> (<code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">page_blurred</code>). With ExamGhost, your cursor never leaves the Canvas window.
+                    <strong className="text-ink">Yes!</strong> Even if Canvas is visible on the left half of your screen, the moment you click inside a window on the right half of your screen, the Canvas window loses OS focus and fires <code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">window.blur</code> (<code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">page_blurred</code>). In-page tools display answers inside the active browser window without opening a second window.
                 </>
             ),
             plainTextAnswer:
-                'Yes! Even if Canvas is visible on the left half of your screen, the moment you click inside a window on the right half of your screen, the Canvas window loses OS focus and fires window.blur (page_blurred). With ExamGhost, your cursor never leaves the Canvas window.',
+                'Yes! Even if Canvas is visible on the left half of your screen, the moment you click inside a window on the right half of your screen, the Canvas window loses OS focus and fires window.blur (page_blurred). In-page tools display answers inside the active browser window without opening a second window.',
         },
         {
             category: 'workflow',
             q: 'Can I test how Canvas telemetry behaves right here on this page?',
             a: (
                 <>
-                    Yes! Scroll up to the interactive <strong className="text-ink">Canvas Telemetry Audit Lab</strong> above to watch or control a simulated quiz session and see how double-click solving and <kbd className="px-1.5 py-0.5 bg-gray-100 border border-gray-200 rounded text-[11px] font-mono">Alt+S</kbd> keep <code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">page_blurred</code> at zero.
+                    Yes! Scroll up to the interactive <strong className="text-ink">Canvas Telemetry Audit Lab</strong> above to watch or control a simulated quiz session and see how <code className="font-mono text-[12px] bg-gray-100 px-1.5 py-0.5 rounded">window.blur</code> and MV3 isolation behave.
                 </>
             ),
             plainTextAnswer:
-                'Yes! Scroll up to the interactive Canvas Telemetry Audit Lab above to watch or control a simulated quiz session and see how double-click solving and Alt+S keep page_blurred at zero.',
+                'Yes! Scroll up to the interactive Canvas Telemetry Audit Lab above to watch or control a simulated quiz session and see how window.blur and MV3 isolation behave.',
         },
     ],
     jsonLd: {
@@ -632,7 +636,7 @@ const hostRoot = hostEl.attachShadow({ mode: 'closed' });
                 description:
                     "Can Canvas detect Chrome extensions in 2026? We read Instructure's open-source quiz log code to show what is tracked (page_blurred) and what is not.",
                 datePublished: '2026-03-15',
-                dateModified: '2026-10-23',
+                dateModified: '2026-11-28',
                 inLanguage: 'en-US',
                 author: { '@type': 'Organization', '@id': 'https://www.examghost.com/#organization', name: 'ExamGhost', url: 'https://www.examghost.com' },
                 isPartOf: { '@id': 'https://www.examghost.com/#website' },
@@ -664,8 +668,8 @@ const hostRoot = hostEl.attachShadow({ mode: 'closed' });
                     {
                         '@type': 'ListItem',
                         position: 2,
-                        name: 'Security & Telemetry Research',
-                        item: 'https://www.examghost.com/compare-canvas-hack-extensions',
+                        name: 'Compare Extensions',
+                        item: 'https://www.examghost.com/compare',
                     },
                     {
                         '@type': 'ListItem',
@@ -680,6 +684,7 @@ const hostRoot = hostEl.attachShadow({ mode: 'closed' });
 };
 
 const ALL_LMS_LINKS = [
+    { href: '/blog/canvas-quiz-log-explained-what-professors-see', label: 'Canvas Quiz Log Explained (2026)' },
     { href: '/canvas-lms-quiz-solver', label: 'Canvas Classic & New Quizzes' },
     { href: '/blackboard-quiz-solver', label: 'Blackboard Learn & Ultra' },
     { href: '/moodle-quiz-solver', label: 'Moodle LMS' },
@@ -692,11 +697,11 @@ const ALL_LMS_LINKS = [
     { href: '/schoology-quiz-solver', label: 'Schoology' },
     { href: '/deltamath-homework-solver', label: 'DeltaMath' },
     { href: '/edgenuity-quiz-solver', label: 'Edgenuity' },
-    { href: '/canvas-quiz-solver-free-demo', label: 'Live 5-Question Exam Sandbox' },
+    { href: '/canvas-quiz-solver-free-demo', label: 'Live 8-Question Exam Sandbox' },
 ];
 
 const ALL_COMPETITOR_LINKS = [
-    { href: '/compare-canvas-hack-extensions', label: 'Best Quiz Extensions (2026)' },
+    { href: '/compare', label: 'Best Quiz Extensions (2026)' },
     { href: '/canvashack-vs-examghost', label: 'CanvasHack vs ExamGhost' },
     { href: '/cheatmate-vs-examghost', label: 'CheatMate vs ExamGhost' },
     { href: '/quizard-vs-examghost', label: 'Quizard vs ExamGhost' },
@@ -728,7 +733,7 @@ export default function DoesCanvasDetectExtensions2026Page() {
             '@type': 'VideoObject',
             '@id': `https://www.examghost.com/${config.slug}#video`,
             name: `${config.platformName} AI Quiz Solver — 2.5D Explainer & Product Demo Film`,
-            description: `16-second 2.5D motion-graphic explainer film demonstrating how ExamGhost solves ${config.platformName} questions one by one via double-click and Alt+S Vision OCR inside a Closed Shadow DOM with zero blur events.`,
+            description: `16-second 2.5D motion-graphic explainer film demonstrating how ExamGhost assists with ${config.platformName} questions one by one via double-click and Alt+S Vision OCR inside a Closed Shadow Root on the active page.`,
             thumbnailUrl: [posterUrl],
             contentUrl: videoUrl,
             uploadDate: '2026-10-22T00:00:00Z',
@@ -747,7 +752,7 @@ export default function DoesCanvasDetectExtensions2026Page() {
             '@type': 'HowTo',
             '@id': `https://www.examghost.com/${config.slug}#howto`,
             name: config.howToSection.heading,
-            description: `Step-by-step workflow to solve ${config.platformName} quizzes and assignments one question at a time using ExamGhost's Closed Shadow DOM and Alt+S Vision OCR without triggering focus-loss logs.`,
+            description: `Step-by-step workflow to review ${config.platformName} assignments one question at a time using ExamGhost's Closed Shadow Root UI and Alt+S Vision OCR inside the active tab.`,
             totalTime: 'PT1M',
             step: config.howToSection.steps.map((s: any, idx: number) => ({
                 '@type': 'HowToStep',
@@ -770,7 +775,7 @@ export default function DoesCanvasDetectExtensions2026Page() {
                     '@type': 'Answer',
                     text:
                         faq.plainTextAnswer ||
-                        `ExamGhost solves ${config.platformName} questions inline in 0.3 seconds inside a Closed Shadow DOM with zero focus-loss flags.`,
+                        `ExamGhost assists with ${config.platformName} questions inline inside a Closed Shadow Root on the active page.`,
                 },
             })),
         });
@@ -782,7 +787,7 @@ export default function DoesCanvasDetectExtensions2026Page() {
         if (node['@type'] === 'WebPage') {
             baseGraph[i] = {
                 datePublished: '2026-01-15',
-                dateModified: '2026-10-23',
+                dateModified: '2026-11-28',
                 inLanguage: 'en-US',
                 author: { '@type': 'Organization', '@id': 'https://www.examghost.com/#organization', name: 'ExamGhost', url: 'https://www.examghost.com' },
                 ...node,
@@ -796,10 +801,10 @@ export default function DoesCanvasDetectExtensions2026Page() {
             baseGraph[i] = {
                 ...node,
                 offers: [
-                    { '@type': 'Offer', name: 'Free Tier (5 Free Solves / Day)', price: '0.00', priceCurrency: 'USD' },
-                    { '@type': 'Offer', name: 'Monthly Pass', price: '19.00', priceCurrency: 'USD' },
-                    { '@type': 'Offer', name: 'Academic Year Pass', price: '99.00', priceCurrency: 'USD' },
-                    { '@type': 'Offer', name: 'Lifetime Degree Pass', price: '199.00', priceCurrency: 'USD' },
+                    { '@type': 'Offer', name: 'Free Tier (5 Free Solves / Day)', price: '0.00', priceCurrency: 'USD', priceValidUntil: '2026-12-31', availability: 'https://schema.org/InStock' },
+                    { '@type': 'Offer', name: 'Monthly Pass', price: '19.00', priceCurrency: 'USD', priceValidUntil: '2026-12-31', availability: 'https://schema.org/InStock' },
+                    { '@type': 'Offer', name: 'Academic Year Pass', price: '99.00', priceCurrency: 'USD', priceValidUntil: '2026-12-31', availability: 'https://schema.org/InStock' },
+                    { '@type': 'Offer', name: 'Lifetime Degree Pass', price: '199.00', priceCurrency: 'USD', priceValidUntil: '2026-12-31', availability: 'https://schema.org/InStock' },
                 ],
             };
         }
@@ -844,10 +849,10 @@ export default function DoesCanvasDetectExtensions2026Page() {
                                 <>
                                     <Link
                                         prefetch={false}
-                                        href="/compare-canvas-hack-extensions"
+                                        href="/compare"
                                         className="hover:text-cobalt transition-colors"
                                     >
-                                        Security &amp; Telemetry Research
+                                        Compare Extensions
                                     </Link>
                                     <span>/</span>
                                     <span className="text-ink font-semibold">{config.platformName}</span>
@@ -868,7 +873,7 @@ export default function DoesCanvasDetectExtensions2026Page() {
                         </div>
                         <div className="inline-flex items-center gap-2 text-[11px] font-medium text-ink-muted bg-paper px-3 py-1 rounded-full border border-ink/[0.09]">
                             <ShieldCheck className="w-3.5 h-3.5 text-emeraldBrand" aria-hidden="true" />
-                            <span>Reviewed by the ExamGhost team · Updated Oct 2026</span>
+                            <span>Reviewed by the ExamGhost team · Updated Nov 2026</span>
                         </div>
                     </nav>
                 </div>
@@ -905,8 +910,8 @@ export default function DoesCanvasDetectExtensions2026Page() {
                                 <span>·</span>
                                 <span>Reviewed against Instructure Canvas Open-Source Repo</span>
                                 <span>·</span>
-                                <time dateTime="2026-10-23" className="font-semibold text-emeraldBrand bg-emeraldBrand-soft border border-emeraldBrand/25 px-2.5 py-0.5 rounded-full">
-                                    Updated Oct 23, 2026
+                                <time dateTime="2026-11-28" className="font-semibold text-emeraldBrand bg-emeraldBrand-soft border border-emeraldBrand/25 px-2.5 py-0.5 rounded-full">
+                                    Updated Nov 28, 2026
                                 </time>
                             </div>
                         )}
@@ -917,7 +922,7 @@ export default function DoesCanvasDetectExtensions2026Page() {
 
                         <div className="flex flex-wrap items-center gap-3 pt-1">
                             <a
-                                href="https://chromewebstore.google.com/detail/curio-ai-tutor-homework-h/dejkoepiachnbgjjooocnnmampldmpde"
+                                href={INSTALL_URL}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="btn-dark px-6 py-3 text-sm font-semibold shadow-soft hover:shadow-lift"
@@ -926,13 +931,13 @@ export default function DoesCanvasDetectExtensions2026Page() {
                                 <span>Add to Chrome — 5 Free Solves / Day</span>
                             </a>
                             <a
-                                href="https://discord.gg/aCcsyKYJq4"
+                                href={DISCORD_URL}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="btn-soft px-5 py-3 text-sm font-semibold"
                             >
                                 <FaDiscord className="w-4 h-4 text-discord" aria-hidden="true" />
-                                <span>Join 15,000+ Students on Discord</span>
+                                <span>Join Students on Discord</span>
                             </a>
                         </div>
 
@@ -1289,10 +1294,10 @@ export default function DoesCanvasDetectExtensions2026Page() {
                                     </div>
                                     <Link
                                         prefetch={false}
-                                        href="/compare-canvas-hack-extensions"
+                                        href="/compare"
                                         className="btn-soft px-4 py-2 text-xs font-semibold"
                                     >
-                                        <span>Compare all 57 extensions</span>
+                                        <span>Compare all 42 extensions</span>
                                         <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                                     </Link>
                                 </div>
@@ -1412,7 +1417,7 @@ export default function DoesCanvasDetectExtensions2026Page() {
                                     <div className="space-y-3">
                                         <div className="flex items-center justify-between gap-3">
                                             <span className="text-xs font-semibold text-cobalt">
-                                                20+ Supported Platforms
+                                                {PLATFORMS_DATA.length} Supported Platforms
                                             </span>
                                             <img
                                                 src="/images/ghost/ghost_card_lms.jpg"
@@ -1426,7 +1431,7 @@ export default function DoesCanvasDetectExtensions2026Page() {
                                             Explore other LMS &amp; STEM homework guides
                                         </h3>
                                         <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
-                                            One extension works across your entire university schedule—switch seamlessly between LMS portals and STEM labs:
+                                            One extension works across your entire university schedule—switch directly between LMS portals and STEM labs:
                                         </p>
                                     </div>
 
@@ -1462,7 +1467,7 @@ export default function DoesCanvasDetectExtensions2026Page() {
                                             Side-by-side accuracy &amp; architecture teardowns
                                         </h3>
                                         <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
-                                            See how ExamGhost’s Closed Shadow DOM and dual-model AI routing compare against 50+ legacy quiz extensions:
+                                            See how ExamGhost’s Closed Shadow DOM and dual-model AI routing compare against 42 compared quiz extensions:
                                         </p>
                                     </div>
 

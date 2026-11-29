@@ -1,6 +1,8 @@
 // Single source for the /features page: the catalog, the FAQ and the schema feature list.
 // Every entry maps to something the extension does. Don't add a feature here that the extension doesn't have.
 
+import { PLATFORMS_DATA } from "@/data/platforms";
+
 export type FeatureCategory = "Solve" | "Answer styles" | "Question types" | "Screenshots" | "Control";
 
 export const FEATURE_CATEGORIES: FeatureCategory[] = ["Solve", "Answer styles", "Question types", "Screenshots", "Control"];
@@ -58,7 +60,7 @@ export const FEATURE_FAQS = [
     },
     {
         q: "Does ExamGhost work on any website?",
-        a: "It works on anything you can see on screen. Double-click works on most quiz pages, and Alt+S solves whatever is visible when a page doesn't respond. There are dedicated pages for 20 platforms including Canvas, Blackboard and Moodle.",
+        a: `It works on anything you can see on screen. Double-click works on most quiz pages, and Alt+S solves whatever is visible when a page doesn't respond. There are dedicated pages for ${PLATFORMS_DATA.length} platforms including Canvas, Blackboard and Moodle.`,
     },
     {
         q: "What do the Quick, Highlight and Explain modes do?",

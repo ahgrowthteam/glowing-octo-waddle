@@ -40,7 +40,7 @@ export default function FeaturesPage() {
                         Everything ExamGhost does, in one place
                     </h1>
                     <p className="aeo-summary text-base sm:text-lg text-ink-muted max-w-2xl mx-auto mb-8 leading-relaxed">
-                        ExamGhost is an AI Chrome extension that answers quiz and homework questions on the page. Double-click a question, snip a graph with Alt+S, or scan a whole page. Every feature below is something the extension does today.
+                        ExamGhost is an AI Chrome extension that answers quiz and homework questions directly on the page across {PLATFORMS_DATA.length} named platforms and 13 tuned academic subjects. Double-click a question to solve it, snip a graph or diagram with Alt+S, switch between Quick (Alt+1), Highlight (Alt+2), and Explain (Alt+3) modes, or scan a whole page.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-3 justify-center">
                         <a href={INSTALL_URL} target="_blank" rel="noopener noreferrer" className="btn-dark px-7 py-3.5 sm:py-4 text-[15px] sm:text-base shadow-lift">

@@ -91,6 +91,7 @@ export default function ComparePage() {
                 dateModified: lastChecked,
                 isPartOf: { "@id": "https://www.examghost.com/#website" },
                 mainEntity: { "@id": `${URL}#list` },
+                speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", ".aeo-summary"] },
             },
             {
                 "@type": "ItemList",

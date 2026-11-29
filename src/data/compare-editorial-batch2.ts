@@ -7,7 +7,7 @@ export const EDITORIAL_BATCH_2: Record<string, CompareEditorialEntry> = {
     metaTitle: "Coursology vs ExamGhost: 2026 Alternative & Pricing",
     h1: "Coursology vs ExamGhost: Writing Suite vs LMS Quiz Solver",
     metaDescription:
-      "Compare Coursology vs ExamGhost as a Coursology alternative. Review $12.50-$19.99/mo pricing, discussion tools, free tier limits, and 20+ LMS support.",
+      "Compare Coursology vs ExamGhost as a Coursology alternative. Review $12.50-$19.99/mo pricing, discussion tools, free tier limits, and 28 LMS support.",
     heroSubtitle:
       "Coursology bundles discussion-board drafting, essay style matching, and mobile study podcasts across 40,000 Chrome users. ExamGhost concentrates on in-browser quiz accuracy with a permanent five-solve daily starter plan.",
     aeoSummary:
@@ -24,11 +24,11 @@ export const EDITORIAL_BATCH_2: Record<string, CompareEditorialEntry> = {
     workflowAndPlatformDiff: {
       paragraphs: [
         "Coursology operates as a multi-extension academic toolkit built by Coursology LLC in Albany, New York. Beyond its core Chrome extension (offering Button, Snapshot, and Text Selection capture with follow-up chat), students install Coursology Discuss to draft discussion-board threads and peer replies, plus Humanize by Coursology for tone refinement with an internal naturalness score meter. Its web dashboard also adds essay style replication, a JSTOR academic citation finder, AI podcasts, lecture audio recording, flashcards, and visual mindmaps across iOS and Android.",
-        "ExamGhost takes a tighter browser-first approach for Chromium users on Chrome, Edge, Brave, and Arc across macOS and Windows. Double-clicking any multiple-choice, multi-select, dropdown, matching, or short-answer prompt invokes instant solving across 20 named LMS and homework portals including Canvas, Blackboard Learn and Ultra, Moodle, D2L Brightspace, Schoology, McGraw Hill Connect, ALEKS, and Pearson MyLab. Pressing Alt+1 fills or copies answers, Alt+2 marks choices with a checkmark for manual review, Alt+3 opens a side panel with step-by-step explanations, and Alt+S captures graphs or LaTeX equations anywhere on screen.",
+        "ExamGhost takes a tighter browser-first approach for Chromium users on Chrome, Edge, Brave, and Arc across macOS and Windows. Double-clicking any multiple-choice, multi-select, dropdown, matching, or short-answer prompt invokes instant solving across 28 named LMS and homework portals including Canvas, Blackboard Learn and Ultra, Moodle, D2L Brightspace, Schoology, McGraw Hill Connect, ALEKS, and Pearson MyLab. Pressing Alt+1 fills or copies answers, Alt+2 marks choices with a checkmark for manual review, Alt+3 opens a side panel with step-by-step explanations, and Alt+S captures graphs or LaTeX equations anywhere on screen.",
       ],
       competitorWorkflowLabel: "Three-extension writing, discussion, and study suite",
       platformSummaryNote:
-        "Coursology markets broad universal LMS compatibility alongside iOS and Android apps (4.8/5 across 4.4K iOS reviews), whereas ExamGhost documents 20 specific LMS and publisher homework systems plus universal Alt+S region capture across up to three personal devices.",
+        "Coursology markets broad universal LMS compatibility alongside iOS and Android apps (4.8/5 across 4.4K iOS reviews), whereas ExamGhost documents 28 specific LMS and publisher homework systems plus universal Alt+S region capture across up to three personal devices.",
     },
     verifiedLimitations: {
       paragraphs: [
@@ -101,7 +101,7 @@ export const EDITORIAL_BATCH_2: Record<string, CompareEditorialEntry> = {
       billingCaveats: [
         "Cramly's free signup restricts full writing and generator access unless you start the 1-week trial on Monthly or pay upfront for Annual ($48) or Lifetime ($110).",
         "Despite promotional savings banners ('Save 81%'), Cramly's base annual price is already discounted from a $5/month reference rather than $20/month.",
-        "ExamGhost's higher annual ($99) and lifetime ($199) price reflects live browser DOM parsing across 20 homework systems and image/LaTeX screenshot solving.",
+        "ExamGhost's higher annual ($99) and lifetime ($199) price reflects live browser DOM parsing across 28 homework systems and image/LaTeX screenshot solving.",
       ],
     },
     workflowAndPlatformDiff: {
@@ -111,7 +111,7 @@ export const EDITORIAL_BATCH_2: Record<string, CompareEditorialEntry> = {
       ],
       competitorWorkflowLabel: "Web-first long-essay and citation generator",
       platformSummaryNote:
-        "Cramly runs as a standalone web application with mobile app access and zero documented Canvas, Blackboard, Moodle, or McGraw Hill integrations; ExamGhost connects directly to 20 LMS and publisher homework platforms.",
+        "Cramly runs as a standalone web application with mobile app access and zero documented Canvas, Blackboard, Moodle, or McGraw Hill integrations; ExamGhost connects directly to 28 LMS and publisher homework platforms.",
     },
     verifiedLimitations: {
       paragraphs: [
@@ -150,7 +150,7 @@ export const EDITORIAL_BATCH_2: Record<string, CompareEditorialEntry> = {
       {
         question: "How does Cramly's $110 lifetime plan compare to ExamGhost's $199 lifetime pass?",
         answer:
-          "Cramly Lifetime ($110) covers web essay generation, outlines, and a copy-paste MCQ widget. ExamGhost Lifetime ($199) covers three Chromium devices with in-page LMS solving across 20 platforms, whole-page scans, and Alt+S screenshot math parsing.",
+          "Cramly Lifetime ($110) covers web essay generation, outlines, and a copy-paste MCQ widget. ExamGhost Lifetime ($199) covers three Chromium devices with in-page LMS solving across 28 platforms, whole-page scans, and Alt+S screenshot math parsing.",
       },
       {
         question: "Can I test ExamGhost for free without a 1-week trial?",
@@ -173,9 +173,9 @@ export const EDITORIAL_BATCH_2: Record<string, CompareEditorialEntry> = {
     metaTitle: "ExamRipper vs ExamGhost: Pricing & LMS Alternative",
     h1: "ExamRipper vs ExamGhost: K-12 Portals vs College LMS",
     metaDescription:
-      "Looking for an ExamRipper alternative? Compare ExamRipper vs ExamGhost on $19.99/mo pricing, K-12 Apex/Edpuzzle vs 20+ college LMSs, and free daily solves.",
+      "Looking for an ExamRipper alternative? Compare ExamRipper vs ExamGhost on $19.99/mo pricing, K-12 Apex/Edpuzzle vs 28 platforms, and free daily solves.",
     heroSubtitle:
-      "ExamRipper automates K-12 credit-recovery portals like Apex Learning, Edpuzzle, and IXL at $19.99/month with zero free tier. ExamGhost serves 20+ college LMS platforms with transparent $0-to-$199 study plans.",
+      "ExamRipper automates K-12 credit-recovery portals like Apex Learning, Edpuzzle, and IXL at $19.99/month with zero free tier. ExamGhost serves 28 LMS and study platforms with transparent $0-to-$199 study plans.",
     aeoSummary:
       "Comparing ExamRipper and ExamGhost highlights a sharp split between K-12 automation macros and university LMS study tools. ExamRipper (3,000 Chrome users, 4.9/5 across 380 reviews) targets Apex Learning, Edpuzzle, IXL, Kahoot, and Google Forms at $19.99/month or $97 per six months after hiding its legacy budget plans. ExamGhost, operated by FoundryOne LLC, covers Canvas, Blackboard, Moodle, D2L, Connect, and Pearson starting at $0 for five solves daily.",
     pricingBreakdown: {
@@ -190,11 +190,11 @@ export const EDITORIAL_BATCH_2: Record<string, CompareEditorialEntry> = {
     workflowAndPlatformDiff: {
       paragraphs: [
         "ExamRipper is engineered primarily for high school credit recovery, classroom games, and document workflows inside Chrome. Its supported-sites list centers on Apex Learning (Apexvs) auto-finish for quizzes and drag-and-drop tasks, Edpuzzle timeline completion, IXL instant skill retrieval, Kahoot, Quizizz, Blooket, Google Forms one-click filling, Google Docs human-paced auto-typing, and a v3.2.2 PDF Filler—backed by database lookups, Claude 3.5 Sonnet, and Brainly reverse-image search.",
-        "College students arriving at ExamRipper quickly discover zero listed support for Canvas, Blackboard, Moodle, D2L Brightspace, McGraw Hill Connect, ALEKS, or Pearson MyLab. ExamGhost covers all 20 of those university platforms in Chrome, Edge, Brave, and Arc, pairing double-click solving with Alt+1 quick fill, Alt+2 checkmark highlighting, Alt+3 side-panel step-by-step explanations, and Alt+S Snap-It screenshot capture for graphs and LaTeX equations.",
+        "College students arriving at ExamRipper quickly discover zero listed support for Canvas, Blackboard, Moodle, D2L Brightspace, McGraw Hill Connect, ALEKS, or Pearson MyLab. ExamGhost covers those university platforms across its 28-platform roster in Chrome, Edge, Brave, and Arc, pairing double-click solving with Alt+1 quick fill, Alt+2 checkmark highlighting, Alt+3 side-panel step-by-step explanations, and Alt+S Snap-It screenshot capture for graphs and LaTeX equations.",
       ],
       competitorWorkflowLabel: "K-12 credit-recovery and classroom game automator",
       platformSummaryNote:
-        "ExamRipper targets 9 K-12 and classroom-game sites (plus Quizlet mentioned in its hidden Lite card) in Chrome only; ExamGhost covers 20 university LMS and STEM homework systems plus Alt+S capture on any visible webpage.",
+        "ExamRipper targets 9 K-12 and classroom-game sites (plus Quizlet mentioned in its hidden Lite card) in Chrome only; ExamGhost covers 28 university LMS, K-12, and STEM systems plus Alt+S capture on any visible webpage.",
     },
     verifiedLimitations: {
       paragraphs: [
@@ -274,11 +274,11 @@ export const EDITORIAL_BATCH_2: Record<string, CompareEditorialEntry> = {
     workflowAndPlatformDiff: {
       paragraphs: [
         "FastSolve focuses on response latency and multi-model routing across Chrome, Edge, Brave, and Arc. Multiple-choice prompts resolve in under a second via Gemini Flash, while essays and complex STEM problems route to Claude Sonnet or GPT-4o. Its standout differentiator is embedded code-editor detection that matches programming syntax in computer science quizzes, paired with multiple display modes including a Homework Mode showing AI confidence scores across Knewton Alta, Learnosity, DeltaMath, and Edmentum.",
-        "ExamGhost also runs natively on Chrome, Edge, Brave, and Arc (covering up to three devices per license) with double-click and whole-page quiz scanning across 20 named platforms including Canvas, Blackboard, Moodle, Connect, Pearson MyLab, Cengage, and Gradescope. Where FastSolve emphasizes rapid auto-injection, ExamGhost separates quick fill (Alt+1), checkmark highlighting (Alt+2), and a dedicated Alt+3 explanation sidebar alongside Alt+S Snap-It for rebuilding equation images and charts.",
+        "ExamGhost also runs natively on Chrome, Edge, Brave, and Arc (covering up to three devices per license) with double-click and whole-page quiz scanning across 28 named platforms including Canvas, Blackboard, Moodle, Connect, Pearson MyLab, Cengage, and Gradescope. Where FastSolve emphasizes rapid auto-injection, ExamGhost separates quick fill (Alt+1), checkmark highlighting (Alt+2), and a dedicated Alt+3 explanation sidebar alongside Alt+S Snap-It for rebuilding equation images and charts.",
       ],
       competitorWorkflowLabel: "Dual-model LMS solver with IDE coding detection",
       platformSummaryNote:
-        "FastSolve covers 8 core LMS platforms plus 12 additional publisher tools (including Learnosity, i-Ready, and Edmentum); ExamGhost supports 20 named university LMS and STEM platforms plus Alt+S capture on any page.",
+        "FastSolve covers 8 core LMS platforms plus 12 additional publisher tools (including Learnosity, i-Ready, and Edmentum); ExamGhost supports 28 named university LMS and STEM platforms plus Alt+S capture on any page.",
     },
     verifiedLimitations: {
       paragraphs: [
@@ -340,11 +340,11 @@ export const EDITORIAL_BATCH_2: Record<string, CompareEditorialEntry> = {
     metaTitle: "Form Solver vs ExamGhost: Forms & LMS Alternative",
     h1: "Form Solver vs ExamGhost: Google Forms vs Full LMS Coverage",
     metaDescription:
-      "Compare Form Solver vs ExamGhost as a Form Solver alternative. Contrast 3 lifetime solves, hidden Pro pricing, and iOS Safari with 20+ college LMSs.",
+      "Compare Form Solver vs ExamGhost as a Form Solver alternative. Contrast 3 lifetime solves, hidden Pro pricing, and iOS Safari with 28 supported platforms.",
     heroSubtitle:
-      "Form Solver carries 20,000 Chrome installs for one-click Google Forms filling and iOS Safari syncing, yet holds a 2.5/5 rating. ExamGhost provides upfront pricing, resetting daily free solves, and 20 college LMS integrations.",
+      "Form Solver carries 20,000 Chrome installs for one-click Google Forms filling and iOS Safari syncing, yet holds a 2.5/5 rating. ExamGhost provides upfront pricing, resetting daily free solves, and 28 platform integrations.",
     aeoSummary:
-      "Form Solver vs ExamGhost is a contrast between hyper-narrow form automation and full academic LMS support. Although Form Solver reaches 20,000 Chrome Web Store users (v7.2.2), its 2.5/5 rating across 100 reviews reflects frustration over a three-solve lifetime cap and unpublished Pro USD pricing. ExamGhost covers Google Forms plus 19 university LMS and STEM platforms with five resetting free solves every day and clear $19/month to $199 lifetime pricing.",
+      "Form Solver vs ExamGhost is a contrast between hyper-narrow form automation and full academic LMS support. Although Form Solver reaches 20,000 Chrome Web Store users (v7.2.2), its 2.5/5 rating across 100 reviews reflects frustration over a three-solve lifetime cap and unpublished Pro USD pricing. ExamGhost covers Google Forms plus 27 university LMS, K-12, and STEM platforms with five resetting free solves every day and clear $19/month to $199 lifetime pricing.",
     pricingBreakdown: {
       summaryParagraph:
         "Pricing transparency separates these two tools immediately. Form Solver grants new users exactly three free solves total—a one-time lifetime quota that never resets—and publishes zero USD pricing anywhere on formsolver.app or the Chrome Web Store. Visiting formsolver.app/pricing renders the homepage and hides upgrade costs inside in-app and iOS App Store IAP prompts. ExamGhost displays every tier publicly before signup: $0/month (five resetting solves daily), $19/month, $99/year, and $199 lifetime with a 14-day money-back guarantee.",
@@ -361,7 +361,7 @@ export const EDITORIAL_BATCH_2: Record<string, CompareEditorialEntry> = {
       ],
       competitorWorkflowLabel: "Google Forms & iOS Safari auto-fill extension",
       platformSummaryNote:
-        "Form Solver supports Google Forms and Moodle on Chrome plus iOS Safari; ExamGhost supports 20 desktop LMS and publisher platforms across Chrome, Edge, Brave, and Arc on macOS and Windows.",
+        "Form Solver supports Google Forms and Moodle on Chrome plus iOS Safari; ExamGhost supports 28 desktop LMS and publisher platforms across Chrome, Edge, Brave, and Arc on macOS and Windows.",
     },
     verifiedLimitations: {
       paragraphs: [
@@ -427,7 +427,7 @@ export const EDITORIAL_BATCH_2: Record<string, CompareEditorialEntry> = {
     heroSubtitle:
       "Gauth dominates mobile camera math solving with 1.6M iOS ratings and 24/7 human tutors, yet lacks an official Chrome extension. ExamGhost solves Canvas, Blackboard, and publisher quizzes directly inside desktop tabs.",
     aeoSummary:
-      "Choosing between Gauth and ExamGhost hinges on phone camera convenience versus desktop LMS integration. Gauth (developed by ByteDance subsidiary Gauthtech Pte. Ltd., 4.8/5 across 1.6M iOS ratings) excels at mobile photo math and live human tutor escalation from $11.99/month or $99.99/year via iOS IAP, with no official Chrome extension. ExamGhost runs inside Chromium desktop browsers across 20+ LMS platforms from $0 (5 solves/day) to $99/year or $199 lifetime.",
+      "Choosing between Gauth and ExamGhost hinges on phone camera convenience versus desktop LMS integration. Gauth (developed by ByteDance subsidiary Gauthtech Pte. Ltd., 4.8/5 across 1.6M iOS ratings) excels at mobile photo math and live human tutor escalation from $11.99/month or $99.99/year via iOS IAP, with no official Chrome extension. ExamGhost runs inside Chromium desktop browsers across 28 LMS platforms from $0 (5 solves/day) to $99/year or $199 lifetime.",
     pricingBreakdown: {
       summaryParagraph:
         "Because gauthmath.com blocks automated curl requests with an Akamai 403 error, verified Gauth Plus pricing comes directly from its live Apple App Store listing (id1542571008) alongside Chrome rendering of its web app. Gauth provides limited daily free AI queries and assignment credits, followed by iOS in-app subscriptions at $11.99/month, $31.99/quarter ($10.66/month, with $26.99 special offers), or $99.99/year ($8.33/month, occasionally discounted to $49.99/year) with a 3-day trial. ExamGhost matches Gauth's $8.25–$8.33/month annual price at $99/year, gives five unconditional daily solves for $0, and adds a $199 lifetime pass.",
@@ -444,7 +444,7 @@ export const EDITORIAL_BATCH_2: Record<string, CompareEditorialEntry> = {
       ],
       competitorWorkflowLabel: "Mobile camera math app with 24/7 human tutor backup",
       platformSummaryNote:
-        "Gauth runs on iOS, Android, and a standalone web app with zero official browser extension; ExamGhost runs natively inside 20 named desktop LMS and publisher platforms.",
+        "Gauth runs on iOS, Android, and a standalone web app with zero official browser extension; ExamGhost runs natively inside 28 named desktop LMS and publisher platforms.",
     },
     verifiedLimitations: {
       paragraphs: [
@@ -506,7 +506,7 @@ export const EDITORIAL_BATCH_2: Record<string, CompareEditorialEntry> = {
     metaTitle: "AI Quiz Solve vs ExamGhost: Pricing & LMS Alternative",
     h1: "AI Quiz Solve (getquizsolve.com) vs ExamGhost Comparison",
     metaDescription:
-      "Compare AI Quiz Solve vs ExamGhost as an AI Quiz Solve alternative: token login, 5+2 daily limits, $12.99/mo plans, and 20+ LMS explanations.",
+      "Compare AI Quiz Solve vs ExamGhost as an AI Quiz Solve alternative: token login, 5+2 daily limits, $12.99/mo plans, and 28-platform explanations.",
     heroSubtitle:
       "AI Quiz Solve (getquizsolve.com) offers zero-account token activation, a 5+2 daily free quota, and $4.99 weekly pricing across 17 sites. ExamGhost delivers a dedicated Alt+3 explanation sidebar, $99/year savings, and $199 lifetime access.",
     aeoSummary:
@@ -527,7 +527,7 @@ export const EDITORIAL_BATCH_2: Record<string, CompareEditorialEntry> = {
       ],
       competitorWorkflowLabel: "Zero-account token-activated Chrome quiz extension",
       platformSummaryNote:
-        "AI Quiz Solve targets 17 portals (notably MOOCs like Coursera, edX, and Udemy) on Chrome only; ExamGhost covers 20 named university LMS and STEM homework suites across four Chromium browsers.",
+        "AI Quiz Solve targets 17 portals (notably MOOCs like Coursera, edX, and Udemy) on Chrome only; ExamGhost covers 28 named university LMS and STEM homework suites across four Chromium browsers.",
     },
     verifiedLimitations: {
       paragraphs: [
@@ -571,7 +571,7 @@ export const EDITORIAL_BATCH_2: Record<string, CompareEditorialEntry> = {
       {
         question: "Does ExamGhost support Coursera or MOOC pages?",
         answer:
-          "While ExamGhost's 20 named integrations focus on university LMSs and STEM homework systems (Canvas, Blackboard, Connect, Pearson, Cengage), its double-click fallback and Alt+S Snap-It work on any visible quiz page.",
+          "While ExamGhost's 28 named integrations focus on university LMSs and STEM homework systems (Canvas, Blackboard, Connect, Pearson, Cengage), its double-click fallback and Alt+S Snap-It work on any visible quiz page.",
       },
     ],
     relatedSlugs: [
@@ -606,11 +606,11 @@ export const EDITORIAL_BATCH_2: Record<string, CompareEditorialEntry> = {
     workflowAndPlatformDiff: {
       paragraphs: [
         "Positioned openly as the '#1 Free Quizlet Alternative,' Knowt shines days or weeks before an exam. Students run a two-click Quizlet flashcard import, convert YouTube videos, PDFs, PowerPoints, or live lecture audio into structured notes, and generate custom syllabus Exam Predictors from up to 30 uploaded course files. Its Chrome extension (v4.6.0, updated November 20, 2026) integrates with Quizlet, Kahoot, Wayground, and YouTube alongside iOS and Android study apps.",
-        "What Knowt omits is live assessment DOM integration inside college LMSs. When you open a multi-select quiz in Canvas New Quizzes, a numeric ALEKS module, or a Pearson MyLab problem set, Knowt offers zero inline interaction. ExamGhost runs natively inside 20 university LMS and STEM platforms across Chrome, Edge, Brave, and Arc: double-clicking parses complex layouts, Alt+1/Alt+2/Alt+3 switch between instant fill, checkmark highlight, and step-by-step explanations, and Alt+S reads visual graphs or LaTeX formulas.",
+        "What Knowt omits is live assessment DOM integration inside college LMSs. When you open a multi-select quiz in Canvas New Quizzes, a numeric ALEKS module, or a Pearson MyLab problem set, Knowt offers zero inline interaction. ExamGhost runs natively inside 28 university LMS and STEM platforms across Chrome, Edge, Brave, and Arc: double-clicking parses complex layouts, Alt+1/Alt+2/Alt+3 switch between instant fill, checkmark highlight, and step-by-step explanations, and Alt+S reads visual graphs or LaTeX formulas.",
       ],
       competitorWorkflowLabel: "Pre-exam flashcard & Quizlet-import study hub",
       platformSummaryNote:
-        "Knowt connects to Web, iOS, Android, Quizlet, Kahoot, Wayground, and YouTube with zero Canvas, Blackboard, Moodle, or McGraw Hill overlay; ExamGhost supports 20 university LMS and publisher homework systems.",
+        "Knowt connects to Web, iOS, Android, Quizlet, Kahoot, Wayground, and YouTube with zero Canvas, Blackboard, Moodle, or McGraw Hill overlay; ExamGhost supports 28 university LMS and publisher homework systems.",
     },
     verifiedLimitations: {
       paragraphs: [
@@ -674,9 +674,9 @@ export const EDITORIAL_BATCH_2: Record<string, CompareEditorialEntry> = {
     metaDescription:
       "Evaluate Mathos AI vs ExamGhost as a Mathos AI alternative: weekly math-video plans, 832-user Chrome status, and multi-LMS quiz solving.",
     heroSubtitle:
-      "Mathos AI (formerly MathGPT Pro) excels at animated calculus videos and real-time whiteboard tutoring on mobile and web. ExamGhost spans 13 academic subjects inside 20+ active LMS tabs at a much lower annual cost.",
+      "Mathos AI (formerly MathGPT Pro) excels at animated calculus videos and real-time whiteboard tutoring on mobile and web. ExamGhost spans 13 academic subjects inside 28 supported platforms at a much lower annual cost.",
     aeoSummary:
-      "Mathos AI and ExamGhost tackle university coursework from opposite angles: specialized STEM video tutoring versus multi-subject LMS quiz execution. Backed by YC W24, Mathos AI generates five-to-ten-second animated math explainers and watches whiteboard steps on iOS, Android, and web, charging weekly-anchored plans totaling ~$155.48 to ~$259.48/year, while its Chrome extension sits un-updated since November 2024 (832 users). ExamGhost maintains active Chromium support across 20+ LMSs at $99/year or $199 lifetime.",
+      "Mathos AI and ExamGhost tackle university coursework from opposite angles: specialized STEM video tutoring versus multi-subject LMS quiz execution. Backed by YC W24, Mathos AI generates five-to-ten-second animated math explainers and watches whiteboard steps on iOS, Android, and web, charging weekly-anchored plans totaling ~$155.48 to ~$259.48/year, while its Chrome extension sits un-updated since November 2024 (832 users). ExamGhost maintains active Chromium support across 28 platforms at $99/year or $199 lifetime.",
     pricingBreakdown: {
       summaryParagraph:
         "Mathos AI's free plan caps MathosPro usage and limits animated video generation to six minutes per day. Paid tiers anchor to weekly rates with a 3-day trial: Basic runs $5.98/week (~$25.89/month) or $2.99/week billed annually (~$155.48/year), while Prime rises to $9.98/week (~$43.21/month) or $4.99/week billed annually (~$259.48/year) for 30 daily video minutes and unlimited MathosMax. ExamGhost avoids weekly billing multipliers altogether: five free daily solves forever, $19/month, $99/year ($8.25/month), and $199 one-time lifetime.",
@@ -693,7 +693,7 @@ export const EDITORIAL_BATCH_2: Record<string, CompareEditorialEntry> = {
       ],
       competitorWorkflowLabel: "STEM whiteboard & animated math video tutor",
       platformSummaryNote:
-        "Mathos AI runs primarily on Web, iOS, Android (4.9 App Store / 4.8 Google Play), and PDF uploads with a dormant Chrome extension; ExamGhost runs natively across 20 LMS and publisher homework websites.",
+        "Mathos AI runs primarily on Web, iOS, Android (4.9 App Store / 4.8 Google Play), and PDF uploads with a dormant Chrome extension; ExamGhost runs natively across 28 LMS and publisher homework websites.",
     },
     verifiedLimitations: {
       paragraphs: [
@@ -759,7 +759,7 @@ export const EDITORIAL_BATCH_2: Record<string, CompareEditorialEntry> = {
     heroSubtitle:
       "Mindko—rebranded from College Tools—pairs a Chrome and Edge extension with NotebookLM-style study podcasts and an Active Recall grader. ExamGhost counters with a permanent five-solve daily free tier and stronger Chrome reliability.",
     aeoSummary:
-      "Mindko (formerly College Tools, with collegetools.io redirecting to mindko.com) expands beyond quiz overlays into a NotebookLM-style study hub offering AI Notes, two-host audio podcasts, and an Active Recall brain-dump grader. Priced at $19.99/month or $59.99/year inside its Terms page after a 3-day trial, Mindko holds 10,000 Chrome users at 3.2/5 (211 ratings). ExamGhost offers a permanent 5/day free extension tier, 20+ LMS integrations, and $99/year or $199 lifetime plans.",
+      "Mindko (formerly College Tools, with collegetools.io redirecting to mindko.com) expands beyond quiz overlays into a NotebookLM-style study hub offering AI Notes, two-host audio podcasts, and an Active Recall brain-dump grader. Priced at $19.99/month or $59.99/year inside its Terms page after a 3-day trial, Mindko holds 10,000 Chrome users at 3.2/5 (211 ratings). ExamGhost offers a permanent 5/day free extension tier, 28 platform integrations, and $99/year or $199 lifetime plans.",
     pricingBreakdown: {
       summaryParagraph:
         "Finding Mindko's subscription terms requires detective work because mindko.com/pricing returns HTTP 404. Verification inside /terms section 4 and the homepage renewal footnote establishes two extension tiers—$19.99/month and $59.99/year ($5.00/month equivalent)—preceded by a 3-day trial on web and mobile with capped usage. Standalone web calculators at /free-solver/math remain free, whereas the browser extension requires starting a trial. ExamGhost charges $0 indefinitely for five daily extension solves without a card, alongside $19/month, $99/year, and $199 lifetime.",
@@ -772,16 +772,16 @@ export const EDITORIAL_BATCH_2: Record<string, CompareEditorialEntry> = {
     workflowAndPlatformDiff: {
       paragraphs: [
         "Operated by Radiant Softwares Sarl in Luxembourg, Mindko wraps Chrome, Edge, and iOS camera solving around an expansive Study Set workspace. Inside Canvas, Blackboard, Moodle, and Google Classroom, students click an in-page button, right-click selected text via 'Ask Mindko,' capture screenshots, or toggle Camouflage Mode (an optional minimal-overlay display mode that adapts its popup to the page background). Outside quizzes, uploading PDFs or slides powers AI Notes, Lecture Recorder, Mind Maps, Essay Grader, two-host Study Podcasts, and an Active Recall brain-dump grader.",
-        "ExamGhost skips podcast generators and brain-dump grading to sharpen live quiz and homework precision across 20 named LMS and publisher platforms—adding D2L Brightspace, Schoology, McGraw Hill Connect, ALEKS, Pearson MyLab, Cengage, and WileyPlus to Mindko's four core LMSs. Chromium users on Chrome, Edge, Brave, and Arc trigger double-click solves, Alt+1 quick fill, Alt+2 highlighting, Alt+3 side-panel explanations, or Alt+S Snap-It under straightforward study-aid standards with zero tracking-avoidance claims.",
+        "ExamGhost skips podcast generators and brain-dump grading to sharpen live quiz and homework precision across 28 named LMS and publisher platforms—adding D2L Brightspace, Schoology, McGraw Hill Connect, ALEKS, Pearson MyLab, Cengage, and WileyPlus to Mindko's four core LMSs. Chromium users on Chrome, Edge, Brave, and Arc trigger double-click solves, Alt+1 quick fill, Alt+2 highlighting, Alt+3 side-panel explanations, or Alt+S Snap-It under straightforward study-aid standards with zero tracking-avoidance claims.",
       ],
       competitorWorkflowLabel: "Rebranded LMS extension & NotebookLM-style study suite",
       platformSummaryNote:
-        "Mindko documents four LMSs (Canvas, Blackboard, Moodle, Google Classroom) across Chrome, Edge, and iOS; ExamGhost documents 20 named LMS and STEM publisher platforms across Chrome, Edge, Brave, and Arc.",
+        "Mindko documents four LMSs (Canvas, Blackboard, Moodle, Google Classroom) across Chrome, Edge, and iOS; ExamGhost documents 28 named LMS and STEM publisher platforms across Chrome, Edge, Brave, and Arc.",
     },
     verifiedLimitations: {
       paragraphs: [
         "Auditing Mindko's store profiles on November 27, 2026 exposes a sharp split between marketing claims and Chrome extension feedback. While mindko.com advertises a 4.8 rating (matching iOS App Store) and '250k+ students,' its live Chrome Web Store listing ('Homework Solver by Mindko (formerly College Tools)', v3.0.5, last updated November 28, 2025) holds 3.2/5 across 211 ratings and 10,000 users.",
-        "An extension un-updated for a full year risks DOM drift when Canvas New Quizzes or Blackboard Ultra ship UI changes. ExamGhost actively maintains its 20-platform parser set, publishes transparent pricing directly on its homepage, and focuses strictly on accountable study workflows.",
+        "An extension un-updated for a full year risks DOM drift when Canvas New Quizzes or Blackboard Ultra ship UI changes. ExamGhost actively maintains its 28-platform parser set, publishes transparent pricing directly on its homepage, and focuses strictly on accountable study workflows.",
       ],
       keyCaveats: [
         "Chrome Web Store score is 3.2/5 across 211 reviews (v3.0.5, last updated Nov 28, 2025), trailing Mindko's 4.8 iOS rating claim.",
@@ -820,7 +820,7 @@ export const EDITORIAL_BATCH_2: Record<string, CompareEditorialEntry> = {
       {
         question: "How does ExamGhost compare for STEM homework platforms?",
         answer:
-          "Mindko documents Canvas, Blackboard, Moodle, and Google Classroom, while ExamGhost covers 20 named platforms including ALEKS, McGraw Hill Connect, Pearson MyLab, Cengage MindTap/WebAssign, and WileyPlus, plus five permanent daily free solves.",
+          "Mindko documents Canvas, Blackboard, Moodle, and Google Classroom, while ExamGhost covers 28 named platforms including ALEKS, McGraw Hill Connect, Pearson MyLab, Cengage MindTap/WebAssign, and WileyPlus, plus five permanent daily free solves.",
       },
     ],
     relatedSlugs: [
@@ -842,14 +842,14 @@ export const EDITORIAL_BATCH_2: Record<string, CompareEditorialEntry> = {
     heroSubtitle:
       "QuestionAI (questionai.com) markets free-for-all screenshot solving, PDF summaries, and mobile apps across 100,000 Chrome users. ExamGhost specializes in LMS-native hotkeys, multi-part publisher quizzes, and verifiable US LLC support.",
     aeoSummary:
-      "QuestionAI vs ExamGhost contrasts a broad, ad-free-claimed webpage copilot against a specialized LMS quiz extension. Operated by D3 DIMENSION TECHNOLOGY PTE. LTD., QuestionAI (questionai.com, 100,000 Chrome users, 4.7/5 across 2.2K ratings) advertises zero fees for screenshot solving, LaTeX math, and PDF summaries—distinct from paid lookalike questionai.ai ($9.90/mo). ExamGhost delivers 20+ LMS question-type integrations, Alt+1/2/3 hotkeys, and documented $0/$19/$99/$199 tiers.",
+      "QuestionAI vs ExamGhost contrasts a broad, ad-free-claimed webpage copilot against a specialized LMS quiz extension. Operated by D3 DIMENSION TECHNOLOGY PTE. LTD., QuestionAI (questionai.com, 100,000 Chrome users, 4.7/5 across 2.2K ratings) advertises zero fees for screenshot solving, LaTeX math, and PDF summaries—distinct from paid lookalike questionai.ai ($9.90/mo). ExamGhost delivers 28-platform question-type integrations, Alt+1/2/3 hotkeys, and documented $0/$19/$99/$199 tiers.",
     pricingBreakdown: {
       summaryParagraph:
         "QuestionAI's main site (questionai.com) and Chrome Web Store listing emphasize $0 access, promising 'unique features and all free' and 'Real-Time AI Conversations without usage limits or hidden fees.' Because verification was partial—questionai.com/pricing and Google Play returned 404 while Apple App Store returned HTTP 429 rate limits—any mobile in-app upgrade tiers could not be audited directly. ExamGhost publishes transparent web-checkout tiers: $0 (five daily solves), $19/month, $99/year, and $199 lifetime with a 14-day refund policy.",
       billingCaveats: [
         "Do not confuse questionai.com with lookalike domain questionai.ai, which charges $9.90/month (30 questions) or $4.90/month billed annually.",
         "Partial verification status: questionai.com/pricing returns 404 and Apple App Store returned 429, so mobile IAP limits remain unverified.",
-        "ExamGhost's paid tiers fund dedicated 20-platform DOM parsers and responsive US support from FoundryOne LLC.",
+        "ExamGhost's paid tiers fund dedicated 28-platform DOM parsers and responsive US support from FoundryOne LLC.",
       ],
     },
     workflowAndPlatformDiff: {
@@ -859,7 +859,7 @@ export const EDITORIAL_BATCH_2: Record<string, CompareEditorialEntry> = {
       ],
       competitorWorkflowLabel: "Universal web/PDF homework & LaTeX copilot",
       platformSummaryNote:
-        "QuestionAI names Canvas, Blackboard, McGraw, and general websites alongside Windows/Mac/iOS/Android apps; ExamGhost documents 20 specific LMS and STEM homework integrations across Chromium browsers.",
+        "QuestionAI names Canvas, Blackboard, McGraw, and general websites alongside Windows/Mac/iOS/Android apps; ExamGhost documents 28 specific LMS and STEM homework integrations across Chromium browsers.",
     },
     verifiedLimitations: {
       paragraphs: [
@@ -898,7 +898,7 @@ export const EDITORIAL_BATCH_2: Record<string, CompareEditorialEntry> = {
       {
         question: "How does QuestionAI's LaTeX tool compare to ExamGhost Alt+S Snap-It?",
         answer:
-          "Both read mathematical notation from screenshots. ExamGhost pairs Alt+S equation rebuilding directly with LMS-specific Alt+1 fill, Alt+2 highlight, and Alt+3 explanation modes across 20 named platforms.",
+          "Both read mathematical notation from screenshots. ExamGhost pairs Alt+S equation rebuilding directly with LMS-specific Alt+1 fill, Alt+2 highlight, and Alt+3 explanation modes across 28 named platforms.",
       },
       {
         question: "Which tool works better on McGraw Hill Connect, ALEKS, and Pearson MyLab?",
@@ -919,13 +919,13 @@ export const EDITORIAL_BATCH_2: Record<string, CompareEditorialEntry> = {
     slug: "quizard-vs-examghost",
     cleanBrandName: "Quizard AI",
     metaTitle: "Quizard AI vs ExamGhost: App Pricing & Alternative",
-    h1: "Quizard AI vs ExamGhost: Mobile Scan & Shortcuts vs 20+ LMSs",
+    h1: "Quizard AI vs ExamGhost: Mobile Scan & Shortcuts vs 28 Platforms",
     metaDescription:
-      "Quizard AI vs ExamGhost as a Quizard AI alternative: iOS IAP pricing bands, Cmd+Shift+K overlay shortcuts, and 20+ supported LMS platforms.",
+      "Quizard AI vs ExamGhost as a Quizard AI alternative: iOS IAP pricing bands, Cmd+Shift+K overlay shortcuts, and 28 supported platforms.",
     heroSubtitle:
-      "Quizard AI earns strong mobile and Chrome marks (4.7/5 iOS, 4.9/5 CWS) with resource citations and Cmd+Shift+K overlays, yet hides web pricing behind signup. ExamGhost posts flat plans and covers 16 more LMS platforms.",
+      "Quizard AI earns strong mobile and Chrome marks (4.7/5 iOS, 4.9/5 CWS) with resource citations and Cmd+Shift+K overlays, yet hides web pricing behind signup. ExamGhost posts flat plans and covers 24 more platforms.",
     aeoSummary:
-      "Quizard AI vs ExamGhost weighs a high-rated mobile-and-extension hybrid against a transparent desktop LMS specialist. Quizard AI (Quizard AI, Inc., 20,000 Chrome users at 4.9/5 and 25.5K iOS ratings at 4.7/5) pairs Cmd/Ctrl+Shift+K overlays with mobile photo scanning and curated reading links, though web /pricing returns 404 and iOS IAP spans ten price points ($6.99/wk to $79.99/yr). ExamGhost lists four clear web plans ($0–$199) and supports 20+ LMS portals.",
+      "Quizard AI vs ExamGhost weighs a high-rated mobile-and-extension hybrid against a transparent desktop LMS specialist. Quizard AI (Quizard AI, Inc., 20,000 Chrome users at 4.9/5 and 25.5K iOS ratings at 4.7/5) pairs Cmd/Ctrl+Shift+K overlays with mobile photo scanning and curated reading links, though web /pricing returns 404 and iOS IAP spans ten price points ($6.99/wk to $79.99/yr). ExamGhost lists four clear web plans ($0–$199) and supports 28 learning portals.",
     pricingBreakdown: {
       summaryParagraph:
         "Quizard AI's Chrome FAQ and homepage promote limited free usage ('best free AI Homework Tutor'), while its web /pricing and /features routes return 404 and web checkout stays gated behind account creation. Auditing its verified Apple App Store listing (id1667996582) reveals ten overlapping Quizard Pro IAP price tiers: $6.99 or $9.99/week, $17.99 or $19.99/month, $39.99 per six months, and five distinct yearly tiers ranging from $29.99 to $79.99/year. ExamGhost avoids hidden web quotes or variable IAP pricing: $0 (5 solves/day), $19/month, $99/year, and $199 lifetime.",
@@ -942,17 +942,17 @@ export const EDITORIAL_BATCH_2: Record<string, CompareEditorialEntry> = {
       ],
       competitorWorkflowLabel: "Cmd+Shift+K browser overlay & mobile photo solver",
       platformSummaryNote:
-        "Quizard AI documents four LMSs (Canvas, Blackboard, Moodle, Google Classroom) plus iOS and Android apps; ExamGhost supports 20 named LMS and STEM publisher platforms across four Chromium browsers.",
+        "Quizard AI documents four LMSs (Canvas, Blackboard, Moodle, Google Classroom) plus iOS and Android apps; ExamGhost supports 28 named LMS and STEM publisher platforms across four Chromium browsers.",
     },
     verifiedLimitations: {
       paragraphs: [
         "Partial web verification on November 27, 2026 flags transparency and LMS-breadth gaps on Quizard AI despite high ratings (4.9/5 from 3K Chrome reviews; 4.7/5 from 25.5K iOS reviews). Broken /pricing and /features URLs, login-gated web checkout, and ten fragmented App Store price points leave prospective desktop buyers guessing exact monthly or annual costs.",
-        "In addition, supporting only four broad LMSs excludes major STEM homework platforms such as Connect, ALEKS, Pearson MyLab, and WebAssign—leaving college science and business majors better served by ExamGhost's 20-platform roster.",
+        "In addition, supporting only four broad LMSs excludes major STEM homework platforms such as Connect, ALEKS, Pearson MyLab, and WebAssign—leaving college science and business majors better served by ExamGhost's 28-platform roster.",
       ],
       keyCaveats: [
         "quizard.ai/pricing and /features return 404, with web checkout costs locked behind user registration.",
         "Ten overlapping iOS IAP tiers ($29.99–$79.99/year) make true cost opaque prior to signup.",
-        "Only 4 LMS platforms documented versus ExamGhost's 20 named LMS and homework publisher integrations.",
+        "Only 4 LMS platforms documented versus ExamGhost's 28 named LMS and homework publisher integrations.",
       ],
     },
     decisionVerdict: {
@@ -981,7 +981,7 @@ export const EDITORIAL_BATCH_2: Record<string, CompareEditorialEntry> = {
       {
         question: "How many LMS platforms does Quizard support compared to ExamGhost?",
         answer:
-          "Quizard lists Canvas, Blackboard, Moodle, and Google Classroom (4 portals), whereas ExamGhost documents 20 named LMS and STEM homework publishers including D2L, Connect, ALEKS, Pearson, and Cengage.",
+          "Quizard lists Canvas, Blackboard, Moodle, and Google Classroom (4 portals), whereas ExamGhost documents 28 named LMS and STEM homework publishers including D2L, Connect, ALEKS, Pearson, and Cengage.",
       },
       {
         question: "Does ExamGhost include curated study explanations like Quizard?",
@@ -1002,13 +1002,13 @@ export const EDITORIAL_BATCH_2: Record<string, CompareEditorialEntry> = {
     slug: "quizhack-vs-examghost",
     cleanBrandName: "QuizHack",
     metaTitle: "QuizHack vs ExamGhost: Billing Audit & Alternative",
-    h1: "QuizHack vs ExamGhost: Pricing Audit & 20+ LMS Alternative",
+    h1: "QuizHack vs ExamGhost: Pricing Audit & 28-Platform Alternative",
     metaDescription:
       "QuizHack vs ExamGhost as a QuizHack alternative: conflicting $89.95 to $179.90/yr billing, 104 Chrome users, and 5 free daily solves.",
     heroSubtitle:
-      "QuizHack offers three overlay modes and a class-notes dashboard to 104 Chrome users, yet displays conflicting pricing across cards and JSON-LD. ExamGhost provides consistent $0-to-$199 plans across 20+ college LMSs.",
+      "QuizHack offers three overlay modes and a class-notes dashboard to 104 Chrome users, yet displays conflicting pricing across cards and JSON-LD. ExamGhost provides consistent $0-to-$199 plans across 28 supported platforms.",
     aeoSummary:
-      "Auditing QuizHack against ExamGhost reveals major gaps in pricing clarity, install base, and free access. Built by Lumi sp. z.o.o in Warsaw, QuizHack (104 Chrome Web Store users, 3.7/5 across three ratings) supports six platforms with Pulse and Mentor UI modes from $14.95/month or $89.95/year with zero free plan—while conflicting with its own JSON-LD schema ($29.90/mo, $179.90/yr). ExamGhost delivers five free daily solves, consistent $19/$99/$199 billing, and 20+ LMS coverage.",
+      "Auditing QuizHack against ExamGhost reveals major gaps in pricing clarity, install base, and free access. Built by Lumi sp. z.o.o in Warsaw, QuizHack (104 Chrome Web Store users, 3.7/5 across three ratings) supports six platforms with Pulse and Mentor UI modes from $14.95/month or $89.95/year with zero free plan—while conflicting with its own JSON-LD schema ($29.90/mo, $179.90/yr). ExamGhost delivers five free daily solves, consistent $19/$99/$199 billing, and 28-platform coverage.",
     pricingBreakdown: {
       summaryParagraph:
         "QuizHack operates strictly as a paid subscription product—providing zero permanent free tier and zero free trial before billing begins. On quizhack.ai/pricing, Weekly lists $14.99/week ($7.49 first week at 50% off), Monthly reads 'Billed at $14.95/month' (first month 50% off), and Annual reads 'Billed at $89.95/year' ($7.50/month, promoted as '6 months free'). ExamGhost gives newcomers five daily solves at $0 with no card, followed by $19/month, $99/year ($8.25/month), and $199 lifetime backed by a 14-day refund window.",
@@ -1021,11 +1021,11 @@ export const EDITORIAL_BATCH_2: Record<string, CompareEditorialEntry> = {
     workflowAndPlatformDiff: {
       paragraphs: [
         "QuizHack runs on Chrome across six documented platforms: Canvas, Moodle, D2L Brightspace, Blackboard Ultra, edX, and Google Classroom. After an account-pairing step, pressing Cmd+Shift+X or double-clicking answers MCQ, multi-select, numeric input, and matching prompts. Users can upload course notes and documents to a web dashboard for context, switching among a no-visible-UI overlay mode, Pulse (a cursor-side indicator), and Mentor (a right-side panel with worked answers and follow-up chat).",
-        "ExamGhost covers all of QuizHack's major university LMSs (replacing edX presets with 15 additional portals including Schoology, Google Forms, McGraw Hill Connect, ALEKS, Pearson MyLab, Cengage MindTap/WebAssign, WileyPlus, and Gradescope) across Chrome, Edge, Brave, and Arc. ExamGhost uses transparent on-page modes—Alt+1 fill, Alt+2 checkmark highlight, Alt+3 side-panel step explanations, and Alt+S Snap-It—without making anti-detection claims.",
+        "ExamGhost covers all of QuizHack's major university LMSs (replacing edX presets with 23 additional portals including Schoology, Google Forms, McGraw Hill Connect, ALEKS, Pearson MyLab, Cengage MindTap/WebAssign, WileyPlus, and Gradescope) across Chrome, Edge, Brave, and Arc. ExamGhost uses transparent on-page modes—Alt+1 fill, Alt+2 checkmark highlight, Alt+3 side-panel step explanations, and Alt+S Snap-It—without making anti-detection claims.",
       ],
       competitorWorkflowLabel: "Three-mode LMS extension & notes dashboard",
       platformSummaryNote:
-        "QuizHack supports six platforms in Chrome only; ExamGhost supports 20 named LMS and STEM homework publishers across Chrome, Edge, Brave, and Arc on up to three personal devices.",
+        "QuizHack supports six platforms in Chrome only; ExamGhost supports 28 named LMS and STEM homework publishers across Chrome, Edge, Brave, and Arc on up to three personal devices.",
     },
     verifiedLimitations: {
       paragraphs: [
@@ -1091,7 +1091,7 @@ export const EDITORIAL_BATCH_2: Record<string, CompareEditorialEntry> = {
     heroSubtitle:
       "QuizMate bundles a 30,000-user Chrome extension with an iOS app, lecture transcription, and an ATS resume builder behind a 3-day trial. ExamGhost delivers a permanent five-solve daily free tier and $99/year savings.",
     aeoSummary:
-      "QuizMate vs ExamGhost pits an all-in-one career-and-study bundle against a lower-priced, permanent-free LMS quiz solver. QuizMate (quizmate.io, 30,000 Chrome users at 4.4/5 across 128 ratings) gates access behind a 3-day trial before billing $7.99/week, $19.99/month, or $131.88/year for four LMSs, Lecture Learn, and an ATS resume builder. ExamGhost includes five perpetual daily free solves, $99/year annual pricing, $199 lifetime access, and 20+ LMS integrations.",
+      "QuizMate vs ExamGhost pits an all-in-one career-and-study bundle against a lower-priced, permanent-free LMS quiz solver. QuizMate (quizmate.io, 30,000 Chrome users at 4.4/5 across 128 ratings) gates access behind a 3-day trial before billing $7.99/week, $19.99/month, or $131.88/year for four LMSs, Lecture Learn, and an ATS resume builder. ExamGhost includes five perpetual daily free solves, $99/year annual pricing, $199 lifetime access, and 28 platform integrations.",
     pricingBreakdown: {
       summaryParagraph:
         "QuizMate offers zero permanent free tier—new users must enter a 3-day free trial (restricted to eligible first-time subscribers) before renewing at $7.99/week (shown discounted from $9.99), $19.99/month (shown discounted from $24.99), or $10.99/month billed annually at $131.88/year (shown discounted from $14.99/month). Note that quizmate.io/pricing returns 404, placing live checkout cards on /home. ExamGhost never puts a 3-day clock on beginners: five daily free solves renew every 24 hours forever, and paid plans undercut QuizMate at $19/month, $99/year ($32.88/year less), and $199 lifetime.",
@@ -1104,11 +1104,11 @@ export const EDITORIAL_BATCH_2: Record<string, CompareEditorialEntry> = {
     workflowAndPlatformDiff: {
       paragraphs: [
         "QuizMate (v5.1.87, updated October 8, 2026) operates as a clean, non-evasion study suite uniting an iOS camera companion app with a Chrome extension covering four verified CWS LMS platforms: Canvas, McGraw Hill, Blackboard, and Moodle. Inside the browser, click-to-solve, Snapshot screen capture, and right-click 'Ask QuizMate' pair with AI Context (analyzing uploaded personal notes), Lecture Learn (one-click transcription of lectures and YouTube videos), and a Study Hub featuring essay writing, flashcards, practice quizzes, and an ATS-optimized resume builder.",
-        "ExamGhost concentrates strictly on in-browser quiz and homework solving across 20 named platforms—extending beyond Canvas, Blackboard, Moodle, and McGraw Hill to D2L Brightspace, Schoology, Google Forms, ALEKS, Pearson MyLab, Cengage MindTap and WebAssign, WileyPlus, Knewton Alta, DeltaMath, and Gradescope. Running across Chrome, Edge, Brave, and Arc on up to three computers, ExamGhost pairs double-click solving and whole-page scans with Alt+1 fill, Alt+2 highlight, Alt+3 step explanations, and Alt+S Snap-It.",
+        "ExamGhost concentrates strictly on in-browser quiz and homework solving across 28 named platforms—extending beyond Canvas, Blackboard, Moodle, and McGraw Hill to D2L Brightspace, Schoology, Google Forms, ALEKS, Pearson MyLab, Cengage MindTap and WebAssign, WileyPlus, Knewton Alta, DeltaMath, and Gradescope. Running across Chrome, Edge, Brave, and Arc on up to three computers, ExamGhost pairs double-click solving and whole-page scans with Alt+1 fill, Alt+2 highlight, Alt+3 step explanations, and Alt+S Snap-It.",
       ],
       competitorWorkflowLabel: "Trial-gated LMS extension, Study Hub & iOS bundle",
       platformSummaryNote:
-        "QuizMate verifies four LMS platforms (Canvas, McGraw Hill, Blackboard, Moodle) in Chrome plus an iOS app; ExamGhost covers 20 desktop LMS and STEM publisher platforms across four Chromium browsers.",
+        "QuizMate verifies four LMS platforms (Canvas, McGraw Hill, Blackboard, Moodle) in Chrome plus an iOS app; ExamGhost covers 28 desktop LMS and STEM publisher platforms across four Chromium browsers.",
     },
     verifiedLimitations: {
       paragraphs: [
