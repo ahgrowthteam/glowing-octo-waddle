@@ -24,7 +24,7 @@ const CORRECT = 1;
 export default function TryDemo() {
     const [style, setStyle] = useState<Style>("explain");
     const [phase, setPhase] = useState<Phase>("idle");
-    const timer = useRef<ReturnType<typeof setTimeout>>();
+    const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
     useEffect(() => () => clearTimeout(timer.current), []);
 

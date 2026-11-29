@@ -1,8 +1,11 @@
+import { initOpenNextCloudflareForDev } from '@opennextjs/cloudflare';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     poweredByHeader: false,
     images: {
-        formats: ['image/avif', 'image/webp'],
+        // Served as-is. Resizing on Workers needs the Cloudflare Images binding.
+        unoptimized: true,
     },
     async redirects() {
         return [
@@ -91,7 +94,7 @@ const nextConfig = {
                     },
                     {
                         key: 'Content-Security-Policy',
-                        value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://va.vercel-scripts.com https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self' data: https:; connect-src 'self' https:; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';",
+                        value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self' data: https:; connect-src 'self' https:; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';",
                     },
                 ],
             },
@@ -100,3 +103,6 @@ const nextConfig = {
 };
 
 export default nextConfig;
+
+// Gives `next dev` the same bindings as the Worker (local D1 and .dev.vars).
+initOpenNextCloudflareForDev();

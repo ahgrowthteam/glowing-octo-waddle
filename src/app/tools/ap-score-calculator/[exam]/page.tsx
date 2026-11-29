@@ -12,15 +12,15 @@ import {
 } from '@/app/tools/ap-score-calculator/ap-exam-content';
 
 interface ApExamPageProps {
-    params: { exam: string };
+    params: Promise<{ exam: string }>;
 }
 
 export function generateStaticParams() {
     return AP_EXAMS.map((exam) => ({ exam: exam.slug }));
 }
 
-export function generateMetadata({ params }: ApExamPageProps): Metadata {
-    const exam = getApExamBySlug(params.exam);
+export async function generateMetadata({ params }: ApExamPageProps): Promise<Metadata> {
+    const exam = getApExamBySlug((await params).exam);
     if (!exam) return {};
 
     const { title, description } = getApExamSeoMeta(exam);
@@ -33,8 +33,8 @@ export function generateMetadata({ params }: ApExamPageProps): Metadata {
     });
 }
 
-export default function ApExamSubpage({ params }: ApExamPageProps) {
-    const exam = getApExamBySlug(params.exam);
+export default async function ApExamSubpage({ params }: ApExamPageProps) {
+    const exam = getApExamBySlug((await params).exam);
     const parentTool = getToolBySlug('ap-score-calculator');
     if (!exam || !parentTool) notFound();
 

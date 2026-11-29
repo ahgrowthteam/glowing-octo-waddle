@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "examghost-web",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "examghost-web" }],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "examghost-db",
+      // Printed by: npx wrangler d1 create examghost-db
+      "database_id": "a5a46cfb-111f-452f-9cfd-cc54fc8059ff",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Cloudflare Email Service. Needs Workers Paid to send to people outside your own verified addresses.
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["no-reply@examghost.com"] }],
+  // Connects the domain to this Worker on deploy. Cloudflare creates the DNS record and certificate.
+  "routes": [{ "pattern": "www.examghost.com", "custom_domain": true }],
+  // Adding routes would otherwise switch off the workers.dev address.
+  "workers_dev": true,
+  // Public settings only. Add passwords and keys with: npx wrangler secret put NAME
+  "vars": {
+    "BETTER_AUTH_URL": "https://www.examghost.com",
+    "EMAIL_SENDER": "no-reply@examghost.com"
+  },
+  "observability": { "enabled": true }
+}

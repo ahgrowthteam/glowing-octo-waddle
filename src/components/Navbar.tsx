@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { ChevronRight, Menu, X } from 'lucide-react';
 import { FaChrome, FaDiscord } from 'react-icons/fa';
 import { DISCORD_URL, INSTALL_URL } from '@/components/home/config';
+import { authClient } from '@/lib/auth-client';
 
 type NavLink = { name: string; href: string; section?: string; live?: boolean };
 
@@ -26,6 +27,8 @@ export default function Navbar() {
     const menuBtnRef = useRef<HTMLButtonElement>(null);
     const drawerRef = useRef<HTMLDivElement>(null);
     const wasOpenRef = useRef(false);
+    const { data: session, isPending } = authClient.useSession();
+    const account = session ? { label: 'Dashboard', href: '/dashboard' } : { label: 'Sign in', href: '/sign-in' };
 
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 12);
@@ -190,8 +193,18 @@ export default function Navbar() {
                             className="inline-flex items-center justify-center gap-1.5 w-10 h-10 sm:w-auto sm:h-auto sm:px-3 sm:py-2 min-h-[36px] rounded-full bg-[#5865F2]/[0.08] border border-[#5865F2]/25 text-[#3440B8] hover:bg-[#5865F2]/15 hover:border-[#5865F2]/40 text-[13px] font-semibold whitespace-nowrap shrink-0 transition-colors"
                         >
                             <FaDiscord className="w-4 h-4 text-[#5865F2] shrink-0" aria-hidden="true" />
-                            <span className="hidden sm:inline">Discord</span>
+                            <span className="hidden sm:inline lg:hidden xl:inline">Discord</span>
                         </a>
+                        {/* Hidden while the session loads, so signed-in visitors don't see "Sign in" flash. */}
+                        <Link
+                            href={account.href}
+                            prefetch={false}
+                            className={`hidden sm:inline-flex items-center px-3 py-2 min-h-[36px] rounded-full text-[13px] font-semibold text-ink border border-ink/[0.14] hover:border-ink/30 hover:bg-cream whitespace-nowrap transition-colors ${
+                                isPending ? 'invisible' : ''
+                            }`}
+                        >
+                            {account.label}
+                        </Link>
                         <a
                             href={INSTALL_URL}
                             target="_blank"
@@ -252,6 +265,14 @@ export default function Navbar() {
                             ))}
                         </ul>
                         <div className="mt-3 pt-3 border-t border-ink/[0.08] flex flex-col gap-2">
+                            <Link
+                                href={account.href}
+                                prefetch={false}
+                                onClick={() => setOpen(false)}
+                                className="inline-flex items-center justify-center w-full min-h-[46px] px-4 py-2.5 rounded-xl border border-ink/[0.14] text-ink text-[15px] font-semibold hover:bg-cream transition-colors"
+                            >
+                                {account.label}
+                            </Link>
                             <a
                                 href={DISCORD_URL}
                                 target="_blank"
