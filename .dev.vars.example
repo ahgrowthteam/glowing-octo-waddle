@@ -14,3 +14,17 @@ GOOGLE_CLIENT_SECRET=
 
 # Email needs no settings here: in development, codes print in the terminal.
 # Live email uses Cloudflare Email Service (see wrangler.jsonc).
+
+# Gemini API key for the Chrome extension proxy (/api/extension/solve).
+# In production, set with: npx wrangler secret put GEMINI_API_KEY
+GEMINI_API_KEY=
+
+# Stripe billing (Dashboard -> Developers -> API keys & Products -> Price IDs)
+STRIPE_SECRET_KEY=
+STRIPE_WEBHOOK_SECRET=
+STRIPE_PRICE_MONTHLY=
+STRIPE_PRICE_YEARLY=
+STRIPE_PRICE_LIFETIME=
+
+# Admin dashboard login secret (/admin). Supports comma-separated secrets for multiple developers.
+ADMIN_SECRET=
