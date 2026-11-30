@@ -10,5 +10,12 @@ declare global {
         GOOGLE_CLIENT_SECRET?: string;
         EMAIL: SendEmail;
         EMAIL_SENDER: string;
+        GEMINI_API_KEY?: string;
+        STRIPE_SECRET_KEY?: string;
+        STRIPE_WEBHOOK_SECRET?: string;
+        STRIPE_PRICE_MONTHLY?: string;
+        STRIPE_PRICE_YEARLY?: string;
+        STRIPE_PRICE_LIFETIME?: string;
+        ADMIN_SECRET?: string;
     }
 }

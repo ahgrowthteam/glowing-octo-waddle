@@ -2,10 +2,11 @@ import React from "react";
 import Reveal from "./Reveal";
 import Link from "next/link";
 import { Check } from "lucide-react";
-import { INSTALL_URL } from "./config";
+import PlanButton from "./PlanButton";
 
 const PLANS = [
     {
+        id: "free" as const,
         name: "Free",
         price: "$0",
         unit: "",
@@ -15,6 +16,7 @@ const PLANS = [
         featured: false,
     },
     {
+        id: "monthly" as const,
         name: "Monthly",
         price: "$19",
         unit: "/mo",
@@ -24,6 +26,7 @@ const PLANS = [
         featured: false,
     },
     {
+        id: "yearly" as const,
         name: "Academic Year",
         price: "$99",
         unit: "/yr",
@@ -33,6 +36,7 @@ const PLANS = [
         featured: true,
     },
     {
+        id: "lifetime" as const,
         name: "Lifetime",
         price: "$199",
         unit: " once",
@@ -105,10 +109,8 @@ export default function HomePricing() {
                                     </li>
                                 ))}
                             </ul>
-                            <a
-                                href={INSTALL_URL}
-                                target="_blank"
-                                rel="noopener noreferrer"
+                            <PlanButton
+                                plan={p.id}
                                 className={`inline-flex items-center justify-center rounded-full py-3 text-[15px] font-medium transition-colors ${
                                     p.featured
                                         ? "bg-paper text-ink hover:bg-cobalt-soft font-semibold"
@@ -118,7 +120,7 @@ export default function HomePricing() {
                                 }`}
                             >
                                 {p.cta}
-                            </a>
+                            </PlanButton>
                         </div>
                     ))}
                 </Reveal>

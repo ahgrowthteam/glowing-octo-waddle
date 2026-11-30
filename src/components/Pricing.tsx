@@ -17,7 +17,35 @@ export default function Pricing() {
     const [courseLoad, setCourseLoad] = useState<'light' | 'standard' | 'heavy'>('standard');
     const [showComparison, setShowComparison] = useState(false);
 
-    const handleOpenPlan = (id: 'free' | 'monthly' | 'yearly' | 'lifetime') => {
+    const [checkingOutPlan, setCheckingOutPlan] = useState<'monthly' | 'yearly' | 'lifetime' | null>(null);
+
+    const handleOpenPlan = async (id: 'free' | 'monthly' | 'yearly' | 'lifetime') => {
+        if (id === 'free') {
+            setSelectedPlanId(id);
+            setModalOpen(true);
+            return;
+        }
+        setCheckingOutPlan(id);
+        try {
+            const res = await fetch('/api/stripe/checkout', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ plan: id }),
+            });
+            const data = (await res.json()) as { ok?: boolean; url?: string; redirect?: string };
+            if (res.status === 401 && data.redirect) {
+                window.location.href = data.redirect;
+                return;
+            }
+            if (res.ok && data.url) {
+                window.location.href = data.url;
+                return;
+            }
+        } catch {
+            // Fallback to modal if Stripe checkout is not configured yet
+        } finally {
+            setCheckingOutPlan(null);
+        }
         setSelectedPlanId(id);
         setModalOpen(true);
     };
@@ -241,7 +269,7 @@ export default function Pricing() {
                                 className="w-full py-3.5 px-4 text-xs sm:text-sm font-bold rounded-2xl bg-ink hover:bg-black text-white transition-all flex items-center justify-center gap-2 mb-6 shadow-xs cursor-pointer"
                             >
                                 <FaChrome className="w-3.5 h-3.5 text-cream shrink-0" aria-hidden="true" />
-                                <span>Get Monthly Pass ($19)</span>
+                                <span>{checkingOutPlan === 'monthly' ? 'Redirecting to Stripe...' : 'Get Monthly Pass ($19)'}</span>
                             </button>
 
                             <div className="space-y-3">
@@ -318,7 +346,7 @@ export default function Pricing() {
                                 className="w-full py-3.5 px-4 text-xs sm:text-sm font-bold rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-black transition-all flex items-center justify-center gap-2 mb-6 shadow-md cursor-pointer"
                             >
                                 <FaChrome className="w-3.5 h-3.5 text-black shrink-0" aria-hidden="true" />
-                                <span>Get Academic Year Pass ($99)</span>
+                                <span>{checkingOutPlan === 'yearly' ? 'Redirecting to Stripe...' : 'Get Academic Year Pass ($99)'}</span>
                             </button>
 
                             <div className="space-y-3">
@@ -395,7 +423,7 @@ export default function Pricing() {
                                 className="w-full py-3.5 px-4 text-xs sm:text-sm font-black rounded-2xl bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 hover:brightness-105 text-black transition-all flex items-center justify-center gap-2 mb-6 shadow-md cursor-pointer"
                             >
                                 <FaChrome className="w-3.5 h-3.5 text-black shrink-0" aria-hidden="true" />
-                                <span>Get Lifetime VIP Pass ($199)</span>
+                                <span>{checkingOutPlan === 'lifetime' ? 'Redirecting to Stripe...' : 'Get Lifetime VIP Pass ($199)'}</span>
                             </button>
 
                             <div className="space-y-3">
