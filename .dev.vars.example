@@ -26,5 +26,8 @@ STRIPE_PRICE_MONTHLY=
 STRIPE_PRICE_YEARLY=
 STRIPE_PRICE_LIFETIME=
 
+# Chrome extension IDs allowed to sign in through the website. Not needed when BETTER_AUTH_URL is localhost.
+EXTENSION_IDS=
+
 # Admin dashboard login secret (/admin). Supports comma-separated secrets for multiple developers.
 ADMIN_SECRET=

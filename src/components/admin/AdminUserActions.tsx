@@ -10,7 +10,7 @@ const ACTIONS = [
     { value: 'grant:yearly', label: 'Grant Academic Year (365 days)' },
     { value: 'grant:lifetime', label: 'Grant Lifetime' },
     { value: 'revoke', label: 'Revoke plan', paidOnly: true },
-    { value: 'rotate-key', label: 'Regenerate license key', paidOnly: true },
+    { value: 'sign-out-extension', label: 'Sign out of extension' },
     { value: 'reset-usage', label: 'Reset today’s usage' },
 ];
 

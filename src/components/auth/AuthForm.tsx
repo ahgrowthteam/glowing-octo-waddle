@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { authClient } from '@/lib/auth-client';
+import { authHref } from '@/lib/auth-next';
 import { OTP_LENGTH, PASSWORD_MIN_LENGTH } from '@/lib/auth-constants';
 
 type Mode = 'sign-in' | 'sign-up';
@@ -33,13 +34,11 @@ function describe(error: AuthError) {
 
 const NETWORK_ERROR = 'Could not reach the server. Check your connection and try again.';
 
-function goToDashboard() {
-    // Full page load, so nothing cached from the signed-out state is reused.
-    window.location.assign('/dashboard');
-}
-
-export default function AuthForm({ mode, initialError }: { mode: Mode; initialError?: string }) {
+/** `next` is only ever the extension connect page: the server pages check it with safeNextPath. */
+export default function AuthForm({ mode, initialError, next }: { mode: Mode; initialError?: string; next?: string }) {
     const isSignUp = mode === 'sign-up';
+    // Full page load, so nothing cached from the signed-out state is reused.
+    const goToDashboard = () => window.location.assign(next ?? '/dashboard');
     const [step, setStep] = useState<'form' | 'verify'>('form');
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
@@ -128,8 +127,8 @@ export default function AuthForm({ mode, initialError }: { mode: Mode; initialEr
         run('google', async () => {
             const { error } = await authClient.signIn.social({
                 provider: 'google',
-                callbackURL: '/dashboard',
-                errorCallbackURL: '/sign-in',
+                callbackURL: next ?? '/dashboard',
+                errorCallbackURL: authHref('/sign-in', next),
             });
             if (error) setError(describe(error));
         });
@@ -299,7 +298,7 @@ export default function AuthForm({ mode, initialError }: { mode: Mode; initialEr
 
             <p className="text-center text-sm text-ink-muted">
                 {isSignUp ? 'Already have an account?' : 'New to ExamGhost?'}{' '}
-                <Link href={isSignUp ? '/sign-in' : '/sign-up'} className="font-semibold text-cobalt hover:underline">
+                <Link href={authHref(isSignUp ? '/sign-in' : '/sign-up', next)} className="font-semibold text-cobalt hover:underline">
                     {isSignUp ? 'Sign in' : 'Create account'}
                 </Link>
             </p>

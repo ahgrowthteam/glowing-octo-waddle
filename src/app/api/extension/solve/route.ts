@@ -1,32 +1,36 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getEnv } from '@/lib/env';
-import { getPlanDefinition } from '@/lib/plans';
 import {
-    claimLicenseForInstall,
-    EXTENSION_UPDATE_MESSAGE,
-    getSubscriptionByLicenseKey,
-    LICENSE_IN_USE_MESSAGE,
-    parseInstallId,
-    isSubscriptionActive,
-    recordSolveModel,
-    refundSolve,
-    reserveSolve,
-    type SubscriptionRecord,
-} from '@/lib/subscriptions';
+    getActivePlan,
+    getBearerToken,
+    getExtensionUser,
+    SIGN_IN_REQUIRED_MESSAGE,
+    SIGNED_OUT_MESSAGE,
+    type ExtensionUser,
+} from '@/lib/extension-auth';
+import { corsHeaders, isAllowedOrigin, preflight } from '@/lib/extension-http';
+import { logAiUsage, parseUsage, type TokenUsage } from '@/lib/ai-usage';
+import { getPlanDefinition, type PlanId } from '@/lib/plans';
+import { raceModels } from '@/lib/race-models';
+import { recordSolveModel, refundSolve, reserveSolve } from '@/lib/subscriptions';
 import { checkSlidingWindowRateLimit, extractClientIp } from '@/lib/tools/rate-limit';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
+// Strongest first. The second one is a fast model, so it can step in when the first is slow.
 const MODELS = [
     'gemini-3.8-flash',
-    'gemini-3.7-flash',
     'gemini-3.5-flash-lite',
+    'gemini-3.7-flash',
     'gemini-3.1-flash-lite',
     'gemini-flash-lite-latest',
 ];
 
 const REQUEST_TIMEOUT_MS = 90_000;
+// The strongest models are sometimes very slow (30 to 70 seconds). After this long without an
+// answer, the next model starts too, and the first answer wins. Lower it for speed, raise it for accuracy.
+const HEDGE_MS = 7_000;
 const MAX_BODY_BYTES = 5 * 1024 * 1024; // 5 MB (supports snipped screenshot base64)
 const MAX_PARTS = 10;
 
@@ -42,26 +46,6 @@ interface InlineDataPart {
 }
 
 type GeminiPart = TextPart | InlineDataPart;
-
-function isAllowedOrigin(origin: string | null): boolean {
-    if (!origin) return true;
-    if (origin.startsWith('chrome-extension://')) return true;
-    if (origin === 'https://www.examghost.com' || origin === 'https://examghost.com') return true;
-    if (origin.startsWith('http://localhost:') || origin.startsWith('http://127.0.0.1:')) return true;
-    return false;
-}
-
-function corsHeaders(origin: string | null): Record<string, string> {
-    const headers: Record<string, string> = {
-        'Access-Control-Allow-Methods': 'POST, OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type',
-        Vary: 'Origin',
-    };
-    if (origin && isAllowedOrigin(origin)) {
-        headers['Access-Control-Allow-Origin'] = origin;
-    }
-    return headers;
-}
 
 function getGeminiApiKey(): string {
     try {
@@ -106,11 +90,13 @@ async function requestOnce(
     model: string,
     apiKey: string,
     parts: GeminiPart[],
-    generationConfig: Record<string, unknown>
-): Promise<unknown> {
+    generationConfig: Record<string, unknown>,
+    cancel?: AbortSignal
+): Promise<{ value: unknown; usage: TokenUsage }> {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+    cancel?.addEventListener('abort', () => controller.abort(), { once: true });
 
     try {
         const response = await fetch(url, {
@@ -131,6 +117,7 @@ async function requestOnce(
 
         const data = (await response.json()) as {
             candidates?: Array<{ content?: { parts?: Array<{ thought?: boolean; text?: string }> } }>;
+            usageMetadata?: unknown;
         };
         const rawText = (data.candidates?.[0]?.content?.parts || [])
             .filter((p) => !p.thought && typeof p.text === 'string')
@@ -141,11 +128,13 @@ async function requestOnce(
             throw new Error('No response from AI model');
         }
 
-        return parseModelJson(rawText);
+        return { value: parseModelJson(rawText), usage: parseUsage(data.usageMetadata) };
     } finally {
         clearTimeout(timer);
     }
 }
+
+type ModelError = Error & { status?: number };
 
 function validateParts(rawParts: unknown): GeminiPart[] | null {
     if (!Array.isArray(rawParts) || rawParts.length === 0 || rawParts.length > MAX_PARTS) {
@@ -177,13 +166,7 @@ function validateParts(rawParts: unknown): GeminiPart[] | null {
     return validated;
 }
 
-export async function OPTIONS(req: NextRequest) {
-    const origin = req.headers.get('origin');
-    if (!isAllowedOrigin(origin)) {
-        return new NextResponse(null, { status: 403 });
-    }
-    return new NextResponse(null, { status: 204, headers: corsHeaders(origin) });
-}
+export const OPTIONS = preflight;
 
 export async function POST(req: NextRequest) {
     const origin = req.headers.get('origin');
@@ -191,6 +174,33 @@ export async function POST(req: NextRequest) {
 
     if (!isAllowedOrigin(origin)) {
         return NextResponse.json({ ok: false, error: 'Origin not allowed.' }, { status: 403, headers });
+    }
+
+    // Every solve needs a signed-in account. This is checked here, not trusted to the extension.
+    const token = getBearerToken(req.headers);
+    if (!token) {
+        return NextResponse.json(
+            { ok: false, code: 'SIGN_IN_REQUIRED', error: SIGN_IN_REQUIRED_MESSAGE },
+            { status: 401, headers }
+        );
+    }
+    let user: ExtensionUser | null;
+    let planId: PlanId;
+    try {
+        user = await getExtensionUser(token);
+        if (!user) {
+            return NextResponse.json(
+                { ok: false, code: 'SIGNED_OUT', error: SIGNED_OUT_MESSAGE },
+                { status: 401, headers }
+            );
+        }
+        planId = await getActivePlan(user);
+    } catch (err) {
+        console.error('Extension sign-in check failed:', err);
+        return NextResponse.json(
+            { ok: false, error: 'Could not check your account. Please try again.' },
+            { status: 503, headers }
+        );
     }
 
     const apiKey = getGeminiApiKey();
@@ -259,55 +269,8 @@ export async function POST(req: NextRequest) {
             ? body.thinkingBudget
             : undefined;
 
-    // The plan comes from the database. Nothing the client says about its own plan is trusted.
-    const licenseKey = typeof body.licenseKey === 'string' ? body.licenseKey.trim().toUpperCase() : '';
-    let subscription: SubscriptionRecord | null = null;
-    if (licenseKey) {
-        try {
-            subscription = await getSubscriptionByLicenseKey(licenseKey);
-        } catch (err) {
-            console.error('License lookup failed:', err);
-            return NextResponse.json(
-                { ok: false, error: 'Could not check your license. Please try again.' },
-                { status: 503, headers }
-            );
-        }
-        if (!isSubscriptionActive(subscription)) {
-            return NextResponse.json(
-                {
-                    ok: false,
-                    code: 'LICENSE_INVALID',
-                    error: 'This license key is not valid or the plan is no longer active. Check your dashboard.',
-                },
-                { status: 403, headers }
-            );
-        }
-
-        // A paid solve is only served to the installation the key is locked to.
-        const installId = parseInstallId(body.installId);
-        if (!installId) {
-            return NextResponse.json({ ok: false, error: EXTENSION_UPDATE_MESSAGE }, { status: 426, headers });
-        }
-        let claimed = false;
-        try {
-            claimed = await claimLicenseForInstall(subscription!.id, installId);
-        } catch (err) {
-            console.error('License binding failed:', err);
-            return NextResponse.json(
-                { ok: false, error: 'Could not check your license. Please try again.' },
-                { status: 503, headers }
-            );
-        }
-        if (!claimed) {
-            return NextResponse.json(
-                { ok: false, code: 'LICENSE_IN_USE', error: LICENSE_IN_USE_MESSAGE },
-                { status: 409, headers }
-            );
-        }
-    }
-
-    const plan = getPlanDefinition(subscription?.plan);
-    const reservation = await reserveSolve({ ip, subscription, dailyLimit: plan.dailyLimit });
+    const plan = getPlanDefinition(planId);
+    const reservation = await reserveSolve({ ip, user, plan: plan.id, dailyLimit: plan.dailyLimit });
     if (!reservation.allowed) {
         return NextResponse.json(
             {
@@ -320,8 +283,12 @@ export async function POST(req: NextRequest) {
         );
     }
 
-    const succeed = async (model: string, result: unknown) => {
-        await recordSolveModel(reservation.usageId, model);
+    const account: ExtensionUser = user;
+    const succeed = async (model: string, result: unknown, usage: TokenUsage) => {
+        await Promise.all([
+            recordSolveModel(reservation.usageId, model),
+            logAiUsage({ user: account, model, usage }),
+        ]);
         const remaining =
             plan.dailyLimit === null || reservation.usedToday === null
                 ? null
@@ -329,27 +296,26 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ ok: true, model, result, plan: plan.id, remaining }, { status: 200, headers });
     };
 
-    let lastError: (Error & { status?: number }) | null = null;
-    for (const model of MODELS) {
-        try {
-            const result = await requestOnce(
-                model,
-                apiKey,
-                parts,
-                buildGenerationConfig({ schema, thinkingBudget }, false)
-            );
-            return await succeed(model, result);
-        } catch (err) {
-            lastError = err as Error & { status?: number };
-            if (lastError.status === 400) {
-                try {
-                    const result = await requestOnce(model, apiKey, parts, buildGenerationConfig({}, true));
-                    return await succeed(model, result);
-                } catch (retryErr) {
-                    lastError = retryErr as Error & { status?: number };
+    let answer: { model: string; result: unknown } | null = null;
+    let lastError: ModelError | null = null;
+    try {
+        answer = await raceModels(MODELS, HEDGE_MS, async (model, signal) => {
+            try {
+                return await requestOnce(model, apiKey, parts, buildGenerationConfig({ schema, thinkingBudget }, false), signal);
+            } catch (err) {
+                // 400 usually means this model doesn't accept thinkingConfig/responseSchema: retry it plainly.
+                if ((err as ModelError).status === 400) {
+                    return await requestOnce(model, apiKey, parts, buildGenerationConfig({}, true), signal);
                 }
+                throw err;
             }
-        }
+        });
+    } catch (err) {
+        lastError = err as ModelError;
+    }
+    if (answer) {
+        const { value, usage } = answer.result as { value: unknown; usage: TokenUsage };
+        return await succeed(answer.model, value, usage);
     }
 
     // Only successful answers count against the allowance.

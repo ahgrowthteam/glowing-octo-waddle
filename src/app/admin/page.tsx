@@ -8,8 +8,10 @@ import AdminLoginForm from '@/components/admin/AdminLoginForm';
 import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
 import { isAdminAuthenticated, isAdminConfigured } from '@/lib/admin-auth';
+import { getAiUsageReport, type AiUsageReport } from '@/lib/ai-usage';
 import { getEnv } from '@/lib/env';
 import { PLANS, type PaidPlanId } from '@/lib/plans';
+import { formatUsd } from '@/lib/format-usage';
 import { isSubscriptionActive, todayUtcDate, type SubscriptionRecord } from '@/lib/subscriptions';
 
 export const dynamic = 'force-dynamic';
@@ -76,6 +78,13 @@ export default async function AdminPage() {
         migrationWarning = true;
     }
 
+    let aiUsage: AiUsageReport | null = null;
+    try {
+        aiUsage = await getAiUsageReport(db);
+    } catch {
+        migrationWarning = true;
+    }
+
     const subByEmail = new Map<string, AdminSubscriptionRow>();
     for (const s of subscriptions) {
         const key = s.email.toLowerCase();
@@ -102,7 +111,6 @@ export default async function AdminPage() {
             createdAt: u.createdAt,
             plan: isPaid ? sub.plan : 'free',
             status: isPaid ? sub.status : (sub?.status ?? 'free'),
-            licenseKey: isPaid ? sub.licenseKey : null,
             solvesToday: usage && usage.todayDate === today ? usage.todayCount : 0,
             totalSolves: usage?.totalCount ?? 0,
             lastUsedAt: usage?.lastUsedAt ?? null,
@@ -124,6 +132,7 @@ export default async function AdminPage() {
         { label: 'Active Paid Plans', value: String(activePaid.length) },
         { label: 'Free Users', value: String(users.filter((u) => u.plan === 'free').length) },
         { label: 'Solves Today', value: String(solvesToday) },
+        { label: 'AI Cost (30 days, est.)', value: aiUsage ? formatUsd(aiUsage.last30Days.costMicros) : '—' },
         { label: 'Latest Payments', value: `$${(totalRevenueCents / 100).toFixed(2)}` },
     ];
 
@@ -138,12 +147,12 @@ export default async function AdminPage() {
 
                 {migrationWarning && (
                     <div className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-xs text-amber-900">
-                        Run D1 migration <code>0002_subscriptions_and_usage.sql</code> (<code>npm run db:migrate:local</code> /{' '}
-                        <code>npm run db:migrate:remote</code>) to enable subscription and extension usage tables.
+                        Run the D1 migrations (<code>npm run db:migrate:local</code> /{' '}
+                        <code>npm run db:migrate:remote</code>) to enable the subscription, extension usage and AI usage tables.
                     </div>
                 )}
 
-                <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                <div className="grid grid-cols-2 sm:grid-cols-6 gap-3">
                     {kpis.map((kpi) => (
                         <div key={kpi.label} className="rounded-2xl border border-ink/10 bg-white p-4 shadow-card">
                             <div className="text-[11px] font-bold uppercase tracking-wider text-ink-muted">{kpi.label}</div>
@@ -157,7 +166,7 @@ export default async function AdminPage() {
                     included. “Latest Payments” adds up each customer’s most recent charge; use Stripe for total revenue.
                 </p>
 
-                <AdminDashboardClient users={users} subscriptions={subscriptions} usageRows={usageRows} />
+                <AdminDashboardClient users={users} subscriptions={subscriptions} usageRows={usageRows} aiUsage={aiUsage} />
             </main>
             <Footer />
         </div>

@@ -13,8 +13,9 @@
 // layout. Replace each with your own recording before launch.
 // ─────────────────────────────────────────────────────────────────────────────
 
-// Where "Add to Chrome" points. Replace with the Chrome Web Store listing URL when it's live.
-export const INSTALL_URL = "https://discord.gg/aCcsyKYJq4";
+// Where every "Add to Chrome" / "Get Extension" button points: the Chrome Web Store listing.
+export const INSTALL_URL =
+    "https://chromewebstore.google.com/detail/ai-quiz-test-solver-homew/khonldogjgeknlgklchibbhnkaoghbde";
 export const DISCORD_URL = "https://discord.gg/aCcsyKYJq4";
 export const DEMO_URL = "/canvas-quiz-solver-free-demo";
 

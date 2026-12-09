@@ -8,6 +8,7 @@ import {
     MousePointerClick, ListChecks, KeyRound, Sun
 } from 'lucide-react';
 import { FaChrome } from 'react-icons/fa';
+import { INSTALL_URL } from '@/components/home/config';
 
 interface ToolItem {
     id: string;
@@ -430,7 +431,7 @@ export default function Features() {
                                     {/* Single Primary CTA */}
                                     <div>
                                         <a
-                                            href="https://discord.gg/aCcsyKYJq4"
+                                            href={INSTALL_URL}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className="btn-dark px-7 py-3.5 text-base shadow-soft hover:shadow-lift inline-flex items-center gap-2"

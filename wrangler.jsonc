@@ -24,7 +24,10 @@
   // Public settings only. Add passwords and keys with: npx wrangler secret put NAME
   "vars": {
     "BETTER_AUTH_URL": "https://www.examghost.com",
-    "EMAIL_SENDER": "no-reply@examghost.com"
+    "EMAIL_SENDER": "no-reply@examghost.com",
+    // Chrome extension IDs that may sign in through the website ("Continue with Google" in the popup).
+    // Comma-separated. Find an ID on chrome://extensions, or in the Chrome Web Store developer dashboard.
+    "EXTENSION_IDS": "khonldogjgeknlgklchibbhnkaoghbde,ajfbimmfpedaipofiejheeknfodkkeke"
   },
   "observability": { "enabled": true }
 }

@@ -8,8 +8,6 @@ export interface SubscriptionRecord {
     plan: PlanId;
     status: string;
     licenseKey: string | null;
-    /** The extension installation this key is locked to. Null until first activation. */
-    installId?: string | null;
     stripeCustomerId: string | null;
     stripeSubscriptionId: string | null;
     stripeCheckoutSessionId: string | null;
@@ -71,42 +69,6 @@ export function hasLiveStripeSubscription(sub: SubscriptionRecord | null | undef
     return Boolean(sub?.stripeSubscriptionId && sub.status !== 'canceled' && sub.status !== 'incomplete_expired');
 }
 
-export async function getSubscriptionByLicenseKey(licenseKey: string): Promise<SubscriptionRecord | null> {
-    const row = await getEnv()
-        .DB.prepare(`SELECT * FROM "subscription" WHERE "licenseKey" = ?1 LIMIT 1`)
-        .bind(licenseKey)
-        .first<SubscriptionRecord>();
-    return row ?? null;
-}
-
-export const LICENSE_IN_USE_MESSAGE =
-    'This license key is already used by another extension. To move it here, click "Regenerate key" in your ExamGhost dashboard and enter the new key.';
-
-export const EXTENSION_UPDATE_MESSAGE = 'Please update your ExamGhost extension to use a license key.';
-
-/** The extension sends the random UUID it created when it was installed. */
-export function parseInstallId(value: unknown): string | null {
-    if (typeof value !== 'string') return null;
-    const id = value.trim().toLowerCase();
-    return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id) ? id : null;
-}
-
-/**
- * Locks the key to the first installation that uses it. False means another installation has it.
- * A single statement, so two installations activating at once can't both win.
- */
-export async function claimLicenseForInstall(subscriptionId: string, installId: string): Promise<boolean> {
-    const row = await getEnv()
-        .DB.prepare(
-            `UPDATE "subscription" SET "installId" = ?2
-             WHERE "id" = ?1 AND ("installId" IS NULL OR "installId" = ?2)
-             RETURNING "id"`
-        )
-        .bind(subscriptionId, installId)
-        .first<{ id: string }>();
-    return Boolean(row);
-}
-
 export async function getUserSubscription(userId: string, email: string): Promise<SubscriptionRecord | null> {
     const db = getEnv().DB;
     try {
@@ -123,57 +85,6 @@ export async function getUserSubscription(userId: string, email: string): Promis
     } catch {
         return null;
     }
-}
-
-export interface LicenseCheckResult {
-    valid: boolean;
-    reason?: string;
-    statusCode?: 403 | 404;
-    subscription?: SubscriptionRecord;
-}
-
-export async function verifyLicenseKeyInDb(rawKey: string): Promise<LicenseCheckResult> {
-    const normalized = rawKey.trim().toUpperCase();
-    if (!normalized) {
-        return { valid: false, statusCode: 404, reason: 'Please enter a license key.' };
-    }
-
-    const db = getEnv().DB;
-    const row = await db
-        .prepare(`SELECT * FROM "subscription" WHERE upper("licenseKey") = ?1 LIMIT 1`)
-        .bind(normalized)
-        .first<SubscriptionRecord>();
-
-    if (!row) {
-        return {
-            valid: false,
-            statusCode: 404,
-            reason: 'Invalid license key. Check your key in your ExamGhost dashboard.',
-        };
-    }
-
-    if (row.status !== 'active' && row.status !== 'trialing') {
-        return {
-            valid: false,
-            statusCode: 403,
-            reason: `This license is not active (status: ${row.status}).`,
-            subscription: row,
-        };
-    }
-
-    if (row.plan !== 'lifetime' && row.currentPeriodEnd) {
-        const exp = new Date(row.currentPeriodEnd).getTime();
-        if (Number.isFinite(exp) && exp < Date.now()) {
-            return {
-                valid: false,
-                statusCode: 403,
-                reason: 'This subscription has expired. Please renew in your dashboard.',
-                subscription: row,
-            };
-        }
-    }
-
-    return { valid: true, subscription: row };
 }
 
 export async function getUserUsage(userId: string, email: string): Promise<ExtensionUsageRecord | null> {
@@ -357,11 +268,11 @@ export interface SolveReservation {
  */
 export async function reserveSolve(input: {
     ip: string;
-    subscription: SubscriptionRecord | null;
+    user: { id: string; email: string };
+    plan: PlanId;
     dailyLimit: number | null; // null = unlimited
 }): Promise<SolveReservation> {
-    const sub = input.subscription;
-    const id = !sub ? `ip:${input.ip}` : sub.userId ? `user:${sub.userId}` : `license:${sub.id}`;
+    const id = `user:${input.user.id}`;
     const now = new Date().toISOString();
     const today = todayUtcDate();
 
@@ -384,7 +295,7 @@ export async function reserveSolve(input: {
                 WHERE ?8 IS NULL OR "todayDate" <> excluded."todayDate" OR "todayCount" < ?8
                 RETURNING "todayCount"`
             )
-            .bind(id, sub?.userId ?? null, sub?.email ?? null, input.ip, sub?.plan ?? 'free', today, now, input.dailyLimit)
+            .bind(id, input.user.id, input.user.email.toLowerCase(), input.ip, input.plan, today, now, input.dailyLimit)
             .first<{ todayCount: number }>();
 
         // No row back means the WHERE clause blocked the update: the limit is used up.
@@ -423,16 +334,6 @@ export async function recordSolveModel(usageId: string | null, model: string): P
     } catch (err) {
         console.error('Usage model update failed:', err);
     }
-}
-
-/** Replaces the license key, so a leaked or shared key stops working, and frees it for a new installation. */
-export async function rotateLicenseKey(subscriptionId: string): Promise<string> {
-    const licenseKey = generateLicenseKey();
-    await getEnv()
-        .DB.prepare(`UPDATE "subscription" SET "licenseKey" = ?2, "installId" = NULL, "updatedAt" = ?3 WHERE "id" = ?1`)
-        .bind(subscriptionId, licenseKey, new Date().toISOString())
-        .run();
-    return licenseKey;
 }
 
 const GRANT_DAYS: Record<Exclude<PaidPlanId, 'lifetime'>, number> = { monthly: 30, yearly: 365 };

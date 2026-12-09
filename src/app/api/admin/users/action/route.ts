@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { isAdminAuthenticated } from '@/lib/admin-auth';
 import { getEnv } from '@/lib/env';
+import { deleteExtensionSessionForUser } from '@/lib/extension-auth';
 import { isPaidPlanId } from '@/lib/plans';
 import { isSameOrigin } from '@/lib/same-origin';
 import {
@@ -9,7 +10,6 @@ import {
     hasLiveStripeSubscription,
     resetTodayUsage,
     revokePlan,
-    rotateLicenseKey,
 } from '@/lib/subscriptions';
 
 export const runtime = 'nodejs';
@@ -52,9 +52,8 @@ export async function POST(req: NextRequest) {
             if (hasLiveStripeSubscription(sub)) return fail(stripeOwned, 409);
             await revokePlan(sub.id);
             break;
-        case 'rotate-key':
-            if (!sub) return fail('This user has no license key.', 404);
-            await rotateLicenseKey(sub.id);
+        case 'sign-out-extension':
+            await deleteExtensionSessionForUser(user.id);
             break;
         case 'reset-usage':
             await resetTodayUsage(user.id, user.email);

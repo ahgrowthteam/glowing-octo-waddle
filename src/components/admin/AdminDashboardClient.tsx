@@ -1,6 +1,8 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import type { AiUsageReport, AiUsageTotals } from '@/lib/ai-usage';
+import { formatTokens, formatUsd } from '@/lib/format-usage';
 import { useRouter } from 'next/navigation';
 import { LogOut, Search } from 'lucide-react';
 import AdminUserActions from '@/components/admin/AdminUserActions';
@@ -13,7 +15,6 @@ export interface AdminUserRow {
     createdAt: string;
     plan: string;
     status: string;
-    licenseKey: string | null;
     solvesToday: number;
     totalSolves: number;
     lastUsedAt: string | null;
@@ -24,7 +25,6 @@ export interface AdminSubscriptionRow {
     email: string;
     plan: string;
     status: string;
-    licenseKey: string | null;
     amountPaidCents: number | null;
     currency: string | null;
     stripeCustomerId: string | null;
@@ -79,13 +79,15 @@ export default function AdminDashboardClient({
     users,
     subscriptions,
     usageRows,
+    aiUsage,
 }: {
     users: AdminUserRow[];
     subscriptions: AdminSubscriptionRow[];
     usageRows: AdminUsageRow[];
+    aiUsage: AiUsageReport | null;
 }) {
     const router = useRouter();
-    const [tab, setTab] = useState<'users' | 'paid' | 'usage'>('users');
+    const [tab, setTab] = useState<'users' | 'paid' | 'usage' | 'ai'>('users');
     const [query, setQuery] = useState('');
     const [actionResult, setActionResult] = useState<{ ok: boolean; text: string } | null>(null);
     const [planFilter, setPlanFilter] = useState<'all' | 'free' | 'monthly' | 'yearly' | 'lifetime'>('all');
@@ -99,8 +101,7 @@ export default function AdminDashboardClient({
                 if (!q) return true;
                 return (
                     u.email.toLowerCase().includes(q) ||
-                    u.name.toLowerCase().includes(q) ||
-                    (u.licenseKey ?? '').toLowerCase().includes(q)
+                    u.name.toLowerCase().includes(q)
                 );
             }),
         [users, planFilter, q]
@@ -113,7 +114,6 @@ export default function AdminDashboardClient({
                 if (!q) return true;
                 return (
                     s.email.toLowerCase().includes(q) ||
-                    (s.licenseKey ?? '').toLowerCase().includes(q) ||
                     (s.stripeCustomerId ?? '').toLowerCase().includes(q)
                 );
             }),
@@ -134,6 +134,14 @@ export default function AdminDashboardClient({
         [usageRows, planFilter, q]
     );
 
+    const filteredAiUsers = useMemo(
+        () =>
+            (aiUsage?.byUser ?? []).filter(
+                (r) => !q || (r.email ?? '').toLowerCase().includes(q) || (r.userId ?? '').toLowerCase().includes(q)
+            ),
+        [aiUsage, q]
+    );
+
     const handleLogout = async () => {
         await fetch('/api/admin/logout', { method: 'POST' });
         router.refresh();
@@ -147,11 +155,12 @@ export default function AdminDashboardClient({
                         { id: 'users', label: `All Users (${users.length})` },
                         { id: 'paid', label: `Plans (${subscriptions.length})` },
                         { id: 'usage', label: `Extension Usage (${usageRows.length})` },
+                        { id: 'ai', label: 'AI Usage & Cost' },
                     ].map((t) => (
                         <button
                             key={t.id}
                             type="button"
-                            onClick={() => setTab(t.id as 'users' | 'paid' | 'usage')}
+                            onClick={() => setTab(t.id as 'users' | 'paid' | 'usage' | 'ai')}
                             className={`rounded-xl px-4 py-2 text-xs font-bold transition-colors cursor-pointer ${
                                 tab === t.id
                                     ? 'bg-ink text-white'
@@ -180,7 +189,7 @@ export default function AdminDashboardClient({
                         type="text"
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
-                        placeholder="Search email, name, IP, or license key..."
+                        placeholder="Search email, name, or IP..."
                         className="w-full rounded-xl border border-ink/15 bg-white pl-10 pr-4 py-2 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-cobalt"
                     />
                 </div>
@@ -221,7 +230,6 @@ export default function AdminDashboardClient({
                                     <th className="py-3 px-4">Name</th>
                                     <th className="py-3 px-4">Plan</th>
                                     <th className="py-3 px-4">Status</th>
-                                    <th className="py-3 px-4">License Key</th>
                                     <th className="py-3 px-4">Solves (Today / Total)</th>
                                     <th className="py-3 px-4">Joined</th>
                                     <th className="py-3 px-4">Manage</th>
@@ -230,7 +238,7 @@ export default function AdminDashboardClient({
                             <tbody className="divide-y divide-ink/[0.06]">
                                 {filteredUsers.length === 0 ? (
                                     <tr>
-                                        <td colSpan={8} className="py-8 text-center text-ink-muted">
+                                        <td colSpan={7} className="py-8 text-center text-ink-muted">
                                             No users match your filter.
                                         </td>
                                     </tr>
@@ -243,7 +251,6 @@ export default function AdminDashboardClient({
                                                 <PlanBadge plan={u.plan} />
                                             </td>
                                             <td className="py-3 px-4">{u.status}</td>
-                                            <td className="py-3 px-4 font-mono">{u.licenseKey ?? '—'}</td>
                                             <td className="py-3 px-4">
                                                 {u.solvesToday} / {u.totalSolves}
                                             </td>
@@ -266,7 +273,6 @@ export default function AdminDashboardClient({
                                     <th className="py-3 px-4">Plan</th>
                                     <th className="py-3 px-4">Status</th>
                                     <th className="py-3 px-4">Amount</th>
-                                    <th className="py-3 px-4">License Key</th>
                                     <th className="py-3 px-4">Stripe Customer</th>
                                     <th className="py-3 px-4">Period End</th>
                                     <th className="py-3 px-4">Created</th>
@@ -275,7 +281,7 @@ export default function AdminDashboardClient({
                             <tbody className="divide-y divide-ink/[0.06]">
                                 {filteredSubs.length === 0 ? (
                                     <tr>
-                                        <td colSpan={8} className="py-8 text-center text-ink-muted">
+                                        <td colSpan={7} className="py-8 text-center text-ink-muted">
                                             No paid or granted plans yet.
                                         </td>
                                     </tr>
@@ -294,7 +300,6 @@ export default function AdminDashboardClient({
                                                     ? `$${(s.amountPaidCents / 100).toFixed(2)}`
                                                     : '—'}
                                             </td>
-                                            <td className="py-3 px-4 font-mono">{s.licenseKey ?? '—'}</td>
                                             <td className="py-3 px-4 font-mono text-[11px]">{s.stripeCustomerId ?? '—'}</td>
                                             <td className="py-3 px-4 text-ink-muted">{formatDate(s.currentPeriodEnd)}</td>
                                             <td className="py-3 px-4 text-ink-muted">{formatDate(s.createdAt)}</td>
@@ -343,8 +348,137 @@ export default function AdminDashboardClient({
                             </tbody>
                         </table>
                     )}
+
+                    {tab === 'ai' && <AiUsageTab report={aiUsage} users={filteredAiUsers} />}
                 </div>
             </div>
+        </div>
+    );
+}
+
+function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {
+    return (
+        <div className="rounded-2xl border border-ink/10 bg-white p-4">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-ink-muted">{label}</div>
+            <div className="font-display text-xl font-black mt-1">{value}</div>
+            {sub && <div className="text-[11px] text-ink-muted mt-0.5">{sub}</div>}
+        </div>
+    );
+}
+
+function UsageCells({ r }: { r: AiUsageTotals }) {
+    return (
+        <>
+            <td className="py-3 px-4">{r.calls}</td>
+            <td className="py-3 px-4">{formatTokens(r.promptTokens)}</td>
+            <td className="py-3 px-4">{formatTokens(r.outputTokens)}</td>
+            <td className="py-3 px-4">{formatTokens(r.totalTokens)}</td>
+            <td className="py-3 px-4 font-semibold">{formatUsd(r.costMicros)}</td>
+        </>
+    );
+}
+
+const USAGE_HEADS = ['AI calls', 'Input tokens', 'Output tokens', 'Total tokens', 'Cost (est.)'];
+
+function UsageTable({
+    title,
+    firstHead,
+    rows,
+    empty,
+}: {
+    title: string;
+    firstHead: string;
+    rows: Array<{ key: string; label: string; totals: AiUsageTotals; extra?: string }>;
+    empty: string;
+}) {
+    return (
+        <div>
+            <h3 className="px-4 pt-4 pb-2 text-xs font-bold uppercase tracking-wider text-ink-muted">{title}</h3>
+            <table className="w-full text-left text-xs">
+                <thead className="bg-cream/80 border-y border-ink/10 text-ink-muted uppercase text-[10px] tracking-wider">
+                    <tr>
+                        <th className="py-3 px-4">{firstHead}</th>
+                        {USAGE_HEADS.map((h) => (
+                            <th key={h} className="py-3 px-4">
+                                {h}
+                            </th>
+                        ))}
+                    </tr>
+                </thead>
+                <tbody className="divide-y divide-ink/[0.06]">
+                    {rows.length === 0 ? (
+                        <tr>
+                            <td colSpan={6} className="py-6 text-center text-ink-muted">
+                                {empty}
+                            </td>
+                        </tr>
+                    ) : (
+                        rows.map((r) => (
+                            <tr key={r.key} className="hover:bg-cream/40">
+                                <td className="py-3 px-4 font-semibold">
+                                    {r.label}
+                                    {r.extra && <span className="ml-2 font-normal text-ink-muted">{r.extra}</span>}
+                                </td>
+                                <UsageCells r={r.totals} />
+                            </tr>
+                        ))
+                    )}
+                </tbody>
+            </table>
+        </div>
+    );
+}
+
+function AiUsageTab({ report, users }: { report: AiUsageReport | null; users: AiUsageReport['byUser'] }) {
+    if (!report) {
+        return (
+            <p className="py-8 px-4 text-center text-xs text-ink-muted">
+                AI usage is not available yet. Run the latest D1 migration (<code>0005_ai_usage_log.sql</code>).
+            </p>
+        );
+    }
+    const perCall = report.total.calls ? report.total.costMicros / report.total.calls : 0;
+    const line = (t: AiUsageTotals) => `${t.calls} calls · ${formatTokens(t.totalTokens)} tokens`;
+    return (
+        <div className="pb-4">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4">
+                <Stat label="Today" value={formatUsd(report.today.costMicros)} sub={line(report.today)} />
+                <Stat label="Last 30 days" value={formatUsd(report.last30Days.costMicros)} sub={line(report.last30Days)} />
+                <Stat label="All time" value={formatUsd(report.total.costMicros)} sub={line(report.total)} />
+                <Stat
+                    label="Average per answer"
+                    value={formatUsd(perCall)}
+                    sub={`${formatTokens(report.total.promptTokens)} in · ${formatTokens(report.total.outputTokens)} out`}
+                />
+            </div>
+            <p className="px-4 pb-2 text-[11px] text-ink-muted">
+                Cost is an estimate: tokens reported by Gemini × the prices in <code>src/lib/ai-usage.ts</code>. Only
+                answers that were returned are counted, so a slower model that was cancelled is not included. Output
+                tokens include thinking. Counting started when this feature was deployed.
+            </p>
+            <UsageTable
+                title="By user (highest cost first)"
+                firstHead="User"
+                empty="No AI usage recorded yet."
+                rows={users.map((u) => ({
+                    key: u.userId ?? u.email ?? 'unknown',
+                    label: u.email ?? u.userId ?? 'Unknown',
+                    totals: u,
+                    extra: `last ${formatDate(u.lastAt)}`,
+                }))}
+            />
+            <UsageTable
+                title="By model"
+                firstHead="Model"
+                empty="No AI usage recorded yet."
+                rows={report.byModel.map((m) => ({ key: m.model, label: m.model, totals: m }))}
+            />
+            <UsageTable
+                title="By day (last 30 days, UTC)"
+                firstHead="Day"
+                empty="No AI usage recorded yet."
+                rows={report.byDay.map((d) => ({ key: d.day, label: d.day, totals: d }))}
+            />
         </div>
     );
 }
