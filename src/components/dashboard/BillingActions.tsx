@@ -1,8 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { Check, Copy, CreditCard, ExternalLink, Loader2, RefreshCw, Sparkles } from 'lucide-react';
+import { Check, CreditCard, ExternalLink, Loader2, Sparkles } from 'lucide-react';
 import { useCheckout } from '@/components/billing/useCheckout';
 import type { PaidPlanId, PlanId } from '@/lib/plans';
 
@@ -13,72 +12,6 @@ interface UpgradeOption {
     billingNote: string;
     badge?: string;
     features: string[];
-}
-
-export function CopyLicenseButton({ licenseKey }: { licenseKey: string }) {
-    const [copied, setCopied] = useState(false);
-
-    const handleCopy = async () => {
-        await navigator.clipboard.writeText(licenseKey);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-    };
-
-    return (
-        <button
-            type="button"
-            onClick={handleCopy}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-ink/15 bg-white px-3 py-1.5 text-xs font-semibold text-ink hover:bg-cream transition-colors cursor-pointer"
-        >
-            {copied ? <Check className="w-3.5 h-3.5 text-emerald-700" /> : <Copy className="w-3.5 h-3.5" />}
-            <span>{copied ? 'Copied' : 'Copy key'}</span>
-        </button>
-    );
-}
-
-export function RegenerateKeyButton() {
-    const router = useRouter();
-    const [loading, setLoading] = useState(false);
-    const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
-
-    const handleRegenerate = async () => {
-        if (!window.confirm('Create a new license key? The current key stops working right away, and the new key can be activated in one extension.')) return;
-        setLoading(true);
-        setMessage(null);
-        try {
-            const res = await fetch('/api/account/license', { method: 'POST' });
-            const data = (await res.json()) as { ok?: boolean; error?: string };
-            if (!res.ok || !data.ok) {
-                setMessage({ ok: false, text: data.error || 'Could not create a new key.' });
-                return;
-            }
-            setMessage({ ok: true, text: 'New key created. Paste it into the extension.' });
-            router.refresh();
-        } catch {
-            setMessage({ ok: false, text: 'Network error creating a new key.' });
-        } finally {
-            setLoading(false);
-        }
-    };
-
-    return (
-        <div>
-            <button
-                type="button"
-                onClick={handleRegenerate}
-                disabled={loading}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-muted hover:text-ink disabled:opacity-60 cursor-pointer"
-            >
-                <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-                <span>Regenerate key</span>
-            </button>
-            {message && (
-                <p role="status" className={`mt-1 text-xs ${message.ok ? 'text-emerald-700' : 'text-red-600'}`}>
-                    {message.text}
-                </p>
-            )}
-        </div>
-    );
 }
 
 export function ManageBillingButton() {
@@ -140,7 +73,7 @@ export function UpgradePlanCards({
                         {currentPlan === 'free' ? 'Upgrade your plan' : 'Switch or upgrade plan'}
                     </h2>
                     <p className="text-xs text-ink-muted mt-0.5">
-                        Secure checkout powered by Stripe. Instant license activation.
+                        Secure checkout powered by Stripe. Your plan activates on your account.
                     </p>
                 </div>
             </div>

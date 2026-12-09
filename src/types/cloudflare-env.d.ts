@@ -17,5 +17,7 @@ declare global {
         STRIPE_PRICE_YEARLY?: string;
         STRIPE_PRICE_LIFETIME?: string;
         ADMIN_SECRET?: string;
+        /** Comma-separated Chrome extension IDs allowed to sign in through the website. */
+        EXTENSION_IDS?: string;
     }
 }

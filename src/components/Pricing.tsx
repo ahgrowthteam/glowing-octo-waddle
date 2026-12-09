@@ -8,6 +8,7 @@ import {
     Copy, X, CreditCard
 } from 'lucide-react';
 import { FaChrome, FaDiscord } from 'react-icons/fa';
+import { INSTALL_URL } from '@/components/home/config';
 import StudyAiHubShowcase from './StudyAiHubShowcase';
 
 export default function Pricing() {
@@ -677,21 +678,12 @@ export default function Pricing() {
                         {/* Install / Download button */}
                         <div className="space-y-2">
                             <a
-                                href="https://discord.gg/aCcsyKYJq4"
+                                href={INSTALL_URL}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="w-full py-3.5 px-4 rounded-full font-bold text-xs sm:text-sm bg-[#5865F2] hover:bg-[#4752c4] text-white transition-all shadow-md flex items-center justify-center gap-2"
+                                className="w-full py-3.5 px-4 rounded-full font-bold text-xs sm:text-sm bg-[#0077b6] hover:bg-[#006399] text-white transition-all shadow-md flex items-center justify-center gap-2"
                             >
-                                <FaDiscord className="w-4 h-4 text-white" aria-hidden="true" />
-                                <span>Get Extension on Discord Server</span>
-                            </a>
-                            <a
-                                href="https://chromewebstore.google.com"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="w-full py-3 px-4 rounded-full font-bold text-xs bg-black/5 hover:bg-black/10 text-ink transition-all flex items-center justify-center gap-2"
-                            >
-                                <FaChrome className="w-4 h-4 text-[#0077b6]" aria-hidden="true" />
+                                <FaChrome className="w-4 h-4 text-white" aria-hidden="true" />
                                 <span>Add to Chrome / Edge / Brave</span>
                             </a>
                         </div>

@@ -1,14 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { Check, KeyRound, ShieldCheck, Zap } from 'lucide-react';
+import { Check, ShieldCheck, Zap } from 'lucide-react';
 import SignOutButton from '@/components/auth/SignOutButton';
-import {
-    CopyLicenseButton,
-    ManageBillingButton,
-    RegenerateKeyButton,
-    UpgradePlanCards,
-} from '@/components/dashboard/BillingActions';
+import { ManageBillingButton, UpgradePlanCards } from '@/components/dashboard/BillingActions';
 import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
 import { getPlanDefinition, isPaidPlanId, PLANS, type PaidPlanId, type PlanId } from '@/lib/plans';
@@ -255,25 +250,11 @@ export default async function DashboardPage({
                             </ul>
                         </div>
 
-                        {isPaidActive && subscription.licenseKey && (
-                            <div className="mt-5 pt-4 border-t border-ink/10 space-y-3">
-                                <div className="rounded-2xl bg-cream p-3.5 border border-ink/10">
-                                    <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-ink-muted mb-1">
-                                        <KeyRound className="w-3 h-3" />
-                                        <span>Extension License Key</span>
-                                    </div>
-                                    <div className="flex items-center justify-between gap-2">
-                                        <code className="font-mono text-xs font-bold text-ink select-all truncate">
-                                            {subscription.licenseKey}
-                                        </code>
-                                        <CopyLicenseButton licenseKey={subscription.licenseKey} />
-                                    </div>
-                                </div>
-                                <p className="text-xs text-ink-muted">
-                                    Paste this key into the extension’s license screen to activate your plan. It works in one extension only. To move it to another browser, or after reinstalling, regenerate the key.
-                                </p>
-                                <RegenerateKeyButton />
-                            </div>
+                        {isPaidActive && (
+                            <p className="mt-5 pt-4 border-t border-ink/10 text-xs text-ink-muted">
+                                To use your plan, sign in to the ExamGhost extension with this account. It works in one
+                                extension at a time: signing in on another one signs out the first.
+                            </p>
                         )}
                         {/* Also shown after a failed payment, which is when the portal is needed most. */}
                         {subscription?.stripeCustomerId && (
@@ -298,7 +279,7 @@ export default async function DashboardPage({
                             <p className="text-xs text-ink-muted mt-1">
                                 {planDef.dailyLimit === null
                                     ? 'Screenshots, page scans, and Alt+S snips are unlocked with no daily cap.'
-                                    : 'The free limit applies per network and resets at midnight UTC. Free solves aren’t linked to your account, so they don’t appear here.'}
+                                    : 'The free limit is per account and resets at midnight UTC.'}
                             </p>
                             {planDef.dailyLimit !== null && (
                                 <Link href="/#pricing" className="mt-3 inline-block text-xs font-bold text-cobalt hover:underline">

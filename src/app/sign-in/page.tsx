@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import AuthForm from '@/components/auth/AuthForm';
 import AuthShell from '@/components/auth/AuthShell';
+import { safeNextPath } from '@/lib/auth-next';
 import { getSession } from '@/lib/session';
 
 export const metadata: Metadata = {
@@ -19,12 +20,19 @@ function oauthErrorMessage(code: string | string[] | undefined) {
     return 'Google sign-in did not finish. Please try again.';
 }
 
-export default async function SignInPage({ searchParams }: { searchParams: Promise<{ error?: string | string[] }> }) {
-    if (await getSession()) redirect('/dashboard');
+export default async function SignInPage({
+    searchParams,
+}: {
+    searchParams: Promise<{ error?: string | string[]; next?: string | string[] }>;
+}) {
+    const session = await getSession();
+    const params = await searchParams;
+    const next = safeNextPath(params.next);
+    if (session) redirect(next ?? '/dashboard');
 
     return (
         <AuthShell>
-            <AuthForm mode="sign-in" initialError={oauthErrorMessage((await searchParams).error)} />
+            <AuthForm mode="sign-in" next={next} initialError={oauthErrorMessage(params.error)} />
         </AuthShell>
     );
 }

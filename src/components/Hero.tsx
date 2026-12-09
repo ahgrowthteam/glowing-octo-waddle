@@ -9,6 +9,7 @@ import {
     Copy
 } from 'lucide-react';
 import { FaChrome, FaDiscord } from 'react-icons/fa';
+import { INSTALL_URL } from '@/components/home/config';
 
 const QUESTION = {
     numberLabel: 'Question 14 of 40 · Biology',
@@ -192,7 +193,7 @@ export default function Hero() {
                 {/* Call To Actions */}
                 <div className="flex flex-wrap items-center justify-center gap-3 mb-6">
                     <a
-                        href="https://discord.gg/aCcsyKYJq4"
+                        href={INSTALL_URL}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-dark px-8 py-4 text-base shadow-lift hover:shadow-lift inline-flex items-center gap-2.5"
