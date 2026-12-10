@@ -14,7 +14,14 @@ function isDisposable(domain: string) {
 
 const NOT_FOUND = new Set(['ENOTFOUND', 'ENODATA']);
 
+// These providers certainly receive mail, so skip the DNS lookup and answer faster.
+const KNOWN_MAIL_DOMAINS = new Set([
+    'gmail.com', 'googlemail.com', 'outlook.com', 'hotmail.com', 'live.com', 'msn.com', 'yahoo.com',
+    'ymail.com', 'icloud.com', 'me.com', 'aol.com', 'proton.me', 'protonmail.com', 'zoho.com', 'gmx.com',
+]);
+
 async function canReceiveMail(domain: string) {
+    if (KNOWN_MAIL_DOMAINS.has(domain)) return true;
     try {
         const records = await resolveMx(domain);
         // A single empty exchange is a "null MX": the domain explicitly accepts no mail.

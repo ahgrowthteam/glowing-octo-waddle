@@ -1,3 +1,19 @@
+import { getCloudflareContext } from '@opennextjs/cloudflare';
+
+/**
+ * Sends after the response is already on its way, so the visitor does not wait for the mail service.
+ * It also means the response time no longer shows whether an address has an account.
+ * A failure is logged; the form offers "Resend code".
+ */
+export function sendInBackground(task: Promise<unknown>) {
+    const safe = task.catch((error) => console.error('[email] send failed:', error));
+    try {
+        getCloudflareContext().ctx.waitUntil(safe);
+    } catch {
+        // No request context (for example a script): the promise still runs.
+    }
+}
+
 async function sendMail(env: CloudflareEnv, to: string, subject: string, text: string, html: string) {
     // Local development: print the message instead of sending, so you can test without a real inbox.
     // Never do this in production, where logs would expose one-time codes.
