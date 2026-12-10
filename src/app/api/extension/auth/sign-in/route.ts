@@ -76,10 +76,12 @@ export async function POST(req: NextRequest) {
         }
 
         // Only the password check was needed. The extension gets its own session, not a website one.
-        if (data.token) await (await auth.$context).internalAdapter.deleteSession(data.token);
-
-        const token = await createExtensionSession(data.user.id);
-        const account = await getExtensionAccount(data.user);
+        // The three database steps do not depend on each other, so they run together.
+        const [, token, account] = await Promise.all([
+            data.token ? auth.$context.then((ctx) => ctx.internalAdapter.deleteSession(data.token!)) : null,
+            createExtensionSession(data.user.id),
+            getExtensionAccount(data.user),
+        ]);
         return NextResponse.json({ ok: true, token, account }, { headers });
     } catch (err) {
         console.error('Extension sign-in failed:', err);

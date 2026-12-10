@@ -3,7 +3,7 @@ import { APIError, createAuthMiddleware } from 'better-auth/api';
 import { nextCookies } from 'better-auth/next-js';
 import { emailOTP } from 'better-auth/plugins';
 import { OTP_LENGTH, PASSWORD_MIN_LENGTH } from '@/lib/auth-constants';
-import { sendExistingAccountEmail, sendOtpEmail } from '@/lib/email';
+import { sendExistingAccountEmail, sendInBackground, sendOtpEmail } from '@/lib/email';
 import { getEmailRejection } from '@/lib/email-validation';
 import { getEnv } from '@/lib/env';
 
@@ -27,7 +27,7 @@ function createAuth(env: CloudflareEnv) {
             onExistingUserSignUp: async ({ user }) => {
                 if (!user.emailVerified) return;
                 const base = env.BETTER_AUTH_URL || 'http://localhost:3000';
-                await sendExistingAccountEmail(env, user.email, new URL('/sign-in', base).toString());
+                sendInBackground(sendExistingAccountEmail(env, user.email, new URL('/sign-in', base).toString()));
             },
         },
         emailVerification: {
@@ -75,7 +75,7 @@ function createAuth(env: CloudflareEnv) {
                 // Accounts are only created through the sign-up form or Google.
                 disableSignUp: true,
                 sendVerificationOTP: async ({ email, otp }) => {
-                    await sendOtpEmail(env, email, otp, OTP_EXPIRES_IN_SECONDS / 60);
+                    sendInBackground(sendOtpEmail(env, email, otp, OTP_EXPIRES_IN_SECONDS / 60));
                 },
             }),
             nextCookies(), // must stay last

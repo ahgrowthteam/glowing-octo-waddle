@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Loader2, MailCheck } from 'lucide-react';
+import { Eye, EyeOff, Loader2, MailCheck } from 'lucide-react';
 import { FcGoogle } from 'react-icons/fc';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -37,8 +37,14 @@ const NETWORK_ERROR = 'Could not reach the server. Check your connection and try
 /** `next` is only ever the extension connect page: the server pages check it with safeNextPath. */
 export default function AuthForm({ mode, initialError, next }: { mode: Mode; initialError?: string; next?: string }) {
     const isSignUp = mode === 'sign-up';
+    // Once signed in, the buttons stay locked and spinning until the next page replaces this one.
+    const [redirecting, setRedirecting] = useState(false);
     // Full page load, so nothing cached from the signed-out state is reused.
-    const goToDashboard = () => window.location.assign(next ?? '/dashboard');
+    const goToDashboard = () => {
+        setRedirecting(true);
+        window.location.assign(next ?? '/dashboard');
+    };
+    const [showPassword, setShowPassword] = useState(false);
     const [step, setStep] = useState<'form' | 'verify'>('form');
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
@@ -98,13 +104,17 @@ export default function AuthForm({ mode, initialError, next }: { mode: Mode; ini
         });
     }
 
-    function handleVerify(e: React.FormEvent) {
-        e.preventDefault();
+    function verifyCode(code: string) {
         run('submit', async () => {
-            const { error } = await authClient.emailOtp.verifyEmail({ email: email.trim(), otp });
+            const { error } = await authClient.emailOtp.verifyEmail({ email: email.trim(), otp: code });
             if (error) setError(describe(error));
             else goToDashboard();
         });
+    }
+
+    function handleVerify(e: React.FormEvent) {
+        e.preventDefault();
+        verifyCode(otp);
     }
 
     function handleResend() {
@@ -150,6 +160,7 @@ export default function AuthForm({ mode, initialError, next }: { mode: Mode; ini
     );
 
     const spinner = <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />;
+    const locked = busy !== null || redirecting;
 
     if (step === 'verify') {
         return (
@@ -176,13 +187,18 @@ export default function AuthForm({ mode, initialError, next }: { mode: Mode; ini
                             inputMode="numeric"
                             autoComplete="one-time-code"
                             value={otp}
-                            onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, OTP_LENGTH))}
+                            onChange={(e) => {
+                                const code = e.target.value.replace(/\D/g, '').slice(0, OTP_LENGTH);
+                                setOtp(code);
+                                // Verify as soon as the last digit is typed or pasted.
+                                if (code.length === OTP_LENGTH && !locked) verifyCode(code);
+                            }}
                             className="mt-1.5 text-center font-mono !text-2xl tracking-[0.5em]"
                         />
                     </div>
-                    <Button type="submit" size="lg" className="w-full" disabled={busy !== null || otp.length !== OTP_LENGTH}>
-                        {busy === 'submit' && spinner}
-                        Verify and sign in
+                    <Button type="submit" size="lg" className="w-full" disabled={locked || otp.length !== OTP_LENGTH}>
+                        {(busy === 'submit' || redirecting) && spinner}
+                        {redirecting ? 'Signing you in…' : busy === 'submit' ? 'Verifying…' : 'Verify and sign in'}
                     </Button>
                 </form>
 
@@ -201,7 +217,7 @@ export default function AuthForm({ mode, initialError, next }: { mode: Mode; ini
                     <button
                         type="button"
                         onClick={handleResend}
-                        disabled={busy !== null || cooldown > 0}
+                        disabled={locked || cooldown > 0}
                         className="font-semibold text-cobalt disabled:text-ink-muted disabled:font-normal"
                     >
                         {cooldown > 0 ? `Resend code in ${cooldown}s` : 'Resend code'}
@@ -215,13 +231,16 @@ export default function AuthForm({ mode, initialError, next }: { mode: Mode; ini
     return (
         <div className="space-y-5">
             <div className="text-center">
+                <span className="mx-auto mb-3 grid place-items-center w-12 h-12 rounded-2xl bg-ink overflow-hidden">
+                    <img src="/images/logo.webp" alt="" width={48} height={48} className="w-full h-full object-contain" />
+                </span>
                 <h1 className="font-display text-2xl font-bold">{isSignUp ? 'Create your account' : 'Welcome back'}</h1>
                 <p className="mt-2 text-sm text-ink-muted">
-                    {isSignUp ? 'We will email you a code to confirm your address.' : 'Sign in to open your dashboard.'}
+                    {isSignUp ? 'Free to start. We will email a code to confirm your address.' : 'Sign in to open your dashboard.'}
                 </p>
             </div>
 
-            <Button variant="secondary" size="lg" className="w-full" onClick={handleGoogle} disabled={busy !== null}>
+            <Button variant="secondary" size="lg" className="w-full" onClick={handleGoogle} disabled={locked}>
                 {busy === 'google' ? spinner : <FcGoogle className="w-5 h-5" aria-hidden="true" />}
                 {isSignUp ? 'Sign up with Google' : 'Sign in with Google'}
             </Button>
@@ -240,6 +259,7 @@ export default function AuthForm({ mode, initialError, next }: { mode: Mode; ini
                         <Label htmlFor="name">Name</Label>
                         <Input
                             id="name"
+                            autoFocus
                             required
                             maxLength={80}
                             pattern=".*\S.*"
@@ -255,6 +275,7 @@ export default function AuthForm({ mode, initialError, next }: { mode: Mode; ini
                     <Input
                         id="email"
                         type="email"
+                        autoFocus={!isSignUp}
                         required
                         autoComplete="email"
                         value={email}
@@ -264,16 +285,27 @@ export default function AuthForm({ mode, initialError, next }: { mode: Mode; ini
                 </div>
                 <div>
                     <Label htmlFor="password">Password</Label>
-                    <Input
-                        id="password"
-                        type="password"
-                        required
-                        minLength={isSignUp ? PASSWORD_MIN_LENGTH : undefined}
-                        autoComplete={isSignUp ? 'new-password' : 'current-password'}
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        className="mt-1.5"
-                    />
+                    <div className="relative mt-1.5">
+                        <Input
+                            id="password"
+                            type={showPassword ? 'text' : 'password'}
+                            required
+                            minLength={isSignUp ? PASSWORD_MIN_LENGTH : undefined}
+                            autoComplete={isSignUp ? 'new-password' : 'current-password'}
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            className="pr-11"
+                        />
+                        <button
+                            type="button"
+                            onClick={() => setShowPassword((v) => !v)}
+                            aria-label={showPassword ? 'Hide password' : 'Show password'}
+                            aria-pressed={showPassword}
+                            className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-r-lg text-ink-muted hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt/30"
+                        >
+                            {showPassword ? <EyeOff className="w-4 h-4" aria-hidden="true" /> : <Eye className="w-4 h-4" aria-hidden="true" />}
+                        </button>
+                    </div>
                     {isSignUp && <p className="mt-1.5 text-xs text-ink-muted">At least {PASSWORD_MIN_LENGTH} characters.</p>}
                 </div>
                 {isSignUp && (
@@ -290,9 +322,13 @@ export default function AuthForm({ mode, initialError, next }: { mode: Mode; ini
                         />
                     </div>
                 )}
-                <Button type="submit" size="lg" className="w-full" disabled={busy !== null}>
-                    {busy === 'submit' && spinner}
-                    {isSignUp ? 'Create account' : 'Sign in'}
+                <Button type="submit" size="lg" className="w-full" disabled={locked}>
+                    {(busy === 'submit' || redirecting) && spinner}
+                    {redirecting
+                        ? 'Opening your dashboard…'
+                        : busy === 'submit'
+                          ? isSignUp ? 'Creating account…' : 'Signing in…'
+                          : isSignUp ? 'Create account' : 'Sign in'}
                 </Button>
             </form>
 
