@@ -230,7 +230,7 @@ export default function Hero() {
                 <p className="text-center text-xs text-ink-muted mb-14 sm:mb-16">
                     Paid plans include the Claude, ChatGPT &amp; DeepSeek Study Hub ·{' '}
                     <a
-                        href="https://discord.gg/aCcsyKYJq4"
+                        href="https://discord.gg/3wVZyBVkBN"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 font-semibold text-[#5865F2] hover:underline"

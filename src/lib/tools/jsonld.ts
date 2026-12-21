@@ -40,7 +40,7 @@ function buildSiteIdentityNodes(): Record<string, unknown>[] {
                 contactType: 'customer support',
                 availableLanguage: 'English',
             },
-            sameAs: ['https://discord.gg/aCcsyKYJq4', 'https://www.youtube.com/@examghost'],
+            sameAs: ['https://discord.gg/3wVZyBVkBN', 'https://www.youtube.com/@examghost'],
         },
     ];
 }

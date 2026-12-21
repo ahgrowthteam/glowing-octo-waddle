@@ -320,8 +320,8 @@ function escapeRegex(s) {
 export function validateToolUpsells(
     html,
     {
-        installUrl = 'https://discord.gg/aCcsyKYJq4',
-        discordUrl = 'https://discord.gg/aCcsyKYJq4',
+        installUrl = 'https://discord.gg/3wVZyBVkBN',
+        discordUrl = 'https://discord.gg/3wVZyBVkBN',
         demoUrl = '/canvas-quiz-solver-free-demo',
         requireDemoUrl = false,
         requireShortcuts = false,

@@ -597,7 +597,7 @@ export default function Pricing() {
                         </div>
                     </div>
                     <a
-                        href="https://discord.gg/aCcsyKYJq4"
+                        href="https://discord.gg/3wVZyBVkBN"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-soft px-5 py-2 text-xs font-semibold shrink-0 inline-flex items-center gap-1.5 text-[#5865F2] hover:text-[#4752c4]"
