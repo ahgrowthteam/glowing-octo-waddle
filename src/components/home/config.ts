@@ -16,7 +16,7 @@
 // Where every "Add to Chrome" / "Get Extension" button points: the Chrome Web Store listing.
 export const INSTALL_URL =
     "https://chromewebstore.google.com/detail/ai-quiz-test-solver-homew/khonldogjgeknlgklchibbhnkaoghbde";
-export const DISCORD_URL = "https://discord.gg/aCcsyKYJq4";
+export const DISCORD_URL = "https://discord.gg/3wVZyBVkBN";
 export const DEMO_URL = "/canvas-quiz-solver-free-demo";
 
 // TEST clips (borrowed). One per product area so the previews look different.

@@ -79,7 +79,7 @@ export default function Community() {
                                 </div>
                             </div>
                         </div>
-                        <a href="https://discord.gg/aCcsyKYJq4" target="_blank" rel="noopener noreferrer" className="w-full bg-[#5865F2] hover:bg-[#4752C4] text-white font-bold py-3 rounded-xl transition-colors shadow-lg shadow-[#5865F2]/20 text-[15px] flex items-center justify-center relative overflow-hidden group/btn">
+                        <a href="https://discord.gg/3wVZyBVkBN" target="_blank" rel="noopener noreferrer" className="w-full bg-[#5865F2] hover:bg-[#4752C4] text-white font-bold py-3 rounded-xl transition-colors shadow-lg shadow-[#5865F2]/20 text-[15px] flex items-center justify-center relative overflow-hidden group/btn">
                             <span className="relative z-10">Join Server</span>
                             <div className="absolute inset-0 bg-white/20 -translate-x-full group-hover/btn:animate-[shimmer_1.5s_infinite]" />
                         </a>

@@ -87,7 +87,7 @@ export default function DiscordSection() {
                             {/* Direct Join Button */}
                             <div>
                                 <a
-                                    href="https://discord.gg/aCcsyKYJq4"
+                                    href="https://discord.gg/3wVZyBVkBN"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="btn-dark px-7 py-3.5 text-base shadow-soft hover:shadow-lift inline-flex items-center gap-2.5 bg-[#5865F2] hover:bg-[#4752c4]"

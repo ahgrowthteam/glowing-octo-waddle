@@ -71,7 +71,7 @@ export default function Home() {
           "availableLanguage": "English"
         },
         "sameAs": [
-          "https://discord.gg/aCcsyKYJq4",
+          "https://discord.gg/3wVZyBVkBN",
           "https://www.youtube.com/@examghost"
         ]
       },
